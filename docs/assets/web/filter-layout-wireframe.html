@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filter layout wireframes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Low-fi. Dashed and faint = already in the tool. Solid = new. Text content is example only. */
+.wf {
+  --w-bg: #000000; --w-raise: #0E0E10; --w-text: #F4F4F1; --w-muted: rgba(244,244,241,.74); --w-faint: rgba(244,244,241,.56);
+  --w-dim: #77777C; --w-hair: rgba(244,244,241,.16); --w-line: rgba(244,244,241,.30); --w-acc: #F2580F;
+  background: var(--w-bg); color: var(--w-text); color-scheme: dark;
+  font: 400 15px/1.45 "Inter Tight", system-ui, sans-serif; display: grid; grid-template-columns: minmax(0,1fr);
+}
+body { margin: 0; background: #000000; }
+.wf * { box-sizing: border-box; }
+.wf h2, .wf p, .wf ul, .wf ol { margin: 0; padding: 0; }
+.wf ul, .wf ol { list-style: none; }
+.wf .shot { padding: 36px 32px; display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; border-bottom: 1px solid var(--w-hair); background: #000000; }
+.wf .mono { font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--w-faint); }
+.wf .label { display: flex; align-items: center; gap: 9px; }
+.wf .label::before { content: ""; width: 5px; height: 5px; background: var(--w-acc); flex: none; }
+.wf h2 { font-size: 28px; font-weight: 500; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.wf h2 span { color: var(--w-dim); }
+.wf .head { display: grid; gap: 10px; }
+.wf .notes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 24px; color: var(--w-muted); font-size: 14px; }
+.wf .notes li { display: flex; gap: 10px; min-width: 0; }
+.wf .n { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1px solid var(--w-text); border-radius: 4px; font: 500 12px/1 "JetBrains Mono", monospace; color: var(--w-text); background: #000000; }
+/* frame */
+.wf .frame { border: 1.5px solid var(--w-line); border-radius: 12px; padding: 18px; display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.wf .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.wf .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wf .old { border: 1px dashed var(--w-line); border-radius: 6px; padding: 6px 12px; color: var(--w-faint); font-size: 14px; }
+.wf .new { border: 1.5px solid var(--w-text); border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 500; }
+.wf .bar { height: 8px; border-radius: 2px; background: var(--w-hair); }
+.wf .dia { width: 13px; height: 13px; border: 1.5px solid var(--w-text); transform: rotate(45deg); flex: none; background: #000000; }
+.wf .box { width: 15px; height: 15px; border: 1.5px solid var(--w-line); border-radius: 3px; flex: none; margin-top: 3px; }
+.wf .box.on { background: var(--w-text); border-color: var(--w-text); }
+.wf .banner { border: 1.5px solid var(--w-text); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,260px); gap: 14px 24px; align-items: center; }
+.wf .big { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 500; letter-spacing: -.015em; margin: 6px 0 4px 3px; }
+.wf .small { font-size: 13px; color: var(--w-faint); }
+.wf .track { height: 8px; border: 1px solid var(--w-line); border-radius: 2px; margin: 7px 0; }
+.wf .track i { display: block; height: 100%; width: 20%; background: var(--w-text); }
+.wf .cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.wf .card { border: 1.5px solid var(--w-line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.wf .task { display: flex; gap: 10px; min-width: 0; font-size: 14px; }
+.wf .task.done { color: var(--w-dim); text-decoration: line-through; }
+.wf .task .small { display: block; }
+.wf .slot { border: 1.5px dashed var(--w-text); border-radius: 6px; padding: 8px 10px; font-size: 14px; color: var(--w-muted); }
+.wf .tray { border-top: 1px dashed var(--w-line); padding-top: 14px; display: grid; gap: 10px; }
+.wf .chip { border: 1px solid var(--w-line); border-radius: 6px; padding: 7px 10px; font-size: 13px; color: var(--w-muted); }
+/* flow */
+.wf .flow { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); gap: 10px; align-items: center; }
+.wf .flow > ul { display: contents; }
+.wf .step { border: 1.5px solid var(--w-text); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-self: stretch; align-content: start; }
+.wf .step.was { border: 1px dashed var(--w-line); }
+.wf .step b { font-size: 17px; font-weight: 500; }
+.wf .step p { font-size: 14px; color: var(--w-muted); }
+.wf .arrow { width: 28px; height: 14px; stroke: var(--w-text); fill: none; stroke-width: 1.5; }
+/* grid */
+.wf .scroll { overflow-x: auto; }
+.wf .grid { display: grid; grid-template-columns: 84px repeat(5, minmax(128px,1fr)); min-width: 780px; border: 1px solid var(--w-hair); border-radius: 8px; overflow: hidden; }
+.wf .grid > div { border-right: 1px solid var(--w-hair); border-bottom: 1px solid var(--w-hair); padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 88px; }
+.wf .grid > .h { min-height: 0; }
+.wf .grid > .t { background: var(--w-raise); }
+.wf .grid > .t.h .mono { color: var(--w-text); }
+.wf .grid > .span { grid-column: span 5; min-height: 0; padding: 12px 10px; }
+.wf .goalpost { display: grid; grid-template-columns: minmax(0,1fr) 13px auto; gap: 14px; align-items: center; }
+.wf .goalpost::before { content: ""; border-top: 1.5px solid var(--w-text); }
+/* path */
+.wf .path { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); position: relative; gap: 0 16px; }
+.wf .path li { display: grid; gap: 10px; align-content: start; position: relative; padding-right: 4px; }
+.wf .path .pt { display: flex; align-items: center; gap: 12px; height: 22px; padding-left: 3px; }
+.wf .path .pt::after { content: ""; flex: 1; border-top: 1.5px dashed var(--w-line); margin-right: -14px; }
+.wf .path li:last-child .pt::after { display: none; }
+.wf .path b { font-weight: 500; font-size: 15px; }
+.wf .path .here { color: var(--w-text); }
+.wf .path .blank .dia { border-style: dashed; border-color: var(--w-line); }
+.wf #today .notes { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 720px) {
+  .wf #today .notes { grid-template-columns: minmax(0,1fr); }
+  .wf .shot { padding: 28px 16px; }
+  .wf .frame { padding: 12px; }
+  .wf h2 { font-size: 24px; }
+  .wf .notes, .wf .cols, .wf .banner, .wf .flow, .wf .path { grid-template-columns: minmax(0,1fr); }
+  .wf .arrow { transform: rotate(90deg); justify-self: center; }
+  .wf .path { gap: 18px; }
+  .wf .path .pt::after { display: none; }
+}
+
+.wf .pill { border: 1.5px solid var(--w-line); border-radius: 999px; padding: 5px 13px; font-size: 14px; color: var(--w-muted); }
+.wf .pill.on { background: var(--w-text); color: #000000; border-color: var(--w-text); }
+.wf .go { background: var(--w-acc); color: #0E0E10; border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600; }
+.wf .tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--w-faint); }
+.wf .tabs b { color: var(--w-text); font-weight: 500; border-bottom: 2px solid var(--w-text); padding-bottom: 6px; }
+.wf .av { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--w-line); display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--w-muted); }
+.wf .av.on { border-color: var(--w-text); color: var(--w-text); border-width: 2px; }
+.wf .ctl { border: 1.5px solid var(--w-line); border-radius: 8px; padding: 7px 12px; font-size: 14px; color: var(--w-text); display: inline-flex; gap: 10px; align-items: center; }
+.wf .ctl span { color: var(--w-faint); } .wf .ctl svg, .wf u svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.wf .menu { border: 1.5px solid var(--w-text); border-radius: 8px; padding: 8px; width: 230px; max-width: 100%; background: #000000; display: grid; gap: 2px; justify-self: end; }
+.wf .menu p { padding: 8px 8px 4px; } .wf .menu li { display: flex; justify-content: space-between; padding: 5px 8px; font-size: 14px; color: var(--w-muted); border-radius: 5px; }
+.wf .menu li.on { background: #141418; color: var(--w-text); } .wf .menu li i { font: 400 12px/1.6 "JetBrains Mono", monospace; color: var(--w-faint); }
+.wf .seg { display: inline-flex; flex-wrap: wrap; border: 1.5px solid var(--w-line); border-radius: 8px; overflow: hidden; }
+.wf .seg span { padding: 7px 13px; font-size: 14px; color: var(--w-muted); } .wf .seg .on { background: var(--w-raise); color: var(--w-text); box-shadow: inset 0 -2px 0 var(--w-text); }
+.wf .tiles { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.wf .tile { border: 1.5px solid var(--w-hair); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; } .wf .tile.on { border-color: var(--w-text); background: var(--w-raise); } .wf .tile b { font-size: 22px; font-weight: 500; line-height: 1.1; }
+.wf .say { font-size: 17px; color: var(--w-muted); } .wf .say u { color: var(--w-text); text-underline-offset: 5px; text-decoration-style: dashed; }
+.wf .stub { border-top: 1px dashed var(--w-line); padding-top: 14px; display: grid; gap: 10px; }
+.wf .kan { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,.5fr); gap: 12px; } .wf .kan .card { min-height: 130px; } .wf .kan .fold { border-style: dashed; color: var(--w-faint); }
+@media (max-width: 720px) { .wf .tiles, .wf .kan { grid-template-columns: repeat(2, minmax(0,1fr)); } .wf .menu { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="wf">
+<section class="shot" id="now"><div class="head"><p class="mono label">Today’s layout</p><h2><span>Eighteen pills.</span> They all look alike.</h2></div><div class="frame"><div class="row"><div class="set"><span class="pill">Today</span><span class="pill">This week</span><span class="pill on">Board</span><span class="pill">Goals</span></div><div class="set"><span class="pill">Add goal</span><span class="pill">Add milestone</span><span class="go">Add task</span></div></div><div class="set"><span class="mono">Person</span><span class="pill on">Everyone</span><span class="pill">Malik</span><span class="pill">Muzamil</span><span class="pill">Usama</span></div><div class="set"><span class="mono">Tasks</span><span class="pill">All 8</span><span class="pill">Open 0</span><span class="pill">Not planned 0</span><span class="pill">To do 0</span><span class="pill on">In progress 0</span><span class="pill">Blocked 0</span><span class="pill">Done 8</span></div><span class="small">Showing 0 of 8 tasks. Clear filters.</span><span class="small">Use the status menu on a task to change its status.</span></div><ul class="notes"><li><span>Tabs, filters and buttons share one shape, so nothing stands out.</span></li><li><span>Open already includes To do, In progress and Blocked, but they all sit in one row.</span></li><li><span>Zeros fill the row. On Board, the filter repeats the columns.</span></li></ul></section>
+<section class="shot" id="a"><div class="head"><p class="mono label">Option A / One status menu / Recommended</p><h2><span>Two short rows.</span> Everything else tucks away.</h2></div><div class="frame"><div class="row"><div class="tabs"><b>Today</b><span>This week</span><span>Board</span><span>Goals</span></div><span class="go">Add</span></div><div class="row"><div class="set"><span class="ctl">Everyone</span><span class="av">MB</span><span class="av">MA</span><span class="av">US</span></div><div class="set"><span class="ctl"><span>Status</span>In progress <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span><span class="small">Clear</span></div></div><div class="menu"><p class="mono">Show</p><ul><li><span>All</span><i>12</i></li><li><span>Open</span><i>7</i></li><li><span>Done</span><i>5</i></li></ul><p class="mono">Open, by status</p><ul><li><span>To do</span><i>4</i></li><li class="on"><span>In progress</span><i>2</i></li><li><span>Blocked</span><i>1</i></li></ul><p class="mono">Planning</p><ul><li><span>Not planned</span><i>3</i></li></ul></div><div class="stub"><div class="bar" style="width:58%"></div><div class="bar" style="width:42%"></div><div class="bar" style="width:50%"></div></div></div><ul class="notes"><li><span>The menu is shown open here. It groups the choices, so the overlap makes sense.</span></li><li><span>Tabs are underlined text, people are initials, and Add opens a menu for task, milestone or goal.</span></li><li><span>Counts stay in the menu. Changing status takes two clicks.</span></li></ul></section>
+<section class="shot" id="b"><div class="head"><p class="mono label">Option B / Quick switch</p><h2><span>Five choices.</span> One click each.</h2></div><div class="frame"><div class="row"><div class="tabs"><b>Today</b><span>This week</span><span>Board</span><span>Goals</span></div><span class="go">Add</span></div><div class="row"><div class="set"><span class="ctl">Everyone</span><span class="av">MB</span><span class="av">MA</span><span class="av">US</span></div><div class="seg"><span>All</span><span>Open</span><span>Not planned</span><span class="on">In progress 2</span><span>Done</span></div></div><div class="stub"><div class="bar" style="width:58%"></div><div class="bar" style="width:42%"></div><div class="bar" style="width:50%"></div></div></div><ul class="notes"><li><span>The views you switch between most are one click away.</span></li><li><span>Only the selected choice shows its count.</span></li><li><span>To do and Blocked have no button. You find them under Open. It wraps onto two lines on a phone.</span></li></ul></section>
+<section class="shot" id="c"><div class="head"><p class="mono label">Option C / Numbers as filters</p><h2><span>The totals at the top</span> become the filters.</h2></div><div class="frame"><div class="row"><div class="tabs"><b>Today</b><span>This week</span><span>Board</span><span>Goals</span></div><span class="go">Add</span></div><div class="tiles"><div class="tile"><span class="mono">All</span><b>12</b></div><div class="tile"><span class="mono">Not planned</span><b>3</b></div><div class="tile on"><span class="mono">In progress</span><b>2</b></div><div class="tile"><span class="mono">Blocked</span><b>1</b></div><div class="tile"><span class="mono">Done</span><b>5</b></div></div><div class="set"><span class="ctl">Everyone</span><span class="av">MB</span><span class="av">MA</span><span class="av">US</span></div><div class="stub"><div class="bar" style="width:58%"></div><div class="bar" style="width:42%"></div><div class="bar" style="width:50%"></div></div></div><ul class="notes"><li><span>Replaces the totals at the top, so two sections become one.</span></li><li><span>Shows progress and filters tasks in the same place.</span></li><li><span>The tallest option. Goals and Overdue totals would need a new place.</span></li></ul></section>
+<section class="shot" id="d"><div class="head"><p class="mono label">Option D / Filter sentence</p><h2><span>Read it</span> like a sentence.</h2></div><div class="frame"><div class="row"><div class="tabs"><b>Today</b><span>This week</span><span>Board</span><span>Goals</span></div><span class="go">Add</span></div><p class="say">Showing <u>in-progress tasks <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></u> for <u>everyone <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></u></p><div class="stub"><div class="bar" style="width:58%"></div><div class="bar" style="width:42%"></div><div class="bar" style="width:50%"></div></div></div><ul class="notes"><li><span>The quietest option. It also explains what you are looking at.</span></li><li><span>Each underlined part opens a menu.</span></li><li><span>Less obvious to new people. Every change takes two clicks.</span></li></ul></section>
+<section class="shot" id="board"><div class="head"><p class="mono label">Goes with any option / Board</p><h2><span>The columns already show status.</span> Just fold away Done.</h2></div><div class="frame"><div class="row"><div class="tabs"><span>Today</span><span>This week</span><b>Board</b><span>Goals</span></div><span class="go">Add</span></div><div class="set"><span class="ctl">Everyone</span><span class="av">MB</span><span class="av">MA</span><span class="av">US</span></div><div class="kan"><div class="card"><span class="mono">To do 4</span><div class="bar"></div><div class="bar" style="width:70%"></div></div><div class="card"><span class="mono">In progress 2</span><div class="bar"></div></div><div class="card"><span class="mono">Blocked 1</span><div class="bar" style="width:80%"></div></div><div class="card fold"><span class="mono">Done 5</span><span class="small">Show</span></div></div></div><ul class="notes"><li><span>Board has no status filter, so you never get one wide, empty box.</span></li><li><span>Done starts folded. You can still drop a task on it, or open it to see finished work.</span></li><li><span>The column is called In progress everywhere on the page, instead of Doing.</span></li></ul></section>
+</main>
+</body>
+</html>
