@@ -49,7 +49,9 @@ function renderQueue(container, entries, emptyText) {
 }
 function render() {
   const ready = leads.filter(lead => !lead.waiting);
-  byId('count').textContent = ready.length + (ready.length === 1 ? ' action ready' : ' actions ready');
+  byId('count').textContent = ready.length
+    ? ready.length + (ready.length === 1 ? ' action ready' : ' actions ready')
+    : 'Queue complete';
   renderQueue(byId('ready'),ready,'You’re caught up.');
   renderQueue(byId('waiting'),leads.filter(lead => lead.waiting),'No leads waiting.');
   for (const field of ['name','next','last','subject','email']) {
