@@ -9,7 +9,7 @@ const storageKey = 'muzmesh-outreach-demo-v1';
 let leads = structuredClone(exampleLeads);
 let previousChange;
 let remote = false;
-let pending = false;
+let pending = location.protocol !== 'file:';
 try {
   const stored = localStorage.getItem(storageKey);
   if (stored) leads = JSON.parse(stored);
@@ -142,7 +142,8 @@ byId('reset').addEventListener('click', () => {
 async function connectDemoData() {
   try {
     const response = await fetch('/api/demo');
-    if (!response.ok) return;
+    if (response.status === 404) return;
+    if (!response.ok) throw new Error('Shared data unavailable');
     const data = await response.json();
     if (data.mode !== 'notion-demo') return;
     const contacted = new Set(data.contacted);
@@ -160,10 +161,12 @@ async function connectDemoData() {
     remote = true;
     byId('mode').textContent = 'Demo · Notion connected';
     byId('storage-note').textContent = 'Changes save to a dedicated fictional Notion demo. Emails are never sent.';
-    render();
   } catch {
-    // The portable local mode works without a network connection.
+    status.textContent = 'Shared demo data is unavailable. Changes will stay in this browser.';
+  } finally {
+    pending = false;
+    render();
   }
 }
-if (location.protocol !== 'file:') connectDemoData();
 render();
+if (pending) connectDemoData();

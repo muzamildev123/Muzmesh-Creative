@@ -1,6 +1,8 @@
 # Outreach Inbox demo
 
-A standalone browser app with fictional leads. Copy a draft, log an outreach action, then see the next lead. Logged demo actions persist in the browser by default. The app does not send email.
+[Open the Vercel demo](https://muzmesh-outreach-inbox-demo.vercel.app/).
+
+A standalone browser app with fictional leads. Copy a draft, log an outreach action, then see the next lead. Logged demo actions persist in the browser by default. The app does not send email. In connected mode, Vercel persists the sample follow-up state in the dedicated Notion test page.
 
 ## Run locally
 
