@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily goals wireframes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Low-fi. Dashed and faint = already in the tool. Solid = new or changed. All goals, tasks, counts and owners are examples. */
+:root { color-scheme: dark; --bg:#000000; --raise:#0E0E10; --text:#F4F4F1; --muted:rgba(244,244,241,.74); --faint:rgba(244,244,241,.56); --dim:#77777C; --hair:rgba(244,244,241,.16); --line:rgba(244,244,241,.30); --acc:#F2580F; --ink:#0E0E10; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:400 15px/1.45 "Inter Tight",system-ui,sans-serif; }
+h2,h3,p,ul { margin:0; padding:0; } ul { list-style:none; }
+.shot { padding:36px 32px; display:grid; grid-template-columns:minmax(0,1fr); gap:22px; background:var(--bg); border-bottom:1px solid var(--hair); }
+.mono { font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+.label { display:flex; align-items:center; gap:9px; } .label::before { content:""; width:5px; height:5px; background:var(--acc); flex:none; }
+.head { display:grid; gap:10px; } h2 { font-size:28px; font-weight:500; line-height:1.12; letter-spacing:-.025em; text-wrap:balance; } h2 span { color:var(--dim); }
+.frame { border:1.5px solid var(--line); border-radius:12px; padding:20px; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+.old { border:1px dashed var(--line); border-radius:8px; padding:12px 14px; color:var(--faint); font-size:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; }
+.notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 28px; font-size:14px; color:var(--muted); }
+.notes b { display:block; color:var(--text); font-weight:500; margin-bottom:2px; }
+.day { display:grid; grid-template-columns:64px minmax(0,1fr); gap:18px; align-items:start; }
+.date { border:1.5px solid var(--text); border-radius:8px; text-align:center; overflow:hidden; font-size:24px; line-height:1.7; }
+.date i { display:block; background:var(--text); color:var(--ink); font:500 11px/2 "JetBrains Mono",monospace; letter-spacing:.12em; }
+.tag { display:inline-block; justify-self:start; background:var(--text); color:var(--ink); border-radius:5px; padding:4px 9px; font:500 11.5px/1.3 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.tag.off { background:transparent; color:var(--muted); box-shadow:inset 0 0 0 1px var(--line); }
+.o { width:18px; height:18px; border:1.5px solid var(--text); border-radius:50%; flex:none; margin-top:2px; } .o.on { background:var(--text); }
+.x { width:14px; height:14px; border:1.5px solid var(--line); border-radius:3px; flex:none; margin-top:3px; } .x.on { background:var(--muted); }
+.goal { display:flex; gap:11px; min-width:0; font-size:17px; font-weight:500; line-height:1.35; }
+.task { display:flex; gap:10px; min-width:0; font-size:14px; color:var(--muted); } .task span { flex:1; min-width:0; } .task em { font-style:normal; color:var(--faint); font-size:13px; }
+.small { font-size:13px; color:var(--faint); }
+.card { border:1.5px solid var(--text); border-radius:8px; padding:16px; display:grid; gap:12px; align-content:start; min-width:0; } .card.was { border:1px dashed var(--line); }
+.cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .stack { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; }
+.add { border:1.5px dashed var(--text); border-radius:6px; padding:8px 12px; font-size:14px; color:var(--muted); justify-self:start; }
+.between { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 14px; }
+.lane { border:1.5px solid var(--text); border-radius:8px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); }
+.lane > div { padding:18px; display:grid; gap:12px; align-content:start; min-width:0; } .lane > div + div { border-left:1px solid var(--line); }
+.rows { border-top:1.5px solid var(--text); } .rows li { display:grid; grid-template-columns:136px minmax(0,1fr) 92px 92px; gap:8px 16px; align-items:center; padding:13px 0; border-bottom:1px solid var(--line); }
+.rows .small { text-align:right; }
+.seg { display:flex; flex-wrap:wrap; gap:8px; } .seg span { border:1.5px solid var(--line); border-radius:8px; padding:9px 14px; font-size:14px; color:var(--muted); } .seg .on { border-color:var(--text); color:var(--text); background:var(--raise); box-shadow:inset 0 -2px 0 var(--text); }
+.person { padding-bottom:12px; border-bottom:1px dashed var(--line); color:var(--faint); }
+.scroll { overflow-x:auto; } .grid { display:grid; grid-template-columns:132px repeat(5,minmax(150px,1fr)); min-width:900px; border:1.5px solid var(--text); border-radius:8px; overflow:hidden; }
+.grid > div { padding:12px; border-right:1px solid var(--hair); border-bottom:1px solid var(--hair); font-size:14px; display:flex; gap:9px; align-items:flex-start; min-width:0; } .grid .t { background:var(--raise); } .grid .none { color:var(--faint); }
+.grid .wide { grid-column:1 / -1; border-top:1px dashed var(--line); color:var(--faint); }
+@media (max-width:720px) {
+  .shot { padding:28px 16px; } .frame { padding:14px; } h2 { font-size:24px; }
+  .notes,.cols,.lane { grid-template-columns:minmax(0,1fr); } .lane > div + div { border-left:0; border-top:1px solid var(--line); }
+  .day { grid-template-columns:54px minmax(0,1fr); gap:12px; } .day .side { align-self:center; }
+  .rows li { grid-template-columns:minmax(0,1fr) auto; } .rows .goal { grid-column:1 / -1; grid-row:2; } .rows li .small:last-child { grid-column:2; grid-row:1; } .rows li .small:nth-child(3) { grid-column:1 / -1; text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<section class="shot" id="now">
+  <div class="head"><p class="mono label">Today / Current layout</p><h2><span>Three areas of work.</span> Room for one goal.</h2></div>
+  <div class="frame">
+    <div class="day"><div class="date"><i>MON</i>30</div><div class="stack"><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div></div></div>
+    <div class="cols"><div class="old">Person 1's tasks</div><div class="old">Person 2's tasks</div><div class="old">Person 3's tasks</div></div>
+  </div>
+  <ul class="notes"><li><b>Only one area shows</b>Development and Social media have no result to aim for.</li><li><b>The tool blocks a second goal</b>It allows one goal per day. It needs to allow one per category per day.</li><li><b>Goals and tasks are separate</b>The goal has a category, but the tasks are grouped by person.</li></ul>
+</section>
+
+<section class="shot" id="a">
+  <div class="head"><p class="mono label">Option A / Goals side by side</p><h2><span>One card per area.</span> See the whole day at once.</h2></div>
+  <div class="frame">
+    <div class="old"><span>This week's milestone</span><span>Book 1 call</span></div>
+    <div class="day drop"><div class="date"><i>MON</i>30</div><div class="side stack"><div class="between"><span class="mono">Today's goals / 1 of 3 reached</span><span class="add">Add goal</span></div></div></div>
+    <div class="cols">
+      <div class="card"><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div><span class="small">1 of 2 tasks done · Owner 1</span></div>
+      <div class="card"><span class="tag">Development</span><div class="goal"><i class="o"></i>Contact form live and tested</div><span class="small">0 of 2 tasks done · Owner 2</span></div>
+      <div class="card"><span class="tag">Social media</span><div class="goal"><i class="o on"></i>3 LinkedIn posts scheduled</div><span class="small">2 of 2 tasks done · Owner 3</span></div>
+    </div>
+    <div class="cols"><div class="old">Person 1's tasks</div><div class="old">Person 2's tasks</div><div class="old">Person 3's tasks</div></div>
+  </div>
+  <ul class="notes"><li><b>Best for</b>A quick daily check-in. Every area gets equal space.</li><li><b>Downside</b>A fourth goal starts a new row. Goals and tasks are still in separate places.</li><li><b>Size of change: small</b>The people cards below stay as they are.</li></ul>
+</section>
+
+<section class="shot" id="b">
+  <div class="head"><p class="mono label">Option B / Category lanes / Recommended</p><h2><span>The result on the left.</span> The work to get there on the right.</h2></div>
+  <div class="frame">
+    <div class="old"><span>This week's milestone</span><span>Book 1 call</span></div>
+    <div class="day drop"><div class="date"><i>MON</i>30</div><div class="side between"><span class="mono">Today's goals / 1 of 3 reached</span><div class="seg"><span class="on">By category</span><span>By person</span></div></div></div>
+    <div class="stack">
+      <div class="lane"><div><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div><span class="small">1 of 2 tasks done</span></div>
+        <div><div class="task"><i class="x on"></i><span>Check which leads were emailed</span><em>Owner 1</em></div><div class="task"><i class="x"></i><span>Contact the 4 past clients</span><em>Owner 1</em></div></div></div>
+      <div class="lane"><div><span class="tag">Development</span><div class="goal"><i class="o"></i>Contact form live and tested</div><span class="small">0 of 2 tasks done</span></div>
+        <div><div class="task"><i class="x"></i><span>Connect the form</span><em>Owner 2</em></div><div class="task"><i class="x"></i><span>Send a test from a phone and a laptop</span><em>Owner 2</em></div></div></div>
+      <div class="lane"><div><span class="tag">Social media</span><div class="goal"><i class="o on"></i>3 LinkedIn posts scheduled</div><span class="small">2 of 2 tasks done</span></div>
+        <div><div class="task"><i class="x on"></i><span>Write 3 posts</span><em>Owner 3</em></div><div class="task"><i class="x on"></i><span>Schedule 3 posts</span><em>Owner 3</em></div></div></div>
+      <span class="add">Add a goal for another category</span>
+    </div>
+  </div>
+  <ul class="notes"><li><b>Best for</b>A team split by role. Each goal sits beside the tasks that lead to it, even before they have owners.</li><li><b>Downside</b>A longer page. Tasks need a category, or they go in a No category lane.</li><li><b>Size of change: medium</b>Adds a new view. By person keeps today's people cards and the 3-task limit.</li></ul>
+</section>
+
+<section class="shot" id="c">
+  <div class="head"><p class="mono label">Option C / A goal for each person</p><h2><span>Find your card.</span> Your goal is at the top.</h2></div>
+  <div class="frame">
+    <div class="old"><span>This week's milestone</span><span>Book 1 call</span></div>
+    <div class="day drop"><div class="date"><i>MON</i>30</div><div class="side"><span class="mono">Today's goals / 1 of 3 reached</span></div></div>
+    <div class="cols">
+      <div class="card"><div class="person">Person 1</div><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div><div class="task"><i class="x on"></i><span>Check which leads were emailed</span></div><div class="task"><i class="x"></i><span>Contact the 4 past clients</span></div></div>
+      <div class="card"><div class="person">Person 2</div><span class="tag">Development</span><div class="goal"><i class="o"></i>Contact form live and tested</div><div class="task"><i class="x"></i><span>Connect the form</span></div><div class="task"><i class="x"></i><span>Send a test from a phone and a laptop</span></div></div>
+      <div class="card"><div class="person">Person 3</div><span class="tag">Social media</span><div class="goal"><i class="o on"></i>3 LinkedIn posts scheduled</div><div class="task"><i class="x on"></i><span>Write 3 posts</span></div><div class="task"><i class="x on"></i><span>Schedule 3 posts</span></div></div>
+    </div>
+  </div>
+  <ul class="notes"><li><b>Best for</b>Clear ownership, if each person mostly covers one area.</li><li><b>Downside</b>Every goal needs an owner. It's less clear when people share a goal or cover two areas.</li><li><b>Size of change: small to medium</b>Adds owners to daily goals. Goals without an owner need their own space.</li></ul>
+</section>
+
+<section class="shot" id="d">
+  <div class="head"><p class="mono label">Option D / Goal checklist</p><h2><span>One line per goal.</span> Tick them off.</h2></div>
+  <div class="frame">
+    <div class="old"><span>This week's milestone</span><span>Book 1 call</span></div>
+    <div class="day drop"><div class="date"><i>MON</i>30</div><div class="side between"><span class="mono">Today's goals / 1 of 3 reached</span><span class="add">Add goal</span></div></div>
+    <ul class="rows">
+      <li><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div><span class="small">1 of 2 tasks</span><span class="small">Owner 1</span></li>
+      <li><span class="tag">Development</span><div class="goal"><i class="o"></i>Contact form live and tested</div><span class="small">0 of 2 tasks</span><span class="small">Owner 2</span></li>
+      <li><span class="tag">Social media</span><div class="goal"><i class="o on"></i>3 LinkedIn posts scheduled</div><span class="small">2 of 2 tasks</span><span class="small">Owner 3</span></li>
+    </ul>
+    <div class="cols"><div class="old">Person 1's tasks</div><div class="old">Person 2's tasks</div><div class="old">Person 3's tasks</div></div>
+  </div>
+  <ul class="notes"><li><b>Best for</b>Keeping the page short. It stays tidy with five or more goals.</li><li><b>Downside</b>The goals stand out less. Goals and tasks are still in separate places.</li><li><b>Size of change: smallest</b>Today's single goal becomes a list.</li></ul>
+</section>
+
+<section class="shot" id="e">
+  <div class="head"><p class="mono label">Option E / Category switch</p><h2><span>Choose your area.</span> Hide the rest.</h2></div>
+  <div class="frame">
+    <div class="old"><span>This week's milestone</span><span>Book 1 call</span></div>
+    <div class="day drop"><div class="date"><i>MON</i>30</div><div class="side stack"><span class="mono">Today's goals / 1 of 3 reached</span><div class="seg"><span class="on">Sales / open</span><span>Development / open</span><span>Social media / reached</span></div></div></div>
+    <div class="card"><span class="tag">Sales</span><div class="goal"><i class="o"></i>All 4 past clients contacted</div><span class="small">1 of 2 tasks done · Owner 1</span>
+      <div class="task"><i class="x on"></i><span>Check which leads were emailed</span><em>Owner 1</em></div><div class="task"><i class="x"></i><span>Contact the 4 past clients</span><em>Owner 1</em></div></div>
+  </div>
+  <ul class="notes"><li><b>Best for</b>Focusing on your own area, especially on a phone.</li><li><b>Downside</b>You can't read every goal at once, so it's weaker for team check-ins.</li><li><b>Size of change: medium</b>The switch would replace the category filter in Today and remember your choice.</li></ul>
+</section>
+
+<section class="shot" id="week">
+  <div class="head"><p class="mono label">This week / Works with any option</p><h2><span>One row per area.</span> Five days of results.</h2></div>
+  <div class="frame"><div class="scroll"><div class="grid">
+    <div></div><div class="t mono">Mon 30 / Today</div><div class="mono">Tue 1</div><div class="mono">Wed 2</div><div class="mono">Thu 3</div><div class="mono">Fri 4</div>
+    <div><span class="tag">Sales</span></div><div class="t"><i class="o"></i>4 past clients contacted</div><div><i class="o"></i>All 9 leads contacted</div><div><i class="o"></i>19 leads contacted</div><div><i class="o"></i>Follow-ups sent</div><div><i class="o"></i>1 call booked</div>
+    <div><span class="tag">Development</span></div><div class="t"><i class="o"></i>Contact form live</div><div class="none">Add goal</div><div><i class="o"></i>Page speed checked</div><div class="none">Add goal</div><div><i class="o"></i>Fixes live</div>
+    <div><span class="tag">Social media</span></div><div class="t"><i class="o on"></i>3 posts scheduled</div><div><i class="o"></i>3 posts scheduled</div><div><i class="o"></i>3 posts scheduled</div><div><i class="o"></i>3 posts scheduled</div><div><i class="o"></i>Results reviewed</div>
+    <div class="wide">People and their tasks stay below, as they are now</div>
+  </div></div></div>
+  <ul class="notes"><li><b>Plan by area</b>Read across to see how each area's week builds up.</li><li><b>Gaps are fine</b>An area without a goal that day shows Add goal. It never counts as missed.</li><li><b>Keep the weekly count fair</b>Only goals under the same monthly goal count towards the weekly milestone. The rest still count in the day's total.</li></ul>
+</section>
+</body>
+</html>
