@@ -108,6 +108,7 @@ Wrap the page in `<body class="mm">` and load `tokens.css` then `brand.css`. The
 | `.mm-btn.is-sm` | 34px small button. |
 | `.mm-link` | Inline link with an orange underline. |
 | `.mm-chip`, `.mm-input`, `.mm-error` | Filter chips, pill inputs, error text. |
+| `.mm-select`, `.mm-select.is-sm` | Drop-downs with our own arrow, correctly spaced. Use these for every drop-down on a website. |
 | `.mm-panel` | Raised panel with a hairline ring, 16px radius. |
 | `.mm-window` + `.mm-window-bar` | Browser window frame for showing real work. Client brands stay inside it. |
 | `.mm-dots` | 24px dotted workbench background. |
@@ -116,6 +117,25 @@ Wrap the page in `<body class="mm">` and load `tokens.css` then `brand.css`. The
 | `[data-theme="paper"]` | Switches any element (or the whole page) to the Paper theme. |
 
 Buttons say what happens, in the first person for the main action: “Plan my launch”, “See what’s included”, “Build my idea”. Never “Get started”, “Learn more” or “Click here”.
+
+**Drop-downs.** An arrow pushed against the right edge is a common sign of a generated page. Never ship one.
+
+- Never use the browser's default arrow: padding can't move it. Set `appearance: none` and `-webkit-appearance: none`, then draw the `chevron-down` icon at 10 to 16px, in the text colour.
+- The arrow sits **at least 12px from the right edge**. If the left padding is bigger, match it.
+- Keep **at least 8px between the text and the arrow**. Right padding = edge gap + arrow width + 8px or more (a 12px arrow needs at least 32px; we use 36px).
+- Centre the arrow vertically. Long text is cut off with an ellipsis before the arrow, never underneath it.
+- This covers every drop-down: forms, filters, small pills, underlined fields, side panels and custom menu buttons. Check each one with its longest option, at desktop and phone widths.
+- Set the arrow after any `background` shorthand, which would remove it.
+
+```css
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23F4F4F1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px;
+}
+```
+
+On paper, change the arrow's `%23F4F4F1` to `%231D1D1F`.
 
 Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. Use only the set in `docs/brand/icons/` ({{ICON_COUNT}} icons: {{ICON_LIST}}). Never a sparkle, magic wand, robot or brain.
 
@@ -271,6 +291,7 @@ Plain and short. Name, MuzMesh, one link in the signature. No image banners.
 - [ ] Text contrast at least 4.5:1 (use the pairs in section 3).
 - [ ] No emoji, sparkles, robots or gradients on text. Generated images use the prompt library and aren’t shown as real people or work.
 - [ ] Copy is short and every number is true.
+- [ ] Every drop-down uses our own arrow, at least 12px from the right edge and 8px from the text. Checked with the longest option.
 - [ ] Works at 360px wide with no sideways scroll; respects reduced motion.
 
-Run `node docs/brand/ai/check-brand.mjs <file>` on any HTML or CSS file to catch off-brand colours, fonts, off-scale type sizes, letter spacing and weights, emoji and banned words.
+Run `node docs/brand/ai/check-brand.mjs <file>` on any HTML or CSS file to catch off-brand colours, fonts, off-scale type sizes, letter spacing and weights, emoji, banned words and badly spaced drop-down arrows. If a page's styles are in another file, pass both files together.

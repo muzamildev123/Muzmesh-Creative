@@ -253,7 +253,7 @@
 .mm-link { color: inherit; text-decoration: underline; text-decoration-color: var(--mm-accent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .mm-link:hover { color: var(--mm-accent-text); }
 
-/* ---------- chips, inputs ---------- */
+/* ---------- chips, inputs, drop-downs ---------- */
 .mm-chip {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
   height: 30px; padding: 0 13px; border-radius: var(--mm-radius-pill);
@@ -272,6 +272,18 @@
 .mm-input::placeholder { color: var(--mm-text-faint); }
 .mm-input:focus { box-shadow: inset 0 0 0 1px var(--mm-accent), var(--mm-shadow-focus); }
 .mm-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--mm-danger); }
+/* drop-down: our own arrow, never the browser's. 20px from the edge (12px is the minimum), and long text stops before it. */
+.mm-select {
+  box-sizing: border-box; width: 100%; height: 52px; padding: 0 48px 0 20px; border: 0; border-radius: var(--mm-radius-pill);
+  appearance: none; -webkit-appearance: none; cursor: pointer; outline: none; text-overflow: ellipsis;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23F4F4F1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 20px center / 16px 16px no-repeat var(--mm-surface-2);
+  color: var(--mm-text); font: inherit; font-size: 16px; box-shadow: inset 0 0 0 1px var(--mm-border); transition: box-shadow var(--mm-dur-base);
+}
+.mm-select.is-sm { height: 36px; padding: 0 38px 0 14px; font-size: var(--mm-type-ui); background-position: right 14px center; background-size: 12px 12px; }
+[data-theme="paper"] .mm-select, .mm-select[data-theme="paper"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%231D1D1F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.mm-select:focus { box-shadow: inset 0 0 0 1px var(--mm-accent), var(--mm-shadow-focus); }
+.mm-select[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--mm-danger); }
+.mm-select option { background: var(--mm-surface-2); color: var(--mm-text); }
 .mm-error { font-size: 13px; color: var(--mm-danger); }
 
 /* ---------- surfaces ---------- */
@@ -286,7 +298,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mm-live { animation: none; }
-  .mm-btn, .mm-chip, .mm-input { transition: none; }
+  .mm-btn, .mm-chip, .mm-input, .mm-select { transition: none; }
 }
 
 /* ===== guideline page only (g- prefix) =====
@@ -423,6 +435,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-ticket .f { padding: 14px 22px 18px; display: flex; justify-content: space-between; align-items: end; }
 .g-ticket .f b { font-size: 30px; font-weight: 500; letter-spacing: -.04em; font-feature-settings: var(--mm-features-num);}
 .g-ticket .f small { font-family: var(--mm-font-mono); font-size: 12px; color: #595857; margin-left: 3px; letter-spacing: 0; font-weight: 400; }
+
+/* the wrong way to place a drop-down arrow, drawn on purpose */
+.g-badsel { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 1px 0 20px; border-radius: var(--mm-radius-md); background: var(--mm-surface-2); box-shadow: inset 0 0 0 1px var(--mm-danger); font-size: 16px; min-width: 0; }
+.g-badsel span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.g-badsel svg { width: 16px; height: 16px; flex: none; }
+.g-badsel.is-sm { height: 36px; padding-left: 14px; font-size: 14px; }
 
 /* spacing / radius */
 .g-space { display: grid; gap: 8px; }
@@ -1251,6 +1269,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-stage"><div class="g-demo"><button class="mm-chip" type="button">AI note-taker for doctors</button><button class="mm-chip" type="button" aria-pressed="true">ChatGPT for lawyers</button><button class="mm-chip" type="button">AI copilot for sales teams</button></div><div class="g-cap"><span>.mm-chip · pressed</span><span>30px</span></div></div>
         <div class="g-stage"><div class="g-demo col"><label class="mm-micro" for="g-in1">Work email</label><input class="mm-input" id="g-in1" placeholder="you@startup.ai"><input class="mm-input" id="g-in2" value="founder@" aria-invalid="true" aria-describedby="g-err"><span class="mm-error" id="g-err">Add the rest of your email so we can send the plan.</span></div><div class="g-cap"><span>.mm-input · invalid · .mm-error</span><span>focus = orange ring</span></div></div>
       </div>
+      <h3>Drop-downs</h3>
+      <p class="g-p">An arrow pushed against the edge is a common sign of a generated page. <b>Never use the browser’s arrow</b>, because padding can’t move it. Draw our chevron <b>at least 12px from the right edge</b> and <b>8px from the text</b>. Long text stops before the arrow. This covers forms, filters, small pills, underlined fields and custom menus.</p>
+      <div class="g-cols-2">
+        <div class="g-stage"><div class="g-demo col"><label class="mm-micro" for="g-sel1">Right</label><select class="mm-select" id="g-sel1"><option>Get 1 qualified opportunity: a call booked or a quote requested</option><option>Book a call</option></select><select class="mm-select is-sm" aria-label="Small drop-down example"><option>Not planned</option><option>In progress</option></select></div><div class="g-cap"><span>.mm-select · .is-sm</span><span>20px / 14px from edge</span></div></div>
+        <div class="g-stage"><div class="g-demo col"><span class="mm-micro">Wrong</span><div class="g-badsel" role="img" aria-label="Wrong: the arrow touches the right edge"><span>Get 1 qualified opportunity: a call booked or a quote requested</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div><div class="g-badsel is-sm" role="img" aria-label="Wrong: the arrow touches the right edge"><span>Not planned</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></div></div><div class="g-cap"><span>Arrow against the edge</span><span>never</span></div></div>
+      </div>
       <div class="g-cols-2">
         <div class="g-stage"><div class="g-demo col"><div class="mm-panel" style="display:grid;gap:12px"><span class="mm-label is-quiet">In your kit</span><span class="mm-h4">Five days, one kit.</span><span class="mm-small">Logo, brand guidelines, landing page, social post kit, product intro video, analytics, CRM and a site you can edit.</span></div></div><div class="g-cap"><span>.mm-panel on black</span><span>radius 16 · raise-1</span></div></div>
         <div class="g-stage"><div class="g-demo col"><div class="mm-window"><div class="mm-window-bar"><i></i><i></i><i></i></div><div style="min-height:150px;display:grid;place-items:center;font-family:var(--mm-font-mono);font-size:12px;color:var(--mm-text-faint)">bookly.ai</div></div></div><div class="g-cap"><span>.mm-window: frames every screenshot of work</span><span>radius 12</span></div></div>
@@ -1534,6 +1558,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 Essentials: black page #000000; text bone #F4F4F1 (never pure white); one accent, orange #F2580F, only for the single primary button per view, the 5px square before labels, live dots and focus rings, always with dark text #0E0E10 on it. Paper theme for documents: #F3F0E8 page, ink #1D1D1F text, orange text #B33A06.
 Inter Tight for all text (400-700); JetBrains Mono only for UPPERCASE labels and data. Two-tone headlines: dim setup, bright payoff. Every section opens with a mono label.
 Show real work in browser frames. No emoji, sparkles, robots, glowing brains, gradients on text or AI-generated people.
+Drop-downs: draw our own arrow (never the browser's), 12px+ from the right edge and 8px+ from the text.
 Copy: short, plain, founder to founder. Exact true numbers. Never: unlock, seamless, revolutionary, AI-powered, game-changer.
 Use only colours and fonts in BRAND.md. Before answering, run its section 13 checklist.</pre>
       </div>
@@ -1731,6 +1756,7 @@ Wrap the page in `<body class="mm">` and load `tokens.css` then `brand.css`. The
 | `.mm-btn.is-sm` | 34px small button. |
 | `.mm-link` | Inline link with an orange underline. |
 | `.mm-chip`, `.mm-input`, `.mm-error` | Filter chips, pill inputs, error text. |
+| `.mm-select`, `.mm-select.is-sm` | Drop-downs with our own arrow, correctly spaced. Use these for every drop-down on a website. |
 | `.mm-panel` | Raised panel with a hairline ring, 16px radius. |
 | `.mm-window` + `.mm-window-bar` | Browser window frame for showing real work. Client brands stay inside it. |
 | `.mm-dots` | 24px dotted workbench background. |
@@ -1739,6 +1765,25 @@ Wrap the page in `<body class="mm">` and load `tokens.css` then `brand.css`. The
 | `[data-theme="paper"]` | Switches any element (or the whole page) to the Paper theme. |
 
 Buttons say what happens, in the first person for the main action: “Plan my launch”, “See what’s included”, “Build my idea”. Never “Get started”, “Learn more” or “Click here”.
+
+**Drop-downs.** An arrow pushed against the right edge is a common sign of a generated page. Never ship one.
+
+- Never use the browser's default arrow: padding can't move it. Set `appearance: none` and `-webkit-appearance: none`, then draw the `chevron-down` icon at 10 to 16px, in the text colour.
+- The arrow sits **at least 12px from the right edge**. If the left padding is bigger, match it.
+- Keep **at least 8px between the text and the arrow**. Right padding = edge gap + arrow width + 8px or more (a 12px arrow needs at least 32px; we use 36px).
+- Centre the arrow vertically. Long text is cut off with an ellipsis before the arrow, never underneath it.
+- This covers every drop-down: forms, filters, small pills, underlined fields, side panels and custom menu buttons. Check each one with its longest option, at desktop and phone widths.
+- Set the arrow after any `background` shorthand, which would remove it.
+
+```css
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23F4F4F1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px;
+}
+```
+
+On paper, change the arrow's `%23F4F4F1` to `%231D1D1F`.
 
 Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. Use only the set in `docs/brand/icons/` (28 icons: arrow-right, arrow-up-right, arrow-down, chevron-down, check, plus, minus, close, menu, search, mail, chat, calendar, clock, ticket, window, layers, pen, video, play, chart, users, globe, lock, link, download, pin, info). Never a sparkle, magic wand, robot or brain.
 
@@ -2099,9 +2144,10 @@ Plain and short. Name, MuzMesh, one link in the signature. No image banners.
 - [ ] Text contrast at least 4.5:1 (use the pairs in section 3).
 - [ ] No emoji, sparkles, robots or gradients on text. Generated images use the prompt library and aren’t shown as real people or work.
 - [ ] Copy is short and every number is true.
+- [ ] Every drop-down uses our own arrow, at least 12px from the right edge and 8px from the text. Checked with the longest option.
 - [ ] Works at 360px wide with no sideways scroll; respects reduced motion.
 
-Run `node docs/brand/ai/check-brand.mjs <file>` on any HTML or CSS file to catch off-brand colours, fonts, off-scale type sizes, letter spacing and weights, emoji and banned words.
+Run `node docs/brand/ai/check-brand.mjs <file>` on any HTML or CSS file to catch off-brand colours, fonts, off-scale type sizes, letter spacing and weights, emoji, banned words and badly spaced drop-down arrows. If a page's styles are in another file, pass both files together.
 </script>
 
       <h3>Check what comes back</h3>
@@ -2180,6 +2226,7 @@ landing.html
         <div><span class="g-tag fix">Added</span><span><b>AI ready.</b> The rules now ship as <code>BRAND.md</code>, a short system prompt, a starter page and a checker, generated from the same tokens, so any AI tool produces on-brand work.</span></div>
         <div><span class="g-tag fix">Added</span><span><b>Image prompt library.</b> One brand style block, an avoid list and seven ready prompts with Midjourney versions, plus where generated images may and may not be used. The old “never generated” rule now reads: never as proof of real people or work.</span></div>
         <div><span class="g-tag fix">Fixed</span><span><b>Typography drift.</b> The homepage used 70 font sizes, 25 letter-spacing values and three weights for buttons. The system now has one tracking value per size, four weights with one job each, eyebrows in mono only, tabular figures on numbers, and a checker that flags off-scale sizes, tracking and weights. The guideline itself was brought onto the same scale.</span></div>
+        <div><span class="g-tag fix">Added</span><span><b>Drop-down arrows.</b> Browser arrows sat against the right edge. There is now a spacing rule, an <code>.mm-select</code> style, a right and wrong example, a checklist item and a check in <code>check-brand.mjs</code>.</span></div>
         <div><span class="g-tag">Follow-up</span><span><b>Typography fixes for home.css.</b> Display H1 tracking −0.025em → −0.035em (it was looser than H2). Eyebrows <code>.peye</code>, <code>.rf-eye</code>, <code>.fq-eye</code>, <code>.kch b</code> (11px Inter Tight caps) → <code>.mm-label</code>. Buttons <code>.go</code>, <code>.lc-send</code>, <code>.pill</code> 500 → 600. Big numbers <code>.tke b</code> 700 and <code>.tkp b</code> 600 → 500 with tabular figures. Sizes 12.5, 13.5, 14.5, 15.5 and 18px → the nearest step. Mono tracking (8 values) → +0.06em or +0.12em.</span></div>
         <div><span class="g-tag">Follow-up</span><span><b>Point home.css at the tokens.</b> Once the homepage PR is merged, its local <code>--y</code>, <code>--fg</code> and <code>--raise</code> variables can read from tokens.css. Values already match, apart from the hover and faint fixes above.</span></div>
         <div><span class="g-tag open">Open</span><span><b>Our own photos.</b> The example photos are stock (credited). Shoot a few real work sessions to replace them.</span></div>
