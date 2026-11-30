@@ -9,9 +9,6 @@ import Faq from '@/components/home/Faq.astro';
 import LaunchBrief from '@/components/home/LaunchBrief.astro';
 import HomeFooter from '@/components/home/HomeFooter.astro';
 import { getHome, tokens, plain } from '@/lib/home';
-// The scripts run inline, right after the markup, exactly as in the prototype,
-// so the story is set up before the first paint.
-import storyJs from '@/scripts/home/story.js?raw';
 import faqJs from '@/scripts/home/faq.js?raw';
 import briefJs from '@/scripts/home/brief.js?raw';
 import footerJs from '@/scripts/home/footer.js?raw';
@@ -26,7 +23,10 @@ const t = tokens(c);
   <Faq c={c} t={t} />
   <LaunchBrief c={c} t={t} />
   <HomeFooter c={c} t={t} />
-  <script is:inline set:html={storyJs} />
+  <script>
+    import '@/scripts/home/story.js';
+    import 'lenis/dist/lenis.css';
+  </script>
   <script is:inline set:html={faqJs} />
   <script is:inline set:html={briefJs} />
   <script is:inline set:html={footerJs} />
