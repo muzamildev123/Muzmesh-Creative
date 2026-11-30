@@ -1,0 +1,170 @@
+<title>MuzMesh X Profile</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Brand v2, Launch theme only (single dark look by brand rule). Asset gallery: X profile preview, then one row per X slot. */
+  :root {
+    --mm-bg: #000000; --mm-surface: #0E0E10; --mm-surface-2: #141418;
+    --mm-text: #F4F4F1; --mm-text-muted: rgba(244,244,241,.74); --mm-text-faint: rgba(244,244,241,.56);
+    --mm-text-dim: #77777C; --mm-hair: rgba(244,244,241,.16); --mm-border: rgba(244,244,241,.30);
+    --mm-accent: #F2580F; --mm-on-accent: #0E0E10;
+    --mm-font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
+    --mm-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--mm-bg); color: var(--mm-text); font-family: var(--mm-font-sans); font-size: 15px; line-height: 1.55; font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-block: 56px 96px; display: flex; flex-direction: column; gap: 64px; }
+  .label { font-family: var(--mm-font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-text-muted); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .label::before { content: ""; width: 5px; height: 5px; background: var(--mm-accent); }
+  .micro { font-family: var(--mm-font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mm-text-faint); }
+  h1 { margin: 16px 0 0; font-weight: 500; font-size: clamp(40px, 4.6vw, 72px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+  h1 .dim { color: var(--mm-text-dim); }
+  h2 { margin: 12px 0 0; font-weight: 500; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -.025em; }
+  .lead { margin: 20px 0 0; max-width: 40ch; font-size: 17px; line-height: 1.5; letter-spacing: -.01em; color: var(--mm-text-muted); text-wrap: pretty; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+  .meta span { font-family: var(--mm-font-mono); font-size: 12px; color: var(--mm-text-faint); }
+
+  .asset { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; border-top: 1px solid var(--mm-hair); padding-top: 32px; }
+  .asset.square { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .frame { background: var(--mm-surface-2); border: 1px solid var(--mm-hair); border-radius: 12px; overflow: hidden; }
+  .frame img { display: block; width: 100%; height: auto; }
+  .frame.round { border-radius: 50%; max-width: 360px; }
+  .info { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .info p { margin: 0; color: var(--mm-text-muted); font-size: 15px; max-width: 46ch; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+  dt { font-family: var(--mm-font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mm-text-faint); padding-top: 2px; }
+  dd { margin: 0; font-family: var(--mm-font-mono); font-size: 12px; color: var(--mm-text-muted); font-feature-settings: "tnum" 1, "lnum" 1; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font-family: var(--mm-font-sans); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--mm-border); color: var(--mm-text); background: transparent; }
+  .btn:hover { border-color: var(--mm-text); }
+  .btn.primary { background: var(--mm-accent); border-color: var(--mm-accent); color: var(--mm-on-accent); }
+  .btn.primary:hover { background: #FF6A20; border-color: #FF6A20; }
+  .btn:focus-visible { outline: 2px solid var(--mm-accent); outline-offset: 2px; }
+
+  .copy { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--mm-hair); }
+  .row { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--mm-hair); }
+  .row .txt { font-size: 17px; line-height: 1.5; letter-spacing: -.01em; white-space: pre-line; min-width: 0; }
+  .row .btn { height: 34px; padding: 0 14px; font-size: 14px; }
+  .note { font-family: var(--mm-font-mono); font-size: 12px; color: var(--mm-text-faint); }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--mm-hair); padding-top: 24px; }
+  footer a { color: var(--mm-text-muted); font-family: var(--mm-font-mono); font-size: 12px; text-decoration: none; border-bottom: 1px solid var(--mm-accent); }
+
+  .profile { max-width: 640px; border: 1px solid var(--mm-hair); border-radius: 16px; overflow: hidden; background: var(--mm-bg); }
+  .profile .cover { display: block; width: 100%; height: auto; }
+  .profile .body { padding: 0 16px 20px; }
+  .profile .face { display: block; width: 23.5%; margin-top: -11.75%; border-radius: 50%; border: 4px solid var(--mm-bg); box-shadow: 0 0 0 1px var(--mm-hair); position: relative; }
+  .profile .name { margin: 12px 0 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  .profile .bio { margin: 12px 0 0; font-size: 15px; line-height: 1.55; }
+  .profile .url { margin: 12px 0 0; font-family: var(--mm-font-mono); font-size: 12px; color: var(--mm-text-muted); }
+  .section-head { display: flex; flex-direction: column; gap: 0; align-items: flex-start; margin-bottom: 24px; }
+  h2 .dim { color: var(--mm-text-dim); }
+  .info .status { min-height: 20px; font-size: 12px; color: var(--mm-text-faint); }
+  [hidden] { display: none !important; }
+  .row .btn { justify-self: start; }
+  .btn[disabled] { cursor: wait; color: var(--mm-text-faint); }
+
+  @media (max-width: 800px) {
+    .asset, .asset.square { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="label">X · brand v2</span>
+    <h1><span class="dim">One profile.</span> Ready to upload.</h1>
+    <p class="lead">Header, profile picture, name and bio for the MuzMesh X account. They match our Facebook page.</p>
+    <div class="meta"><span>Updated 30 Nov 2026</span><span>usamasaleem/Socials</span></div>
+  </header>
+
+  <section>
+    <div class="section-head"><span class="label">Preview</span><h2><span class="dim">Four parts.</span> One profile.</h2></div>
+    <div class="profile">
+      <img class="cover" src="x-header@2x.png" alt="X header preview">
+      <div class="body">
+        <img class="face" src="x-profile-picture.png" alt="MuzMesh m. profile picture in a circle">
+        <p class="name">MuzMesh Creative</p>
+        <p class="bio">The AI Starter Kit for AI startups: landing page, social, AI search and CRM. Designed by people. Building something? DM us.</p>
+        <p class="url">muzmeshcreative.com</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Approximate layout. X may crop the header differently on some screens.</p>
+  </section>
+
+  <section class="asset">
+    <div class="frame"><img src="x-header@2x.png" alt="AI Starter Kit, designed by people. Every AI startup looks the same. Yours won’t."></div>
+    <div class="info">
+      <span class="label">Header</span>
+      <h2><span class="dim">Every AI startup looks the same.</span> Yours won’t.</h2>
+      <p>The text stays clear of the profile picture. There is no price or delivery time.</p>
+      <dl><dt>1x</dt><dd>1500 × 500</dd><dt>2x</dt><dd>3000 × 1000 (upload this)</dd></dl>
+      <div class="btns"><button type="button" class="btn primary" id="s-x-header-2x-png" data-save="x-header@2x.png" hidden>Download 2x header</button><button type="button" class="btn" id="s-x-header-png" data-save="x-header.png" hidden>Download 1x</button></div>
+      <p class="note status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="asset square">
+    <div class="frame round"><img src="x-profile-picture@2x.png" alt="MuzMesh m. avatar"></div>
+    <div class="info">
+      <span class="label">Profile picture</span>
+      <h2><span class="dim">Same avatar.</span> Every account.</h2>
+      <p>The official “m.” avatar, unchanged. It fits inside X’s circle.</p>
+      <dl><dt>1x</dt><dd>800 × 800 (upload this)</dd><dt>2x</dt><dd>1600 × 1600</dd></dl>
+      <div class="btns"><button type="button" class="btn" id="s-x-profile-picture-png" data-save="x-profile-picture.png" hidden>Download 1x picture</button><button type="button" class="btn" id="s-x-profile-picture-2x-png" data-save="x-profile-picture@2x.png" hidden>Download 2x</button></div>
+      <p class="note status" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">Profile text</span>
+    <h2><span class="dim">Copy it.</span> Paste into Edit profile.</h2>
+    <div class="copy" style="margin-top:24px">
+      <div class="row"><span class="micro">Name · 16 / 50</span><div class="txt" id="t-name">MuzMesh Creative</div><button type="button" class="btn" id="b-t-name" data-copy="t-name">Copy</button></div>
+      <div class="row"><span class="micro">Bio · 123 / 160</span><div class="txt" id="t-bio">The AI Starter Kit for AI startups: landing page, social, AI search and CRM. Designed by people. Building something? DM us.</div><button type="button" class="btn" id="b-t-bio" data-copy="t-bio">Copy</button></div>
+      <div class="row"><span class="micro">Bio option B · 113 / 160</span><div class="txt" id="t-bio-b">Every AI startup looks the same. Yours won’t. Landing page, social, AI search and CRM, designed by people. DM us.</div><button type="button" class="btn" id="b-t-bio-b" data-copy="t-bio-b">Copy</button></div>
+      <div class="row"><span class="micro">Website</span><div class="txt" id="t-web">https://muzmeshcreative.com</div><button type="button" class="btn" id="b-t-web" data-copy="t-web">Copy</button></div>
+    </div>
+    <p class="note" style="margin-top:16px">Before saving, turn on message requests from everyone in X’s message settings. The bio asks people to DM us.</p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/muzamildev123/Muzmesh-Creative/tree/usamasaleem/Socials/docs/assets/social" target="_blank" rel="noopener">Source files on GitHub</a>
+    <span class="note">MuzMesh Creative · designed by people</span>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.copy);
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+      var select = function () { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; };
+      try { navigator.clipboard.writeText(el.textContent).then(done, select); } catch (e) { select(); }
+    });
+  });
+  (async function () {
+    var downloads = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (!downloads) {
+      document.querySelectorAll('.status').forEach(function (s) { s.textContent = 'Downloads are not available in this view. Use the GitHub link below.'; });
+      return;
+    }
+    document.querySelectorAll('[data-save]').forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', async function () {
+        var status = b.closest('.info').querySelector('.status');
+        b.disabled = true; status.textContent = '';
+        try {
+          var res = await fetch(b.dataset.save);
+          if (!res.ok) throw new Error('fetch');
+          await downloads.save({ filename: b.dataset.save, data: await res.blob() });
+          status.textContent = 'Download started.';
+        } catch (e) {
+          status.textContent = e && e.code === 'declined' ? 'Download cancelled.' : e && e.code === 'rate_limited' ? 'Please wait a moment, then try again.' : 'Could not download this file. Use the GitHub link below.';
+        }
+        b.disabled = false;
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MuzMesh X Header</title>
+<!-- X header, 1500x500. Text stays in the middle 60% (x 300-1200, y 100-400) and starts at x 400, clear of the profile picture at bottom left. Brand v2, same art as the Facebook cover. No price or delivery time. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --mm-bg: #000000; --mm-text: #F4F4F1; --mm-text-muted: rgba(244,244,241,.74);
+    --mm-text-dim: #77777C; --mm-accent: #F2580F;
+    --mm-font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
+    --mm-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1500px; height: 500px; background: var(--mm-bg); overflow: hidden; }
+  .cover { position: relative; width: 1500px; height: 500px; overflow: hidden; background: var(--mm-bg); color: var(--mm-text); font-family: var(--mm-font-sans); font-feature-settings: "kern" 1, "liga" 1, "calt" 1; }
+  .curtain { position: absolute; inset: 0; }
+  .curtain span { position: absolute; bottom: -8%; left: var(--x); width: var(--w); height: var(--h);
+    background: linear-gradient(to top, rgba(204,61,8,0) 0%, rgba(204,61,8,.9) 28%, rgba(242,88,15,.35) 68%, rgba(204,61,8,0) 100%);
+    filter: blur(var(--b)); opacity: var(--o); }
+  .shade { position: absolute; inset: 0;
+    background: linear-gradient(to right, #000 0%, rgba(0,0,0,.92) 42%, rgba(0,0,0,.3) 74%, rgba(0,0,0,.1) 100%),
+                linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 30%); }
+  .grain { position: absolute; inset: 0; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .text { position: absolute; left: 400px; top: 100px; width: 800px; height: 300px; display: flex; flex-direction: column; justify-content: center; }
+  .label { font-family: var(--mm-font-mono); font-size: 24px; font-weight: 400; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-text-muted); display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+  .label i { width: 12px; height: 12px; background: var(--mm-accent); }
+  h1 { margin-top: 20px; font-weight: 500; font-size: 80px; line-height: 1.02; letter-spacing: -.035em; white-space: nowrap; }
+  h1 .dim { color: var(--mm-text-dim); display: block; }
+  h1 .dot { color: var(--mm-accent); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="curtain">
+    <span style="--x:60%;--w:56px;--h:62%;--b:22px;--o:.45"></span>
+    <span style="--x:68%;--w:100px;--h:88%;--b:28px;--o:.75"></span>
+    <span style="--x:77%;--w:46px;--h:56%;--b:18px;--o:.5"></span>
+    <span style="--x:83%;--w:84px;--h:78%;--b:26px;--o:.7"></span>
+    <span style="--x:90%;--w:52px;--h:64%;--b:20px;--o:.55"></span>
+    <span style="--x:95%;--w:110px;--h:96%;--b:30px;--o:.9"></span>
+  </div>
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <div class="text">
+    <div class="label"><i></i>AI Starter Kit · designed by people</div>
+    <h1><span class="dim">Every AI startup<br>looks the same.</span>Yours won’t<span class="dot">.</span></h1>
+  </div>
+</div>
+</body>
+</html>
