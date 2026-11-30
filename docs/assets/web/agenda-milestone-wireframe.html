@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda and milestone wireframes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Low-fi. Dashed and faint = already in the tool. Solid = new. Text content is example only. */
+.wf {
+  --w-bg: #000000; --w-raise: #0E0E10; --w-text: #F4F4F1; --w-muted: rgba(244,244,241,.74); --w-faint: rgba(244,244,241,.56);
+  --w-dim: #77777C; --w-hair: rgba(244,244,241,.16); --w-line: rgba(244,244,241,.30); --w-acc: #F2580F;
+  background: var(--w-bg); color: var(--w-text); color-scheme: dark;
+  font: 400 15px/1.45 "Inter Tight", system-ui, sans-serif; display: grid; grid-template-columns: minmax(0,1fr);
+}
+body { margin: 0; background: #000000; }
+.wf * { box-sizing: border-box; }
+.wf h2, .wf p, .wf ul, .wf ol { margin: 0; padding: 0; }
+.wf ul, .wf ol { list-style: none; }
+.wf .shot { padding: 36px 32px; display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; border-bottom: 1px solid var(--w-hair); background: #000000; }
+.wf .mono { font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--w-faint); }
+.wf .label { display: flex; align-items: center; gap: 9px; }
+.wf .label::before { content: ""; width: 5px; height: 5px; background: var(--w-acc); flex: none; }
+.wf h2 { font-size: 28px; font-weight: 500; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.wf h2 span { color: var(--w-dim); }
+.wf .head { display: grid; gap: 10px; }
+.wf .notes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 24px; color: var(--w-muted); font-size: 14px; }
+.wf .notes li { display: flex; gap: 10px; min-width: 0; }
+.wf .n { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1px solid var(--w-text); border-radius: 4px; font: 500 12px/1 "JetBrains Mono", monospace; color: var(--w-text); background: #000000; }
+/* frame */
+.wf .frame { border: 1.5px solid var(--w-line); border-radius: 12px; padding: 18px; display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.wf .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.wf .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wf .old { border: 1px dashed var(--w-line); border-radius: 6px; padding: 6px 12px; color: var(--w-faint); font-size: 14px; }
+.wf .new { border: 1.5px solid var(--w-text); border-radius: 6px; padding: 6px 12px; font-size: 14px; font-weight: 500; }
+.wf .bar { height: 8px; border-radius: 2px; background: var(--w-hair); }
+.wf .dia { width: 13px; height: 13px; border: 1.5px solid var(--w-text); transform: rotate(45deg); flex: none; background: #000000; }
+.wf .box { width: 15px; height: 15px; border: 1.5px solid var(--w-line); border-radius: 3px; flex: none; margin-top: 3px; }
+.wf .box.on { background: var(--w-text); border-color: var(--w-text); }
+.wf .banner { border: 1.5px solid var(--w-text); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,260px); gap: 14px 24px; align-items: center; }
+.wf .big { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 500; letter-spacing: -.015em; margin: 6px 0 4px 3px; }
+.wf .small { font-size: 13px; color: var(--w-faint); }
+.wf .track { height: 8px; border: 1px solid var(--w-line); border-radius: 2px; margin: 7px 0; }
+.wf .track i { display: block; height: 100%; width: 20%; background: var(--w-text); }
+.wf .cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.wf .card { border: 1.5px solid var(--w-line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.wf .task { display: flex; gap: 10px; min-width: 0; font-size: 14px; }
+.wf .task.done { color: var(--w-dim); text-decoration: line-through; }
+.wf .task .small { display: block; }
+.wf .slot { border: 1.5px dashed var(--w-text); border-radius: 6px; padding: 8px 10px; font-size: 14px; color: var(--w-muted); }
+.wf .tray { border-top: 1px dashed var(--w-line); padding-top: 14px; display: grid; gap: 10px; }
+.wf .chip { border: 1px solid var(--w-line); border-radius: 6px; padding: 7px 10px; font-size: 13px; color: var(--w-muted); }
+/* flow */
+.wf .flow { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); gap: 10px; align-items: center; }
+.wf .flow > ul { display: contents; }
+.wf .step { border: 1.5px solid var(--w-text); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-self: stretch; align-content: start; }
+.wf .step.was { border: 1px dashed var(--w-line); }
+.wf .step b { font-size: 17px; font-weight: 500; }
+.wf .step p { font-size: 14px; color: var(--w-muted); }
+.wf .arrow { width: 28px; height: 14px; stroke: var(--w-text); fill: none; stroke-width: 1.5; }
+/* grid */
+.wf .scroll { overflow-x: auto; }
+.wf .grid { display: grid; grid-template-columns: 84px repeat(5, minmax(128px,1fr)); min-width: 780px; border: 1px solid var(--w-hair); border-radius: 8px; overflow: hidden; }
+.wf .grid > div { border-right: 1px solid var(--w-hair); border-bottom: 1px solid var(--w-hair); padding: 10px; display: grid; gap: 8px; align-content: start; min-height: 88px; }
+.wf .grid > .h { min-height: 0; }
+.wf .grid > .t { background: var(--w-raise); }
+.wf .grid > .t.h .mono { color: var(--w-text); }
+.wf .grid > .span { grid-column: span 5; min-height: 0; padding: 12px 10px; }
+.wf .goalpost { display: grid; grid-template-columns: minmax(0,1fr) 13px auto; gap: 14px; align-items: center; }
+.wf .goalpost::before { content: ""; border-top: 1.5px solid var(--w-text); }
+/* path */
+.wf .path { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); position: relative; gap: 0 16px; }
+.wf .path li { display: grid; gap: 10px; align-content: start; position: relative; padding-right: 4px; }
+.wf .path .pt { display: flex; align-items: center; gap: 12px; height: 22px; padding-left: 3px; }
+.wf .path .pt::after { content: ""; flex: 1; border-top: 1.5px dashed var(--w-line); margin-right: -14px; }
+.wf .path li:last-child .pt::after { display: none; }
+.wf .path b { font-weight: 500; font-size: 15px; }
+.wf .path .here { color: var(--w-text); }
+.wf .path .blank .dia { border-style: dashed; border-color: var(--w-line); }
+.wf #today .notes { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 720px) {
+  .wf #today .notes { grid-template-columns: minmax(0,1fr); }
+  .wf .shot { padding: 28px 16px; }
+  .wf .frame { padding: 12px; }
+  .wf h2 { font-size: 24px; }
+  .wf .notes, .wf .cols, .wf .banner, .wf .flow, .wf .path { grid-template-columns: minmax(0,1fr); }
+  .wf .arrow { transform: rotate(90deg); justify-self: center; }
+  .wf .path { gap: 18px; }
+  .wf .path .pt::after { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wf">
+
+<section class="shot" id="flow">
+  <div class="head"><p class="mono label">How it fits together</p>
+    <h2><span>The month sets the goal.</span> The week and the day get you there.</h2></div>
+  <div class="flow">
+    <div class="step was"><span class="mono">Already there</span><b>Monthly goal</b><p>An outcome for the month, with tasks and dated milestones under it.</p></div>
+    <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg>
+    <div class="step"><span class="mono">New</span><b>Weekly milestone</b><p>The team marks one existing milestone as the one to reach this week. Its due date sets the week.</p></div>
+    <svg class="arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M0 7h26M20 1l6 6-6 6"/></svg>
+    <div class="step"><span class="mono">New</span><b>Daily agenda</b><p>Each person picks up to three tasks for the day. The plan date is separate from the due date.</p></div>
+  </div>
+  <p class="small">In every sketch: dashed grey boxes already exist. Names are the team, but all goals, milestones and tasks are made-up examples.</p>
+</section>
+
+<section class="shot" id="today">
+  <div class="head"><p class="mono label">Option A / Today tab / Recommended</p>
+    <h2><span>Open the page.</span> See what matters today.</h2></div>
+  <div class="frame">
+    <div class="banner">
+      <div><div class="set"><span class="n">1</span><span class="mono">This week’s milestone / 30 Nov to 6 Dec</span></div>
+        <div class="big"><i class="dia"></i>Second service page is live</div>
+        <span class="small">Goal: Launch the new services</span></div>
+      <div><div class="row"><span class="mono">1 of 5 tasks</span><span class="mono">Due Fri</span></div>
+        <div class="track"><i></i></div><span class="small">Change milestone</span></div>
+    </div>
+    <div class="row"><div class="set"><span class="new">Today</span><span class="old">This week</span><span class="old">Board</span><span class="old">Goals</span></div>
+      <div class="set"><span class="chip">Back</span><b>Mon 30 Nov</b><span class="chip">Next</span></div></div>
+    <div class="cols">
+      <div class="card"><div class="row"><b>Malik</b><span class="mono">1 of 3 done</span></div>
+        <div class="task done"><i class="box on"></i><span>Set up the page template</span></div>
+        <div class="task"><i class="box"></i><span>Build the pricing section<span class="small">This week’s milestone</span></span></div>
+        <div class="task"><i class="box"></i><span>Check it on mobile<span class="small">This week’s milestone</span></span></div></div>
+      <div class="card"><div class="row"><b>Muzamil</b><div class="set"><span class="n">2</span><span class="mono">0 of 2 done</span></div></div>
+        <div class="task"><i class="box"></i><span>Write the page copy<span class="small">This week’s milestone</span></span></div>
+        <div class="task"><i class="box"></i><span>Reply to new enquiries</span></div>
+        <div class="slot">Pick a task</div></div>
+      <div class="card"><div class="row"><b>Usama</b><span class="mono">0 of 1 done</span></div>
+        <div class="task"><i class="box"></i><span>Design the page header<span class="small">This week’s milestone</span></span></div>
+        <div class="slot"><div class="set"><span class="n">3</span><span>Left from Fri: Export the icons</span></div><span class="small">Move to today / Unplan</span></div>
+        <div class="slot">Pick a task</div></div>
+    </div>
+    <div class="tray"><div class="set"><span class="n">4</span><span class="mono">Not planned yet / Drag one onto a person</span></div>
+      <div class="set"><span class="chip">Add page analytics</span><span class="chip">Draft the launch post</span><span class="chip">Collect feedback</span><span class="chip">+ 4 more</span></div></div>
+  </div>
+  <ul class="notes">
+    <li><span class="n">1</span><span>One milestone for the whole team. It stays above every tab. Progress counts its linked tasks.</span></li>
+    <li><span class="n">2</span><span>Three tasks each at most. Empty slots invite a pick.</span></li>
+    <li><span class="n">3</span><span>Unfinished tasks wait for a decision. They never roll over on their own.</span></li>
+    <li><span class="n">4</span><span>Milestone tasks come first in the tray. Dropping one sets its plan date to the day shown, and its owner.</span></li>
+  </ul>
+</section>
+
+<section class="shot" id="week">
+  <div class="head"><p class="mono label">Option B / Week planner</p>
+    <h2><span>Plan on Monday.</span> Drag when things change.</h2></div>
+  <div class="frame">
+    <div class="set"><span class="new">This week</span><span class="old">Board</span><span class="old">Goals</span></div>
+    <div class="scroll"><div class="grid">
+      <div class="h"></div><div class="h span"><div class="set"><span class="n">1</span><span class="mono">This week’s milestone</span></div><div class="goalpost"><i class="dia"></i><span>Second service page is live, Fri</span></div></div>
+      <div class="h"></div><div class="h t"><span class="mono">Mon 30 / Today</span></div><div class="h"><span class="mono">Tue 1</span></div><div class="h"><span class="mono">Wed 2</span></div><div class="h"><span class="mono">Thu 3</span></div><div class="h"><span class="mono">Fri 4</span></div>
+      <div><b>Malik</b></div><div class="t"><span class="chip">Page template</span><span class="chip">Pricing section</span></div><div><span class="chip">Contact form</span></div><div></div><div><span class="chip">Fixes</span></div><div><span class="chip">Publish</span></div>
+      <div><b>Muzamil</b></div><div class="t"><span class="chip">Page copy</span></div><div><span class="chip">Page copy review</span></div><div><div class="slot"><div class="set"><span class="n">2</span><span>Drop here</span></div></div></div><div></div><div><span class="chip">Launch post</span></div>
+      <div><b>Usama</b></div><div class="t"><span class="chip">Page header</span></div><div></div><div><span class="chip">Icons</span></div><div><span class="chip">Final review</span></div><div></div>
+    </div></div>
+    <div class="tray"><div class="set"><span class="n">3</span><span class="mono">Not planned yet</span></div><div class="set"><span class="chip">Add page analytics</span><span class="chip">Collect feedback</span></div></div>
+  </div>
+  <ul class="notes">
+    <li><span class="n">1</span><span>The milestone line ends on its due day, so the team plans backwards from it.</span></li>
+    <li><span class="n">2</span><span>One drop changes the day and the owner. Days with no work are easy to spot.</span></li>
+    <li><span class="n">3</span><span>Good for planning together. Tight on a phone, where it needs sideways scrolling.</span></li>
+  </ul>
+</section>
+
+<section class="shot" id="path">
+  <div class="head"><p class="mono label">Option C / Month path, inside Goals</p>
+    <h2><span>One goal.</span> A milestone for each week.</h2></div>
+  <div class="frame">
+    <div class="set"><span class="old">This week</span><span class="old">Board</span><span class="new">Goals</span></div>
+    <div class="card">
+      <div class="row"><div><span class="mono">Goal / December</span><div class="big" style="margin-left:0">Launch the new services</div></div><span class="old">On track</span></div>
+      <ol class="path">
+        <li><div class="pt"><i class="dia"></i></div><span class="mono here">30 Nov / This week</span><b>Second page is live</b><span class="small">Weekly milestone. 1 of 5 tasks.</span></li>
+        <li><div class="pt"><i class="dia"></i></div><span class="mono">7 Dec</span><b>Third page is live</b><span class="small">Milestone. 0 of 4 tasks.</span></li>
+        <li><div class="pt"><i class="dia"></i></div><span class="mono">14 Dec</span><b>First feedback round</b><span class="small">Milestone. No tasks yet.</span></li>
+        <li class="blank"><div class="pt"><i class="dia"></i></div><span class="mono">21 Dec</span><div class="slot"><span class="n">1</span> Add milestone</div></li>
+        <li class="blank"><div class="pt"><i class="dia"></i></div><span class="mono">28 Dec</span><div class="slot">Add milestone</div></li>
+      </ol>
+      <div class="tray"><div class="set"><span class="n">2</span><span class="old">Task list stays below</span></div><div class="bar" style="width:62%"></div><div class="bar" style="width:44%"></div></div>
+    </div>
+  </div>
+  <ul class="notes">
+    <li><span class="n">1</span><span>Weeks with no milestone show as gaps, so they get planned early.</span></li>
+    <li><span class="n">2</span><span>Replaces the milestone list on the goal card. Tasks stay where they are.</span></li>
+    <li><span>Shows the month only. It still needs A or B for the daily agenda.</span></li>
+  </ul>
+</section>
+</main>
+</body>
+</html>
