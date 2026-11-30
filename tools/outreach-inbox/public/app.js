@@ -88,7 +88,7 @@ function focusSelection() {
 byId('log').addEventListener('click', async () => {
   if (pending || active.waiting) return;
   const completed = active;
-  const before = { ...completed };
+  const before = { ...completed, waiting: Boolean(completed.waiting) };
   if (remote) {
     pending = true;
     render();
