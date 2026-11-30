@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Inbox · MuzMesh</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif;background:var(--background,#fff);color:var(--foreground,#202020)}
+.mock{color-scheme:dark;background:#191919;color:#f4f3ee;border:1px solid #494949;max-width:1020px;margin:auto}
+header,.heading,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#181818;color:#fff;padding:11px clamp(14px,3vw,28px)}header strong{font-size:17px;letter-spacing:-.06em}
+header span,.small{font-size:12px}header span{color:#dfddd5}
+.heading{padding:15px clamp(14px,3vw,28px);border-bottom:1px solid #494949}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.045em}h2{font-size:24px;letter-spacing:-.035em}h3{font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(175px,34%) minmax(0,1fr)}
+aside{border-right:1px solid #494949;padding:16px 0;background:#222}aside h3{margin:0 15px 5px}.group + .group{margin-top:20px}
+.row{display:grid;gap:2px;text-align:left;width:100%;border:0;border-bottom:1px solid #3e3e3e;border-left:3px solid transparent;padding:9px 12px;background:transparent}.row[aria-pressed=true]{border-left-color:#e56822;background:#393939}.row:hover{background:#303030}
+button{color:inherit;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #ffab73;outline-offset:-2px}
+small,.muted{color:#bbb8b2}main{min-width:0;padding:16px clamp(14px,3vw,28px)}
+.facts{display:grid;gap:8px;margin:14px 0}.facts p{overflow-wrap:anywhere}
+.draft{padding:12px;background:#262626;border:1px solid #494949}.draft p{margin-top:6px}
+.actions{justify-content:flex-start;margin-top:12px}.actions button{background:transparent;border:1px solid #777;padding:6px 10px}.actions .primary{background:#f88740;color:#171717;border-color:#f88740;font-weight:650}
+.status{margin-top:8px;min-height:21px}.empty{padding:0 15px;color:#bbb8b2}
+@media(max-width:560px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #494949}.group + .group{margin-top:12px}}
+body{background:#121212;padding:clamp(10px,4vw,56px) 0}
+.mock{margin-inline:auto;width:min(1050px,calc(100% - 20px));border-radius:12px;overflow:hidden}
+header,.heading{padding-block:18px}header strong{letter-spacing:-.035em}header strong span{font-weight:500;margin-left:.5em}
+.mode,.heading .small{border:1px solid #555;padding:4px 8px;border-radius:100px}
+h1{font-size:clamp(26px,4vw,37px)}aside{padding-block:22px}.row{padding-block:12px}main{padding-block:22px}
+.actions button,footer button{border-radius:5px}.actions button:hover,footer button:hover{background:#343434}.actions .primary:hover{background:#ffa369}
+footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px clamp(14px,3vw,28px);border-top:1px solid #494949;color:#bbb8b2;font-size:12px}
+footer button{background:transparent;border:1px solid #777;padding:5px 8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="mock">
+<header><strong>muzmesh <span>/ Internal tools</span></strong><span class="mode" id="mode">Demo · fictional leads</span></header>
+<div class="heading"><h1>Outreach inbox</h1><span class="small" id="count"></span></div>
+<div class="layout">
+<aside aria-label="Outreach queue">
+<section class="group"><h3>Needs action</h3><div id="ready"></div></section>
+<section class="group"><h3>Waiting</h3><div id="waiting"></div></section>
+</aside>
+<main aria-label="Selected prospect">
+<h2 id="name"></h2><p class="muted" id="relationship"></p>
+<div class="facts"><p><strong>Next step</strong><br><span id="next"></span></p><p><strong>Last touch</strong><br><span id="last"></span></p></div>
+<section class="draft" aria-labelledby="draft-title"><h3 id="draft-title">Email draft</h3><p><strong id="subject"></strong></p><p id="email"></p></section>
+<div class="actions"><button type="button" id="copy">Copy draft</button><button type="button" class="primary" id="log"></button><button type="button" id="undo" hidden>Undo</button></div>
+<p class="status small muted" role="status"></p>
+</main>
+</div>
+<footer><span id="storage-note">Changes stay in this browser. Emails are never sent.</span><button type="button" id="reset">Reset demo</button></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
