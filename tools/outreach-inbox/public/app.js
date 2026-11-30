@@ -62,7 +62,7 @@ function render() {
   byId('log').disabled = pending;
   byId('undo').hidden = !previousChange || remote;
   byId('reset').hidden = remote;
-  byId('log').textContent = active.action || '';
+  byId('log').textContent = active.action?.replace('Log ', 'Log my ') || '';
 }
 byId('copy').addEventListener('click',async () => {
   try {
@@ -160,6 +160,7 @@ async function connectDemoData() {
     active = leads.find(lead => !lead.waiting) || leads[0];
     remote = true;
     byId('mode').textContent = 'Demo · Notion connected';
+    byId('mode').parentElement.dataset.connected = '';
     byId('storage-note').textContent = 'Changes save to a dedicated fictional Notion demo. Emails are never sent.';
   } catch {
     status.textContent = 'Shared demo data is unavailable. Changes will stay in this browser.';
