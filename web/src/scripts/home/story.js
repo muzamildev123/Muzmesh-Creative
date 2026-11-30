@@ -93,10 +93,11 @@
   });
 
   /* ---------- part two: the build ---------- */
+  const SCROLL_IDEA = 'ChatGPT for lawyers';
   const PRODUCTS = {
     'AI note-taker for doctors': ['MediScribe AI', 'Supercharge your clinical notes with AI', 'The all-in-one AI scribe that saves doctors hours every day.'],
     'An agent that books my meetings': ['Bookly AI', 'Your AI-powered scheduling assistant', 'Let intelligent agents book, move and manage every meeting for you.'],
-    'ChatGPT for lawyers': ['LexGPT', 'Revolutionize legal work with AI', 'The all-in-one AI platform that helps law firms work smarter, faster, and better.'],
+    [SCROLL_IDEA]: ['LexGPT', 'Revolutionize legal work with AI', 'The all-in-one AI platform that helps law firms work smarter, faster, and better.'],
     'AI copilot for sales teams': ['SalesPilot AI', 'Supercharge your sales team with AI', 'AI-powered insights that help every rep close more deals, faster.']
   };
   const STOP = new Set('a an the ai that for my me with and to of but app agent agents tool tools which who your i it in on is are like using via chatgpt gpt copilot build builds helps help'.split(' '));
@@ -665,14 +666,15 @@
   }
 
   /* ---------- scroll ⇄ story time ---------- */
-  /* The prompt bar doesn't scrub: there the page doesn't scroll at all, and only Build my idea moves the story on.
-     From then on the page is as long as the whole story (the "gate" is open), so scrolling scrubs forwards and
-     backwards. Scrolling all the way back to the prompt bar closes the gate again. */
+  /* Leave enough room for native scrolling at the prompt. The first scroll opens the full timeline.
+     Returning to the top restores the prompt and its short scroll range. */
   let gate = 0;
   const toT = y => Math.max(0, Math.min(gate, (y - DEAD) / RATE));
   const toY = T => T <= 0 ? 0 : Math.round(T * RATE + DEAD);
-  // 100vh is the tallest the viewport gets, so the gate is always reachable
-  const setHeight = () => { story.style.height = gate ? `calc(100vh + ${toY(gate)}px)` : ''; };
+  // Use the current viewport at the prompt and the largest viewport for the full timeline.
+  const setHeight = () => {
+    story.style.height = gate ? `calc(100vh + ${toY(gate)}px)` : 'calc(100dvh + 120px)';
+  };
   const setGate = g => { if (g !== gate) { gate = g; document.documentElement.classList.toggle('open', g > 0); setHeight(); } };
   let Tcur = 0, Tgoal = 0, auto = null, rafS = 0, lastNow = 0, wantY = -1;
   function tick(now) {
@@ -712,15 +714,20 @@
   addEventListener('keydown', e => { if (SCROLL_KEYS.has(e.key) && !(e.target.closest && e.target.closest('input'))) takeOver(); });
   addEventListener('scroll', () => {
     if (auto) { if (Math.abs(scrollY - wantY) > 3) takeOver(); else return; }
-    Tgoal = toT(scrollY);
-    if (Tgoal <= 0) setGate(0);   // back at the prompt bar: locked again until Build my idea
+    const y = scrollY;
+    if (y <= 0) setGate(0);
+    else if (!gate && y > DEAD) {
+      ensureIdea(SCROLL_IDEA);
+      setGate(END);
+    }
+    Tgoal = toT(y);
     if (Tgoal > 0 && document.activeElement === input) input.blur();
     if (!cur) { Tgoal = 0; return; }
     kick();
   }, { passive: true });
 
-  // the story needs an idea: an empty bar gets the first example, and a changed idea is prepared before it plays
-  function ensureIdea() {
+  // Complete a selected example or keep the visitor's draft before falling back to a preset.
+  function ensureIdea(fallback) {
     // a chip still typing itself in counts as its whole idea
     const pressed = chips.find(o => o.getAttribute('aria-pressed') === 'true');
     if (pressed && pressed.textContent.trim() !== input.value.trim() && pressed.textContent.trim().startsWith(input.value.trim())) {
@@ -729,9 +736,9 @@
     let idea = input.value.trim();
     if (!idea) {
       clearInterval(typing);
-      idea = chips[0].textContent.trim();
+      idea = fallback || chips[0]?.textContent.trim() || SCROLL_IDEA;
       input.value = idea; sync();
-      chips.forEach(o => o.setAttribute('aria-pressed', o === chips[0] ? 'true' : 'false'));
+      chips.forEach(o => o.setAttribute('aria-pressed', o.textContent.trim() === idea ? 'true' : 'false'));
     }
     if (!cur || cur.idea !== idea) prepare(idea);
   }

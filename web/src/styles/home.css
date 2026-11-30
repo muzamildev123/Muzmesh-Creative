@@ -10,7 +10,7 @@
 }
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
-html{scrollbar-gutter:stable}   /* the page only becomes scrollable after Build my idea: keep the scrollbar's room from the start so nothing shifts sideways */
+html{scrollbar-gutter:stable}   /* reserve scrollbar space so the hero keeps its width as the timeline opens */
 body{margin:0;color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;font-kerning:normal;font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
 /* tabular lining figures for numbers that change or line up */
 .bclock,.tke b,.tkp b,.tkst b,.rf-big b,.ft-time,.lc-log{font-variant-numeric:tabular-nums lining-nums}
