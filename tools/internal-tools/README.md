@@ -38,6 +38,10 @@ For a manual release, build with Node 22, `VITE_WORKSPACE_MODE=public` and the s
 
 The public app reads through `read_public_planning_board()` and `read_editable_public_calendar()`. The calendar copies its approved schedule fields from the private source. The underlying tables and the screenshot bucket retain their private policies. Public deployments never use a stored user session.
 
+## Brand guideline
+
+The Hub’s Brand guideline link opens `/brand-guideline/`. Replace `public/brand-guideline/index.html` with the generated [Brand v2 guideline](https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/brand-guidelines.html) when the studio publishes a new version. The file is served as exported, including the examples of what to avoid.
+
 ## Content Calendar
 
 Open `/calendar/` directly or from the Tools Hub. The calendar uses the layout from the team's [Claude reference](https://claude.ai/artifact/YTfrz1fBQL7bbmr2Lt4B32). The public view shows dates, channels, post titles and stages, including title summaries for unscheduled ideas. The post editor saves changes for everyone through `save_public_calendar_post()` and keeps a revision history. The original draft captions, notes, screenshots and research stay in the private calendar. Newly saved captions and image text are visible from the public editor. In local demo mode, fictional posts can be edited, saved in the browser and exported as PNGs.
