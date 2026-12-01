@@ -68,7 +68,7 @@ const cards: ToolCardDetails[] = [
 ]
 
 const references = [
-  { name: 'Brand guideline', note: 'Colours, type, logo and voice (v2)', href: 'https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/ai/BRAND.md' },
+  { name: 'Brand guideline', note: 'Colours, type, logo and voice (v2)', href: '/brand-guideline/' },
   { name: 'Repository', note: 'Website and Studio source on GitHub', href: 'https://github.com/muzamildev123/Muzmesh-Creative' },
 ]
 
