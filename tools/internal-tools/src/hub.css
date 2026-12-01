@@ -95,33 +95,7 @@
 
 .hub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hub .hub-button { height: 44px; padding-inline: 20px; gap: 8px; }
-.hub-action-pairs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mm-space-3) var(--mm-space-6);
-  padding-top: var(--mm-space-4);
-  border-top: 1px solid var(--mm-hair);
-}
-.hub-action-pairs .hub-actions { gap: var(--mm-space-1); }
-.hub-action-pairs .hub-actions > a { min-width: 160px; }
-.hub .hub-button.hub-copy-compact {
-  width: 44px;
-  padding-inline: 0;
-  color: var(--mm-text-muted);
-}
-.hub .hub-button.hub-copy-compact:hover {
-  color: var(--mm-text);
-  background: var(--mm-surface);
-}
-.hub-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  clip-path: inset(50%);
-  overflow: hidden;
-  white-space: nowrap;
-}
+.hub-website-actions { padding-top: var(--mm-space-4); border-top: 1px solid var(--mm-hair); }
 .hub .hub-button.is-primary { box-shadow: none; }
 .hub .hub-button.is-primary:hover { transform: none; }
 .hub-copy-input {
@@ -163,7 +137,7 @@
 .hub-footer button { border: 0; padding: 0; background: none; cursor: pointer; text-decoration: underline; }
 
 @media (760px < width < 900px) {
-  .hub-card-foot > .hub-actions { display: grid; justify-items: start; }
+  .hub-card-foot > .hub-actions:not(.hub-website-actions) { display: grid; justify-items: start; }
   .hub-copy-input { width: 100%; }
 }
 @media (max-width: 760px) {
