@@ -5,6 +5,7 @@ type ToolDestination = {
   name: string
   href: string
   action: string
+  primary?: boolean
 }
 
 type ToolCardDetails = ToolDestination & {
@@ -41,6 +42,7 @@ const cards: ToolCardDetails[] = [
       name: 'Sanity Studio',
       href: 'https://muzmesh.sanity.studio/',
       action: 'Edit in Sanity',
+      primary: true,
     },
   },
   {
@@ -105,13 +107,13 @@ function isInternalTool(href: string) {
   return href.startsWith('#') || href.startsWith('/')
 }
 
-function ToolLink({ destination, primary = false }: { destination: ToolDestination; primary?: boolean }) {
-  return <a className={'mm-btn hub-button ' + (primary ? 'is-primary' : 'is-ghost')} href={destination.href} target="_blank" rel="noopener noreferrer">
+function ToolLink({ destination }: { destination: ToolDestination }) {
+  return <a className={'mm-btn hub-button ' + (destination.primary ? 'is-primary' : 'is-ghost')} href={destination.href} target="_blank" rel="noopener noreferrer">
     <Icon name="open" />{destination.action}
   </a>
 }
 
-function ToolActions({ destination, primary }: { destination: ToolDestination; primary: boolean }) {
+function ToolActions({ destination }: { destination: ToolDestination }) {
   const [copyFallback, setCopyFallback] = useState('')
   const [copied, setCopied] = useState(false)
   const fallbackInput = useRef<HTMLInputElement>(null)
@@ -138,7 +140,7 @@ function ToolActions({ destination, primary }: { destination: ToolDestination; p
 
   const copyLabel = 'Copy link to ' + destination.name
   return <div className="hub-actions">
-    <ToolLink destination={destination} primary={primary} />
+    <ToolLink destination={destination} />
     {copyFallback
       ? <input className="hub-copy-input" ref={fallbackInput} aria-label={'Link to ' + destination.name} readOnly value={copyFallback} />
       : <button className="mm-btn hub-button is-ghost" type="button" onClick={copyLink} aria-label={copyLabel}>
@@ -148,7 +150,7 @@ function ToolActions({ destination, primary }: { destination: ToolDestination; p
   </div>
 }
 
-function ToolCard({ card, primary, demo }: { card: ToolCardDetails; primary: boolean; demo: boolean }) {
+function ToolCard({ card, demo }: { card: ToolCardDetails; demo: boolean }) {
   const internal = isInternalTool(card.href)
   const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
@@ -172,10 +174,10 @@ function ToolCard({ card, primary, demo }: { card: ToolCardDetails; primary: boo
       </div>}
       {card.secondaryLink
         ? <div className="hub-actions hub-website-actions">
-          <ToolLink destination={card} primary={primary} />
+          <ToolLink destination={card} />
           <ToolLink destination={card.secondaryLink} />
         </div>
-        : <ToolActions destination={card} primary={primary} />}
+        : <ToolActions destination={card} />}
     </div>
   </article>
 }
@@ -209,7 +211,7 @@ export function Hub({ demo }: { demo: boolean }) {
             <span className="mm-data">{cards.length} tools</span>
           </div>
           <div className="hub-grid">
-            {cards.map((card, index) => <ToolCard key={card.name} card={card} primary={index === 0} demo={demo} />)}
+            {cards.map(card => <ToolCard key={card.name} card={card} demo={demo} />)}
             <article className="hub-card hub-slot">
               <div className="hub-card-top">
                 <span className="hub-glyph"><Icon name="plus" /></span>
