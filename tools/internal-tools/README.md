@@ -26,7 +26,15 @@ The [live Tools Hub](https://muzmesh-creative-tools.netlify.app/) is hosted by t
 
 The public Tools Hub, calendar, Goals & Tasks, Sales Prospects and Chat log open without sign-in. Goals & Tasks, Sales Prospects and Chat Log are read-only. The calendar supports public edits. The Sales Prospects and Chat Log pages show an empty public view. The website card opens the public MuzMesh website.
 
-Use Node 22 and configure `VITE_WORKSPACE_MODE=public`, `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the approved target. Use the browser publishable key for this build. Deploy `dist` to the dedicated Netlify project. Keep fictional data in previews.
+### Netlify Git deploys
+
+Once the Tools Hub source is on `main`, connect the existing `muzmesh-creative-tools` Netlify project to `muzamildev123/Muzmesh-Creative`. A GitHub repository administrator must grant the Netlify GitHub App access to this repository. In Netlify, use `main` as the production branch and `tools/internal-tools` as the base directory so Netlify installs and builds only the Tools Hub app. The checked-in configuration uses Node 22, runs the Brand v2 check, and publishes `dist`.
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production builds in Netlify before linking. Use the current project's browser publishable key. The production build command checks for both values before building. Deploy Previews and branch deploys use fictional data.
+
+Verify a new production deployment points to the merged commit. Open the public Hub, Calendar, and Goals & Tasks after the deploy. If the first build fails, keep the existing published deploy in place. To roll back a successful build, republish the previous deploy from the Netlify Deploys page.
+
+For a manual release, build with Node 22, `VITE_WORKSPACE_MODE=public` and the same two Supabase values. Include the response headers from `netlify.toml` as `dist/_headers` for the manual upload.
 
 The public app reads through `read_public_planning_board()` and `read_editable_public_calendar()`. The calendar copies its approved schedule fields from the private source. The underlying tables and the screenshot bucket retain their private policies. Public deployments never use a stored user session.
 
