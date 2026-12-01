@@ -46,6 +46,15 @@ const cards = [
     href: '/goals/',
     action: 'Open goals and tasks',
   },
+  {
+    name: 'Sanity Studio',
+    icon: 'pen',
+    summary: 'Edit content on the MuzMesh website.',
+    features: [],
+    meta: [['Access', 'Sanity sign-in']],
+    href: 'https://muzmesh.sanity.studio/',
+    action: 'Open Sanity Studio',
+  },
 ] as const
 
 const references = [
@@ -69,6 +78,7 @@ const icons = {
     <circle cx="12" cy="12" r="4" />
     <circle cx="12" cy="12" r=".6" />
   </>,
+  pen: <path d="M10.2 3.3l2.5 2.5-6.9 6.9-3.1.6.6-3.1zM8.7 4.8l2.5 2.5" transform="scale(1.5)" strokeWidth="1.28" />,
   plus: <path d="M12 5v14M5 12h14" />,
   open: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   copy: <>
@@ -82,12 +92,16 @@ function Icon({ name }: { name: keyof typeof icons }) {
   return <svg className="hub-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icons[name]}</svg>
 }
 
+function isInternalTool(href: string) {
+  return href.startsWith('#') || href.startsWith('/')
+}
+
 function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary: boolean; demo: boolean }) {
   const [copyFallback, setCopyFallback] = useState('')
   const [copied, setCopied] = useState(false)
   const fallbackInput = useRef<HTMLInputElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const internal = card.href.startsWith('#') || card.href.startsWith('/')
+  const internal = isInternalTool(card.href)
 
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
@@ -143,6 +157,7 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
 }
 
 export function Hub({ demo }: { demo: boolean }) {
+  const previewCount = demo ? cards.filter(card => isInternalTool(card.href)).length : 0
   const today = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())
   return <div className="hub">
     <div className="hub-wrap">
@@ -153,8 +168,8 @@ export function Hub({ demo }: { demo: boolean }) {
           <span className="mm-micro">Studio tools</span>
         </div>
         <div className="hub-status mm-micro mm-num">
-          <span><i className="hub-live-dot" aria-hidden="true" />{demo ? '1 live' : '4 live'}</span>
-          <span>{demo ? '3 previews' : '0 planned'}</span>
+          <span><i className="hub-live-dot" aria-hidden="true" />{cards.length - previewCount} live</span>
+          <span>{demo ? `${previewCount} previews` : '0 planned'}</span>
           <span>{today}</span>
         </div>
       </header>
