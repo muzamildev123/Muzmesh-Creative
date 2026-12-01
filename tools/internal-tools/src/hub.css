@@ -95,6 +95,7 @@
 
 .hub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hub .hub-button { height: 44px; padding-inline: 20px; gap: 8px; }
+.hub-card-foot.has-secondary-link .hub-actions > a { min-width: 160px; }
 .hub .hub-button.is-primary { box-shadow: none; }
 .hub .hub-button.is-primary:hover { transform: none; }
 .hub-copy-input {
@@ -136,8 +137,12 @@
 .hub-footer button { border: 0; padding: 0; background: none; cursor: pointer; text-decoration: underline; }
 
 @media (760px < width < 900px) {
-  .hub-actions { display: grid; justify-items: start; }
+  .hub-card-foot:not(.has-secondary-link) .hub-actions { display: grid; justify-items: start; }
   .hub-copy-input { width: 100%; }
+}
+@media (max-width: 900px) {
+  .hub .hub-card-foot.has-secondary-link .hub-button { padding-inline: var(--mm-space-3); }
+  .hub-card-foot.has-secondary-link .hub-actions > a { min-width: 144px; }
 }
 @media (max-width: 760px) {
   .hub-grid { grid-template-columns: minmax(0, 1fr); }

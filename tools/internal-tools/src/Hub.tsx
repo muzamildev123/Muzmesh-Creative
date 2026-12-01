@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import './hub.css'
 
-const cards = [
+type ToolDestination = {
+  name: string
+  href: string
+  action: string
+}
+
+type ToolCardDetails = ToolDestination & {
+  icon: keyof typeof icons
+  summary: string
+  features: string[]
+  meta: [string, string][]
+  secondaryLink?: ToolDestination
+}
+
+const cards: ToolCardDetails[] = [
   {
     name: 'Content Calendar',
     icon: 'calendar',
@@ -19,10 +33,19 @@ const cards = [
     name: 'MuzMesh website',
     icon: 'studio',
     summary: 'Explore the studio’s work and services.',
-    features: ['Read what we do', 'Browse our work and articles'],
-    meta: [['Site', 'muzmeshcreative.com']],
+    features: [
+      'Read what we do',
+      'Browse our work and articles',
+      'Edit website content in Sanity Studio',
+    ],
+    meta: [['Site', 'muzmeshcreative.com'], ['Studio', 'Sanity sign-in']],
     href: 'https://muzmeshcreative.com/',
-    action: 'Open the website',
+    action: 'View website',
+    secondaryLink: {
+      name: 'Sanity Studio',
+      href: 'https://muzmesh.sanity.studio/',
+      action: 'Edit in Sanity',
+    },
   },
   {
     name: 'Sales Prospects',
@@ -46,16 +69,7 @@ const cards = [
     href: '/goals/',
     action: 'Open goals and tasks',
   },
-  {
-    name: 'Sanity Studio',
-    icon: 'pen',
-    summary: 'Edit content on the MuzMesh website.',
-    features: [],
-    meta: [['Access', 'Sanity sign-in']],
-    href: 'https://muzmesh.sanity.studio/',
-    action: 'Open Sanity Studio',
-  },
-] as const
+]
 
 const references = [
   { name: 'Brand guideline', note: 'Colours, type, logo and voice (v2)', href: 'https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/ai/BRAND.md' },
@@ -78,7 +92,6 @@ const icons = {
     <circle cx="12" cy="12" r="4" />
     <circle cx="12" cy="12" r=".6" />
   </>,
-  pen: <path d="M10.2 3.3l2.5 2.5-6.9 6.9-3.1.6.6-3.1zM8.7 4.8l2.5 2.5" transform="scale(1.5)" strokeWidth="1.28" />,
   plus: <path d="M12 5v14M5 12h14" />,
   open: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   copy: <>
@@ -96,12 +109,11 @@ function isInternalTool(href: string) {
   return href.startsWith('#') || href.startsWith('/')
 }
 
-function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary: boolean; demo: boolean }) {
+function ToolActions({ destination, primary = false }: { destination: ToolDestination; primary?: boolean }) {
   const [copyFallback, setCopyFallback] = useState('')
   const [copied, setCopied] = useState(false)
   const fallbackInput = useRef<HTMLInputElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const internal = isInternalTool(card.href)
 
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
@@ -111,7 +123,7 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
   }, [copyFallback])
 
   async function copyLink() {
-    const url = new URL(card.href, window.location.href).href
+    const url = new URL(destination.href, window.location.href).href
     try {
       await navigator.clipboard.writeText(url)
       setCopied(true)
@@ -122,6 +134,20 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
     }
   }
 
+  return <div className="hub-actions">
+    <a className={'mm-btn hub-button ' + (primary ? 'is-primary' : 'is-ghost')} href={destination.href} target="_blank" rel="noopener noreferrer">
+      <Icon name="open" />{destination.action}
+    </a>
+    {copyFallback
+      ? <input className="hub-copy-input" ref={fallbackInput} aria-label={'Link to ' + destination.name} readOnly value={copyFallback} />
+      : <button className="mm-btn hub-button is-ghost" type="button" onClick={copyLink} aria-label={'Copy link to ' + destination.name}>
+        <Icon name="copy" /><span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+      </button>}
+  </div>
+}
+
+function ToolCard({ card, primary, demo }: { card: ToolCardDetails; primary: boolean; demo: boolean }) {
+  const internal = isInternalTool(card.href)
   const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
@@ -138,20 +164,12 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
     {card.features.length > 0 && <ul className="hub-features">
       {card.features.map(feature => <li key={feature}>{feature}</li>)}
     </ul>}
-    <div className="hub-card-foot">
+    <div className={'hub-card-foot' + (card.secondaryLink ? ' has-secondary-link' : '')}>
       <div className="hub-card-meta mm-micro">
         {metadata.map(([label, value]) => <span key={label}>{label} <strong>{value}</strong></span>)}
       </div>
-      <div className="hub-actions">
-        <a className={'mm-btn hub-button ' + (primary ? 'is-primary' : 'is-ghost')} href={card.href} target="_blank" rel="noopener noreferrer">
-          <Icon name="open" />{card.action}
-        </a>
-        {copyFallback
-          ? <input className="hub-copy-input" ref={fallbackInput} aria-label={'Link to ' + card.name} readOnly value={copyFallback} />
-          : <button className="mm-btn hub-button is-ghost" type="button" onClick={copyLink} aria-label={'Copy link to ' + card.name}>
-            <Icon name="copy" /><span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
-          </button>}
-      </div>
+      <ToolActions destination={card} primary={primary} />
+      {card.secondaryLink && <ToolActions destination={card.secondaryLink} />}
     </div>
   </article>
 }
