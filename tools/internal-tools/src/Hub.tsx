@@ -9,7 +9,7 @@ const cards = [
     features: [
       'Browse posts by month or as a list',
       'See each day’s schedule by channel',
-      'View post titles and their status',
+      'Edit and save public posts',
     ],
     meta: [['Channels', 'LinkedIn and X'], ['Views', 'Month and list']],
     href: '/calendar/',
@@ -108,7 +108,7 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
     }
   }
 
-  const data = demo ? ['Data', 'Demo data'] : ['Access', 'Public view']
+  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
     <div className="hub-card-top">

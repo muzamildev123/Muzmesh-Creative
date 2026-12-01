@@ -82,7 +82,7 @@ async function withAssetUrls(rows, assets) {
 
 async function readRows() {
   if (demo) return demoRows()
-  const { data, error } = await supabase.rpc('read_public_calendar')
+  const { data, error } = await supabase.rpc('read_editable_public_calendar')
   if (error || !Array.isArray(data)) throw new Error('The public calendar could not be loaded.')
   return data
 }
@@ -126,10 +126,10 @@ function calendarStorage() {
   }
 
   async function mutate(collection, id, action, value = {}, expectedUpdatedAt) {
-    if (!demo) throw new Error('The public calendar is read-only.')
-    const currentRows = demoRows()
+    if (!demo && (collection !== 'posts' || action === 'delete')) throw new Error('Only public post details can be edited.')
+    const currentRows = demo ? demoRows() : rows
     const current = currentRows.find((row) => row.collection === collection && row.id === id)
-    if ((expectedUpdatedAt !== undefined && current?.data.updatedAt !== expectedUpdatedAt)
+    if ((expectedUpdatedAt !== undefined && (current?.data.updatedAt ?? null) !== expectedUpdatedAt)
       || (!current && (action === 'update' || action === 'delete'))) {
       throw { code: 'conflict' }
     }
@@ -139,9 +139,20 @@ function calendarStorage() {
         .filter(([, asset]) => typeof asset?.id === 'string')
         .map(([key, asset]) => [key, { id: asset.id }]))
     }
-    const other = currentRows.filter((row) => row !== current)
-    if (action !== 'delete') other.push({ collection, id, data, updated_at: new Date().toISOString() })
-    localStorage.setItem(demoKey, JSON.stringify(other))
+    if (demo) {
+      const other = currentRows.filter((row) => row !== current)
+      if (action !== 'delete') other.push({ collection, id, data, updated_at: new Date().toISOString() })
+      localStorage.setItem(demoKey, JSON.stringify(other))
+    } else {
+      const { error } = await supabase.rpc('save_public_calendar_post', {
+        p_id: id,
+        p_revision: current?.data.updatedAt ?? null,
+        p_data: data,
+      })
+      if (error?.code === '40001') throw { code: 'conflict' }
+      if (error?.code?.startsWith('22')) throw { code: 'invalid_post' }
+      if (error) throw error
+    }
     await refresh()
   }
 
@@ -155,7 +166,7 @@ function calendarStorage() {
       return {
         onSnapshot: (read, error) => subscribe(collection, null, read, error),
         async add(data) {
-          const id = crypto.randomUUID()
+          const id = (demo ? '' : 'public-') + crypto.randomUUID()
           await mutate(collection, id, 'set', data)
           return { id }
         },

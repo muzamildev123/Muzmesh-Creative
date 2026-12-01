@@ -180,7 +180,7 @@ const S = {
   db: null,
   assets: null,
   downloads: null,
-  canWrite: demo,
+  canWrite: false,
   month: firstOf(new Date()),
   view: store.get('view') === 'list' ? 'list' : 'month',
   days: [0, 1, 2, 3, 4, 5, 6],
@@ -492,8 +492,8 @@ async function writeGuard(fn, okMsg) {
   if (!S.canWrite || !S.db || !S.loaded) return false;
   try { await fn(); if (okMsg) toast(okMsg); return true; }
   catch (e) {
-    if (e && e.code === 'invalid_argument') { S.canWrite = false; showNotice('You can view this calendar but not change it. Ask the owner for Contributor access.'); }
-    else if (e?.code === 'conflict') toast('A teammate changed this item. Reopen it before saving.');
+    if (e?.code === 'conflict') toast('This post changed since you opened it. Reopen it before saving.');
+    else if (e?.code === 'invalid_post') toast('Check the date, time, and post fields before saving.');
     else if (e && e.code === 'quota_exceeded') toast('The calendar is full. Delete old posts to make room.');
     else toast('That change did not save. Check your connection and try again.');
     return false;
@@ -513,6 +513,8 @@ function render() {
   const mn = $('#monthname'); mn.replaceChildren(MONTHS[m.getMonth()] + ' ', el('span', { class: 'dimtxt', text: String(m.getFullYear()) }));
   $('#v-month').setAttribute('aria-pressed', String(S.view === 'month'));
   $('#v-list').setAttribute('aria-pressed', String(S.view === 'list'));
+  $('#newpost').disabled = !S.canWrite;
+  $('#ideaform button').disabled = !S.canWrite;
   renderStats(); renderDays();
   if (S.view === 'month') renderMonth(); else renderList();
   renderIdeas();
@@ -551,8 +553,8 @@ async function toggleDay(d) {
 }
 
 function cardEl(p) {
-  const issues = demo ? brandIssues(p) : [];
-  const c = el('div', { class: 'card s-' + p.status, draggable: demo ? 'true' : 'false', role: 'button', tabindex: '0', 'aria-label': `${titleOf(p)}, ${STATUS_LABEL[p.status] || ''}` },
+  const issues = brandIssues(p);
+  const c = el('div', { class: 'card s-' + p.status, draggable: S.canWrite ? 'true' : 'false', role: 'button', tabindex: '0', 'aria-label': `${titleOf(p)}, ${STATUS_LABEL[p.status] || ''}` },
     el('span', { class: 'row' },
       el('span', { class: 'micro st s-' + p.status, text: STATUS_LABEL[p.status] || 'Idea' }),
       issues.length && p.status !== 'idea' ? el('span', { class: 'micro flag', text: 'Check', title: issues.join('\n') }) : el('span', { class: 'micro', text: p.time || '' })),
@@ -565,7 +567,6 @@ function cardEl(p) {
   return c;
 }
 function dropZone(node, date) {
-  if (!demo) return;
   node.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; node.classList.add('drop'); });
   node.addEventListener('dragleave', e => { if (!node.contains(e.relatedTarget)) node.classList.remove('drop'); });
   node.addEventListener('drop', e => { e.preventDefault(); node.classList.remove('drop'); const id = e.dataTransfer.getData('text/plain'); if (id) movePost(id, date); });
@@ -583,7 +584,7 @@ function renderMonth() {
     const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i); const s = ymd(dt);
     const inMonth = dt.getMonth() === first.getMonth();
     const cell = el('div', { class: 'cell' + (inMonth ? '' : ' out') + (s === t ? ' today' : ''), role: 'gridcell' });
-    const add = demo && el('button', { class: 'addday', type: 'button', 'aria-label': `New post on ${fmtDay(s)}`, onclick: () => openEditor(null, s) }, svgIcon('M8 3v10M3 8h10'));
+    const add = S.canWrite && el('button', { class: 'addday', type: 'button', 'aria-label': `New post on ${fmtDay(s)}`, onclick: () => openEditor(null, s) }, svgIcon('M8 3v10M3 8h10'));
     const dayPosts = postsOn(s), target = targetFor(s);
     const count = target ? el('span', { class: 'count' + (dayPosts.length >= target ? ' full' : ''), text: `${dayPosts.length}/${target}` }) : null;
     cell.append(el('div', { class: 'dnum' }, el('button', { class: 'daybtn', type: 'button', 'aria-label': `Plan ${fmtDay(s)}`, onclick: () => openDay(s) }, el('b', {}, s === t ? el('span', { class: 'live', 'aria-label': 'Today' }) : null, String(dt.getDate())), count), add));
@@ -591,7 +592,7 @@ function renderMonth() {
     if (tps.length) cell.append(el('button', { class: 'celltopic', type: 'button', onclick: () => openDay(s), title: tps.map(x => x.title).join('\n') }, el('span', { class: 'micro', text: tps.length > 1 ? `${tps.length} topics` : 'Topic' }), el('span', { text: tps[0].title })));
     dayPosts.slice(0, 3).forEach(p => cell.append(cardEl(p)));
     if (dayPosts.length > 3) cell.append(el('button', { class: 'morebtn', type: 'button', onclick: () => openDay(s), text: `+${dayPosts.length - 3} more` }));
-    if (slots.has(s)) cell.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: demo ? 'Plan the day' : 'See the schedule' })));
+    if (slots.has(s)) cell.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: 'Plan the day' })));
     dropZone(cell, s);
     grid.append(cell);
   }
@@ -608,7 +609,7 @@ function renderList() {
     const d = parseYmd(s);
     const items = el('div', { class: 'items' });
     for (const p of postsOn(s)) items.append(cardEl(p));
-    if (slots.includes(s)) items.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: demo ? 'Plan the day' : 'See the schedule' })));
+    if (slots.includes(s)) items.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: 'Plan the day' })));
     const row = el('div', { class: 'lrow' + (s === t ? ' today' : '') }, el('div', { class: 'd' }, el('button', { class: 'morebtn', type: 'button', onclick: () => openDay(s), style: 'padding:0' }, el('b', { text: `${DOW[d.getDay()]} ${d.getDate()}` })), MONTHS[d.getMonth()].slice(0, 3).toUpperCase(), el('br'), `${postsOn(s).length}/${targetFor(s) || '–'}`), items);
     dropZone(row, s);
     list.append(row);
@@ -626,37 +627,16 @@ function renderIdeas() {
 function blankPost(date) {
   return { title: '', date: date || '', time: '09:00', channel: 'linkedin-company', goal: 'reach', owner: '', status: date ? 'drafting' : 'idea', pillar: '', template: null, fields: {}, caption: '', alt: '', notes: '', assets: {} };
 }
-function openPublicPost(post) {
-  if (!post) return;
-  const close = el('button', { class: 'btn sm', type: 'button' }, 'Close');
-  const details = [
-    STATUS_LABEL[post.status] || 'Idea',
-    post.date ? fmtDay(post.date) : 'Backlog',
-    post.date ? post.time : '',
-    CHANNEL_LABEL[post.channel],
-  ].filter(Boolean).join(' · ');
-  const dialog = el('dialog', { class: 'callout calendar-prompt', 'aria-labelledby': 'public-post-title' },
-    el('div', { class: 'prompt-actions' }, el('span', { class: 'label', text: 'Calendar post' })),
-    el('h2', { class: 'cur', id: 'public-post-title', text: titleOf(post) }),
-    el('p', { class: 'note', text: details }),
-    el('div', { class: 'prompt-actions' }, close));
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => dialog.remove(), { once: true });
-  dialog.addEventListener('keydown', (event) => { if (event.key === 'Escape') event.stopPropagation(); });
-  document.body.append(dialog);
-  dialog.showModal();
-}
 function openEditor(id, date, preset) {
   if (S.ed) return;
   const src = id ? S.posts.find(p => p.id === id) : null;
-  if (!demo) return openPublicPost(src);
-  if (id && !src) return;
+  if (!S.canWrite || (id && !src)) return;
   const draft = src ? clone(src) : { ...blankPost(date), ...(preset || {}) };
   if (preset?.channel && CHANNEL_OWNER[preset.channel]) draft.owner = CHANNEL_OWNER[preset.channel];
   if (!draft.goal) draft.goal = goalOfPost(draft);
   delete draft.id;
   draft.fields = draft.fields || {}; draft.assets = draft.assets || {};
-  S.ed = { id, draft, originalUpdatedAt: src?.updatedAt, uploading: {}, dirty: false, step: draft.template ? 'edit' : 'pick', saving: false, confirm: null, local: {}, showMore: false };
+  S.ed = { id, draft, originalUpdatedAt: src ? (src.updatedAt ?? null) : undefined, uploading: {}, dirty: false, step: draft.template ? 'edit' : 'pick', saving: false, confirm: null, local: {}, showMore: false };
   renderEditor();
 }
 function closeEditor(force) {
@@ -754,7 +734,7 @@ function renderForm(body) {
       if (fd.type === 'text') fs.append(field(fd.label, input(id, d.fields[fd.k], v => d.fields[fd.k] = v, { placeholder: fd.ph, maxlength: fd.max || 200 }), fd.hint));
       else if (fd.type === 'textarea') fs.append(field(fd.label, textarea(id, d.fields[fd.k], v => d.fields[fd.k] = v, { placeholder: fd.ph }), fd.hint));
       else if (fd.type === 'select') fs.append(field(fd.label, select(id, d.fields[fd.k], fd.options, v => d.fields[fd.k] = v)));
-      else if (fd.type === 'image') fs.append(imageField(fd));
+      else if (fd.type === 'image' && demo) fs.append(imageField(fd));
     }
     fs.append(field('Alt text', textarea('f-alt', d.alt, v => d.alt = v, { placeholder: 'Describe the image for people using screen readers.', rows: '2' })));
     form.append(fs);
@@ -776,7 +756,7 @@ function renderForm(body) {
   capFs.append(imp);
   form.append(capFs);
 
-  form.append(el('div', { class: 'fs' }, el('span', { class: 'label', text: 'Notes' }),
+  if (demo) form.append(el('div', { class: 'fs' }, el('span', { class: 'label', text: 'Notes' }),
     field('Notes for the team', textarea('f-notes', d.notes, v => d.notes = v, { placeholder: 'Sources, who to ask for permission, what still needs doing.', rows: '3' }))));
 
   const prev = el('div', { class: 'preview' });
@@ -864,8 +844,8 @@ function onDraftChange() {
     const cut = text.length > FOLD && !S.ed.showMore;
     const p = el('p', { text: text ? (cut ? text.slice(0, FOLD).trimEnd() + '…' : text) : 'Your caption preview shows here.' });
     if (!text) p.classList.add('dimtxt');
-    box.replaceChildren(el('div', { class: 'who' }, el('i', { text: 'm.' }), el('span', {}, 'MuzMesh Creative', el('span', { class: 'micro faint', style: 'display:block;font-weight:500', text: 'Caption preview' }))), p,
-      text.length > FOLD ? el('button', { class: 'more', type: 'button', text: S.ed.showMore ? 'Show less' : 'see more', onclick: () => { S.ed.showMore = !S.ed.showMore; onDraftChange(); } }) : null);
+    box.replaceChildren(el('div', { class: 'who' }, el('i', { text: 'm.' }), el('span', {}, 'MuzMesh Creative', el('span', { class: 'micro faint', style: 'display:block;font-weight:500', text: 'Caption preview' }))), p);
+    if (text.length > FOLD) box.append(el('button', { class: 'more', type: 'button', text: S.ed.showMore ? 'Show less' : 'see more', onclick: () => { S.ed.showMore = !S.ed.showMore; onDraftChange(); } }));
   }
   const ch = document.getElementById('checks');
   if (ch) {
@@ -892,7 +872,8 @@ function renderFoot() {
     foot.append(left, right); return;
   }
   if (ed.step === 'edit') {
-    if (ed.id) left.append(el('button', { class: 'btn sm danger', type: 'button', onclick: () => { ed.confirm = 'delete'; renderFoot(); } }, 'Delete'));
+    if (!demo) left.append(el('span', { class: 'note', text: 'Saved changes are public.' }));
+    if (demo && ed.id) left.append(el('button', { class: 'btn sm danger', type: 'button', onclick: () => { ed.confirm = 'delete'; renderFoot(); } }, 'Delete'));
     left.append(el('button', { class: 'btn sm', type: 'button', onclick: () => { ed.step = 'pick'; renderEditor(); } }, 'Change template'));
     right.append(
       el('button', { class: 'btn sm', type: 'button', onclick: copyCaption }, 'Copy caption'),
@@ -1164,8 +1145,8 @@ function renderDayCount() {
     el('div', { class: 'stats' },
       el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Reach' }), el('b', { text: String(reach) })),
       el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Orders' }), el('b', { text: String(orders) })),
-      el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Ready' }), el('b', { text: String(ps.filter(p => p.status === 'ready' || p.status === 'posted').length) }))),
-    demo && (tps.length ? el('p', { class: 'note' }, el('span', { class: 'micro', text: 'Topics today  ' }), tps.map(t => t.title).join(' · ')) : el('p', { class: 'note', text: 'No topic chosen for this day yet. Pick one on the right.' })));
+      el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Ready' }), el('b', { text: String(ps.filter(p => p.status === 'ready' || p.status === 'posted').length) }))));
+  if (demo) box.append(tps.length ? el('p', { class: 'note' }, el('span', { class: 'micro', text: 'Topics today  ' }), tps.map(t => t.title).join(' · ')) : el('p', { class: 'note', text: 'No topic chosen for this day yet. Pick one on the right.' }));
 }
 function topicCard(t, kind, docDate) {
   const day = S.day;
@@ -1299,7 +1280,6 @@ function renderDaySlots() {
       r.extra ? el('span', { class: 'micro faint', text: 'Extra' }) : null);
     let content;
     if (r.post) content = cardEl(r.post);
-    else if (!demo) content = el('span', { class: 'slotopen', text: 'Open slot' });
     else {
       const d = draftAt(r.time);
       if (d) content = draftEl(d);
@@ -1459,8 +1439,7 @@ $('#editschedule').addEventListener('click', () => openSchedule());
 /* ---------- boot ---------- */
 if (!demo) {
   document.body.classList.add('calendar-public');
-  $('#plantoday').lastChild.textContent = 'Today’s schedule';
-  $('#rail .help').textContent = 'Ideas without a scheduled date.';
+  $('#public-edit-notice').hidden = false;
 }
 render();
 try {
@@ -1489,7 +1468,7 @@ try {
   const timer = setTimeout(() => { if (!S.loaded) showNotice('The calendar can’t be reached yet. It will appear when the connection comes back.'); }, 10000);
   db.collection('posts').onSnapshot(snap => {
     S.posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache) { clearTimeout(timer); $('#notice').hidden = true; S.loaded = true; S.canWrite = demo; }
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('#notice').hidden = true; S.loaded = true; S.canWrite = true; }
     if (!S.jumped && S.loaded) {
       S.jumped = true;
       const t = todayStr();
