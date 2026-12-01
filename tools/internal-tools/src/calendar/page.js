@@ -658,12 +658,15 @@ function renderEditor() {
     el('button', { class: 'btn iconbtn', type: 'button', 'aria-label': 'Close', onclick: () => closeEditor() }, svgIcon('M4 4l8 8M12 4l-8 8')));
   const body = el('div', { class: 'sheet-body', id: 'ed-body' });
   const foot = el('div', { class: 'sheet-foot', id: 'ed-foot' });
-  const sheet = el('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ed-title' }, head, body, foot);
-  const ov = el('div', { class: 'overlay top' }, sheet);
+  const sheet = el('div', { class: 'sheet' }, head, body, foot);
+  const ov = el('dialog', { class: 'overlay post-overlay', 'aria-labelledby': 'ed-title' }, sheet);
   ov.addEventListener('mousedown', e => { if (e.target === ov) closeEditor(); });
+  ov.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });
+  ov.addEventListener('cancel', e => { e.preventDefault(); closeEditor(); });
   root.replaceChildren(ov);
   if (ed.step === 'pick') renderPicker(body); else renderForm(body);
   renderFoot();
+  ov.showModal();
   const first = body.querySelector('input, textarea, select, button.tcard'); if (first) first.focus({ preventScroll: true });
 }
 function renderPicker(body) {

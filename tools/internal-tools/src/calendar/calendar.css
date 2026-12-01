@@ -173,6 +173,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* editor sheet */
 .overlay { position: fixed; inset: 0; background: var(--veil); z-index: 50; display: flex; justify-content: flex-end; }
+.post-overlay { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--text); }
+.post-overlay:not([open]) { display: none; }
+.post-overlay::backdrop { background: transparent; }
 .sheet { width: min(1280px, 100%); height: 100%; background: var(--surface); box-shadow: 0 0 0 1px rgba(244,244,241,.14); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(16px + env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) 16px max(24px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--hair); }
 .sheet-head h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
