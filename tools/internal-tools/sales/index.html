@@ -18,20 +18,32 @@
       <span class="micro" style="color:var(--mm-text-dim)">/</span>
       <span class="micro">Sales prospects</span>
     </div>
-    <div class="sync micro">
+    <div class="sync micro" id="salesActions" hidden>
       <span><i class="dot" aria-hidden="true"></i><span id="syncText">Loading leads</span></span>
       <button type="button" class="linkbtn micro" id="refreshBtn" hidden>Refresh</button>
+      <button type="button" class="linkbtn micro" id="salesSignOut" hidden>Sign out</button>
     </div>
   </header>
 
-  <main class="sales-main">
+  <form class="sheet sales-access" id="salesSignIn" hidden>
+    <div>
+      <span class="label">Sales prospects</span>
+      <h1>Sign in to Sales Prospects</h1>
+    </div>
+    <p class="lead">Use your team’s Sales access code to view and update prospects.</p>
+    <div class="field"><label for="salesAccessCode">Sales access code</label><input id="salesAccessCode" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="formmsg" id="salesAccessStatus" role="status"></p>
+  </form>
+
+  <main class="sales-main" hidden>
     <section class="intro">
       <span class="label">Pipeline</span>
       <h1 id="headline"><span class="dim">Every lead in one place.</span> Who to write to next<span class="stop">.</span></h1>
       <p class="lead">Review the studio’s outreach pipeline and choose who to write to next. Change a lead’s stage, relationship or follow-up, and answer three questions to rate it.</p>
       <div class="intro-actions">
         <button type="button" class="btn primary" id="addBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add a lead</button>
-        <span class="hint">Demo changes save in this browser.</span>
+        <span class="hint" id="salesSaveHint"></span>
       </div>
     </section>
 
@@ -107,7 +119,7 @@
   <dialog class="ask" id="delDialog" aria-labelledby="delTitle" aria-describedby="delName delNote">
     <h2 id="delTitle">Delete this lead?</h2>
     <p class="what" id="delName"></p>
-    <p class="note" id="delNote">This removes the lead and its notes from this browser’s demo.</p>
+    <p class="note" id="delNote">This removes the lead and its notes from Sales Prospects.</p>
     <p class="note err" id="delErr" role="alert"></p>
     <div class="btns">
       <button type="button" class="btn" id="delCancel" autofocus>Cancel</button>
@@ -117,7 +129,6 @@
 
   <footer class="pagefoot">
     <span>MuzMesh Creative · designed by people</span>
-    <a class="micro" href="https://claude.ai/artifact/AzxhjBHNbbYhRWJMLuygTw" target="_blank" rel="noopener">Open the original dashboard</a>
   </footer>
 </div>
   <script type="module" src="/src/sales/page.js"></script>

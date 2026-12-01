@@ -47,9 +47,9 @@ const cards: ToolCardDetails[] = [
   {
     name: 'Sales Prospects',
     icon: 'pipeline',
-    summary: 'See prospects the studio has shared publicly.',
+    summary: 'Review the studio’s sales pipeline and follow-ups.',
     features: [],
-    meta: [['Records', 'Public prospects']],
+    meta: [['Records', 'Sales prospects']],
     href: salesPath,
     action: 'Open sales prospects',
   },
@@ -151,7 +151,7 @@ function ToolActions({ destination, primary }: { destination: ToolDestination; p
 
 function ToolCard({ card, primary, demo }: { card: ToolCardDetails; primary: boolean; demo: boolean }) {
   const internal = isInternalTool(card.href)
-  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : 'Public view']
+  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : card.href === salesPath ? 'Team sign-in' : 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
     <div className="hub-card-top">

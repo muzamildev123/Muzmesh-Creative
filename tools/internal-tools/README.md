@@ -1,6 +1,6 @@
 # MuzMesh Tools
 
-The hub links to Goals & Tasks, Sales Prospects, Content Calendar, the Chat log and Sanity Studio. Goals & Tasks has Today, This week, Board and Goals views. Content Calendar has Month and List views, a daily schedule, a backlog, six post templates and PNG exports. Sales Prospects and Chat log are first-pass record views.
+The hub links to Goals & Tasks, Sales Prospects, Content Calendar, the Chat log and Sanity Studio. Goals & Tasks has Today, This week, Board and Goals views. Content Calendar has Month and List views, a daily schedule, a backlog, six post templates and PNG exports. Sales Prospects provides a private pipeline with cards, board, ratings and follow-ups. The chat log has a public placeholder.
 
 ## Local review
 
@@ -24,7 +24,7 @@ The [live Tools Hub](https://muzmesh-creative-tools.netlify.app/) is hosted by t
 
 ## Public deployment
 
-The public Tools Hub, calendar, Goals & Tasks, Sales Prospects and Chat log open without sign-in. Goals & Tasks, Sales Prospects and Chat Log are read-only. The calendar supports public edits. The Sales Prospects and Chat Log pages show an empty public view. The website card opens the public MuzMesh website.
+The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks and Chat log are read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
 
 ### Netlify Git deploys
 
@@ -36,10 +36,18 @@ Verify a new production deployment points to the merged commit. Open the public 
 
 For a manual release, build with Node 22, `VITE_WORKSPACE_MODE=public` and the same two Supabase values. Include the response headers from `netlify.toml` as `dist/_headers` for the manual upload.
 
-The public app reads through `read_public_planning_board()` and `read_editable_public_calendar()`. The calendar copies its approved schedule fields from the private source. The underlying tables and the screenshot bucket retain their private policies. Public deployments never use a stored user session.
+The public app reads through `read_public_planning_board()` and `read_editable_public_calendar()`. The calendar copies its approved schedule fields from the private source. The underlying tables and the screenshot bucket retain their private policies. Public Calendar and Goals & Tasks requests never use a stored user session.
 
 ## Content Calendar
 
 Open `/calendar/` directly or from the Tools Hub. The calendar uses the layout from the team's [Claude reference](https://claude.ai/artifact/YTfrz1fBQL7bbmr2Lt4B32). The public view shows dates, channels, post titles and stages, including title summaries for unscheduled ideas. The post editor saves changes for everyone through `save_public_calendar_post()` and keeps a revision history. The original draft captions, notes, screenshots and research stay in the private calendar. Newly saved captions and image text are visible from the public editor. In local demo mode, fictional posts can be edited, saved in the browser and exported as PNGs.
 
 Generate restore SQL locally with `node scripts/calendar-import.mjs <backup-directory> <new-private-sql-file>`. Run it only against the approved calendar target and compare counts with the private backup. A repeat import preserves existing records with matching IDs. Approve a post's schedule fields for the public feed by setting `calendar_documents.public_on_board` for its row. New rows default to private. Keep restore SQL, records, screenshots and exports outside Git.
+
+## Sales Prospects
+
+Open `/sales/` from the Tools Hub. Production uses the existing Supabase workspace and one Sales-only sign-in account. The browser keeps its session in the current tab. Demo previews use fictional records and browser-local saves.
+
+Apply `20261201000800_sales_prospects.sql` to the approved workspace after review. Provision the Sales account `sales-access@muzmesh.invalid` using Supabase Auth Admin, with a confirmed email, a unique high-entropy password and boolean `muzmesh_sales_access: true` in its app metadata. Keep the access code in the team’s private credentials store. The account needs no workspace membership grant. Rotate its password through Supabase Auth Admin when needed.
+
+To restore prospect details from the verified Notion backup, run `python3 scripts/sales-import.py <backup-directory> <new-private-sql-file>`. The restore matches stable source IDs to existing prospects, aborts on mismatches, and leaves enriched records alone on repeats. Verify the restored counts, test anonymous denial and check the signed-in route after release. Keep the generated SQL and source exports outside Git.

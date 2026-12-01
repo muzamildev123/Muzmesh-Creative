@@ -1,7 +1,4 @@
-import '@fontsource-variable/inter-tight';
-import '@fontsource-variable/jetbrains-mono';
-import './sales.css';
-import { readLeads, storageKey, writeLeads } from './storage';
+import { createLead, deleteLead, demo, patchLead, readLeads, storageKey } from './storage';
 
 const STAGES = ['To contact', 'Contacted', 'Replied', 'Call booked', 'Proposal sent', 'Won', 'Closed'];
 const STAGE_CLS = { 'Contacted': 'st-contacted', 'Replied': 'st-replied', 'Call booked': 'st-call', 'Proposal sent': 'st-proposal', 'Won': 'st-won', 'Closed': 'st-closed' };
@@ -276,14 +273,14 @@ function checkBlock(l) {
   </div>`;
 }
 
-function answer(key, question, value) {
+async function answer(key, question, value) {
   const lead = find(key);
   if (!lead || isOver(lead) || !QUESTIONS.some(([name]) => name === question)) return;
   const oldRating = rating(lead);
-  if (update(lead, { ans: { ...lead.ans, [question]: answerOf(lead, question) === value ? '' : value } })) {
+  if (await update(lead, { ans: { ...lead.ans, [question]: answerOf(lead, question) === value ? '' : value } })) {
     render(key);
     const current = find(key);
-    if (rating(current) !== oldRating) $('#rateLive').textContent = rateText(current);
+    if (current && rating(current) !== oldRating) $('#rateLive').textContent = rateText(current);
   }
 }
 
@@ -336,30 +333,37 @@ function delButton(lead, cls) {
 const RELS = ['No prior client work', 'Past client', 'Current project'];
 const find = (id) => state.leads.find(lead => lead.id === id);
 
-function update(lead, changes) {
+const pendingLeads = new Set();
+let accessGeneration = 0;
+let active = false;
+
+async function update(lead, changes) {
+  if (!active || pendingLeads.has(lead.id)) return false;
+  pendingLeads.add(lead.id);
+  const generation = accessGeneration;
   try {
-    const leads = readLeads();
-    if (!leads.some(item => item.id === lead.id)) {
-      state.leads = leads;
-      render();
-      toast('This lead has already been removed.');
+    const updated = await patchLead(lead, changes);
+    if (generation !== accessGeneration) return false;
+    if (!updated) {
+      await refresh();
+      toast('This lead changed elsewhere. Check the latest version and try again.');
       return false;
     }
-    const next = leads.map(item => item.id === lead.id ? { ...item, ...changes } : item);
-    writeLeads(next);
-    state.leads = next;
+    state.leads = state.leads.map(item => item.id === lead.id ? updated : item);
     return true;
   } catch {
-    toast('The browser could not save this change.');
+    toast('The change could not be saved. Try again.');
     return false;
+  } finally {
+    pendingLeads.delete(lead.id);
   }
 }
 
-function save(key, changes, message, undoing = false) {
+async function save(key, changes, message, undoing = false) {
   const lead = find(key);
   if (!lead) return;
   const previous = Object.fromEntries(Object.keys(changes).map(field => [field, lead[field]]));
-  const saved = update(lead, changes);
+  const saved = await update(lead, changes);
   render();
   if (!saved) return;
   toast(typeof message === 'function' ? message() : message, undoing ? null : {
@@ -460,16 +464,28 @@ function openDelete(key) {
   delDialog.showModal();
 }
 $('#delCancel').addEventListener('click', () => delDialog.close());
-$('#delYes').addEventListener('click', () => {
+$('#delYes').addEventListener('click', async () => {
   const lead = find(delKey);
   if (!lead) { delDialog.close(); return; }
+  if (pendingLeads.has(lead.id)) return;
+  pendingLeads.add(lead.id);
+  const generation = accessGeneration;
+  $('#delYes').disabled = true;
   try {
-    const next = readLeads().filter(item => item.id !== delKey);
-    writeLeads(next);
-    state.leads = next;
+    const deleted = await deleteLead(lead);
+    if (generation !== accessGeneration) return;
+    if (!deleted) {
+      await refresh();
+      $('#delErr').textContent = 'This lead changed elsewhere. Close this dialog and check the latest version.';
+      return;
+    }
+    state.leads = state.leads.filter(item => item.id !== lead.id);
   } catch {
-    $('#delErr').textContent = 'The browser could not delete this lead.';
+    $('#delErr').textContent = 'The lead could not be deleted. Try again.';
     return;
+  } finally {
+    pendingLeads.delete(lead.id);
+    $('#delYes').disabled = false;
   }
   for (const open of [draftOpen, expanded, checkOpen]) open.delete(delKey);
   delDialog.close();
@@ -602,8 +618,10 @@ function formMsg(text, error = false) {
   $('#addMsg').classList.toggle('err', error);
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  const button = $('#addSave');
+  if (!active || button.disabled) return;
   const value = id => $(id).value.trim();
   const name = value('#f-name');
   const email = value('#f-email');
@@ -632,13 +650,17 @@ form.addEventListener('submit', event => {
     type: value('#f-type'), rel: value('#f-rel'), follow: value('#f-follow'),
     context: value('#f-ctx'), next: value('#f-next'), notes: '', last: '', pick: false, ans: {},
   };
+  const generation = accessGeneration;
+  button.disabled = true;
   try {
-    const next = [lead, ...readLeads()];
-    writeLeads(next);
-    state.leads = next;
+    const created = await createLead(lead);
+    if (generation !== accessGeneration) return;
+    if (!state.leads.some(item => item.id === created.id)) state.leads.unshift(created);
   } catch {
-    formMsg('The browser could not save this lead.', true);
+    formMsg('The lead could not be saved. Refresh the list before trying again.', true);
     return;
+  } finally {
+    button.disabled = false;
   }
   state.q = '';
   state.stage = '';
@@ -652,19 +674,52 @@ form.addEventListener('submit', event => {
 });
 $('#f-name').addEventListener('input', () => { delete form.dataset.dupOk; });
 
-function refresh() {
+let refreshId = 0;
+export async function refresh() {
+  active = true;
+  const request = ++refreshId;
+  $('#syncText').textContent = 'Loading leads';
   try {
-    const leads = readLeads();
+    const leads = await readLeads();
+    if (request !== refreshId) return;
     state.leads = leads;
+    $('#syncText').textContent = demo ? 'Fictional demo data' : 'Live workspace';
     render();
   } catch {
-    toast('The browser could not load the saved leads.');
+    if (request !== refreshId) return;
+    $('#syncText').textContent = 'Could not load leads';
+    toast('Sales Prospects could not load. Try refreshing.');
   }
 }
-$('#syncText').textContent = 'Fictional demo data';
+
+export function clear() {
+  accessGeneration++;
+  refreshId++;
+  active = false;
+  state.leads = [];
+  state.q = '';
+  $('#q').value = '';
+  form.reset();
+  delete form.dataset.dupOk;
+  $('#addMsg').textContent = '';
+  $('#delName').textContent = '';
+  $('#delErr').textContent = '';
+  $('#rateLive').textContent = '';
+  addDialog.close();
+  delDialog.close();
+  editing = null;
+  for (const open of [draftOpen, expanded, checkOpen]) open.clear();
+  render();
+  const status = $('.toast');
+  if (status) {
+    status.textContent = '';
+    status.hidden = true;
+  }
+}
+
+$('#salesSaveHint').textContent = demo ? 'Demo changes save in this browser.' : 'Changes save for the team.';
 $('#refreshBtn').hidden = false;
 $('#refreshBtn').addEventListener('click', refresh);
 window.addEventListener('storage', event => {
-  if (event.key === storageKey) refresh();
+  if (demo && event.key === storageKey) refresh();
 });
-refresh();
