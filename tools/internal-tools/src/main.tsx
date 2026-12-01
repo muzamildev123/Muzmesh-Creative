@@ -9,14 +9,29 @@ import { Hub } from './Hub'
 import { demo, kinds, listEntries, saveEntry, statuses, supabase, tools } from './workspace'
 import type { Draft, Entry, ToolId } from './workspace'
 
-type View = 'home' | 'goalsSignIn' | ToolId
+const signInDestinations = { goals: '/goals/', calendar: '/calendar/' } as const
+type SignInDestination = keyof typeof signInDestinations
+type View = 'home' | 'toolSignIn' | ToolId
 const message = (error: unknown) => error instanceof Error
   ? error.message
   : 'The workspace could not complete that request. Try again.'
 
+function signInDestination(value: string | null): SignInDestination | undefined {
+  if (value === 'goals' || value === 'calendar') return value
+}
+
+function requestedDestination() {
+  return signInDestination(new URLSearchParams(location.search).get('next'))
+}
+
+function legacyToolPath() {
+  if (location.hash === '#work') return signInDestinations.goals
+  if (location.hash === '#calendar') return signInDestinations.calendar
+}
+
 function readView(): View {
   const target = window.location.hash.slice(1)
-  if (!target && new URLSearchParams(location.search).get('next') === 'goals') return 'goalsSignIn'
+  if (!target && requestedDestination()) return 'toolSignIn'
   return tools.find(tool => tool.id === target)?.id ?? 'home'
 }
 
@@ -37,7 +52,8 @@ function SignIn() {
     if (!supabase || busy) return
     setBusy(true)
     try {
-      if (new URLSearchParams(location.search).get('next') === 'goals') sessionStorage.setItem('mm.after-sign-in', 'goals')
+      const next = requestedDestination()
+      if (next) sessionStorage.setItem('mm.after-sign-in', next)
       const { error } = await supabase.auth.signInWithOtp({
         email: email.trim(),
         options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + '/' },
@@ -177,10 +193,11 @@ function App() {
 
   useEffect(() => {
     const handle = () => {
-      if (window.location.hash === '#work') { window.location.replace('/goals/'); return }
+      const path = legacyToolPath()
+      if (path) { window.location.replace(path); return }
       setView(readView()); window.scrollTo(0, 0)
     }
-    if (window.location.hash === '#work') handle()
+    if (legacyToolPath()) handle()
     window.addEventListener('hashchange', handle)
     return () => window.removeEventListener('hashchange', handle)
   }, [])
@@ -208,10 +225,10 @@ function App() {
   const allowed = demo || Boolean(session && member)
   useEffect(() => {
     if (!allowed) return
-    const next = new URLSearchParams(location.search).get('next') ?? sessionStorage.getItem('mm.after-sign-in')
-    if (next === 'goals') {
+    const next = requestedDestination() ?? signInDestination(sessionStorage.getItem('mm.after-sign-in'))
+    if (next) {
       sessionStorage.removeItem('mm.after-sign-in')
-      window.location.replace('/goals/')
+      window.location.replace(signInDestinations[next])
     }
   }, [allowed])
   const signOut = supabase && session ? async () => {
@@ -231,13 +248,13 @@ function App() {
         {allowed && <nav aria-label="Workspace">
           <a href="#home">Hub</a>
           <a href="/goals/">Goals &amp; tasks</a>
-          {tools.map(tool => <a key={tool.id} href={'#' + tool.id} aria-current={view === tool.id ? 'page' : undefined}>{tool.title}</a>)}
+          {tools.map(tool => <a key={tool.id} href={tool.id === 'calendar' ? '/calendar/' : '#' + tool.id} aria-current={view === tool.id ? 'page' : undefined}>{tool.title}</a>)}
         </nav>}
         {demo && <span className="mm-micro demo">Demo data</span>}
         {signOut && <button className="mm-btn is-ghost is-sm" onClick={signOut}>Sign out</button>}
       </div>
     </header>
-    {allowed && view !== 'goalsSignIn' && <Workspace key={view + (userId ?? '')} view={view} />}
+    {allowed && view !== 'toolSignIn' && view !== 'calendar' && <Workspace key={view + (userId ?? '')} view={view} />}
     {!demo && !supabase && <main className="mm-container page"><Heading label="Team access" title={<><span className="mm-dim">MuzMesh Tools.</span><br/>Setup required.</>} /></main>}
     {!demo && supabase && session === null && <SignIn />}
     {!demo && supabase && !allowed && session !== null && <main className="mm-container page">

@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check:brand": "node docs/brand/ai/check-brand.mjs index.html goals/index.html src/*.css src/planning/*.css public/brand/*.css public/brand/*.svg"
+    "check:brand": "node docs/brand/ai/check-brand.mjs index.html goals/index.html calendar/index.html src/*.css src/planning/*.css src/calendar/*.css public/brand/*.css public/brand/*.svg"
   },
   "type": "module",
   "private": true,

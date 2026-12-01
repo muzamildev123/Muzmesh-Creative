@@ -1,6 +1,6 @@
 # MuzMesh Tools
 
-The first pass at a shared studio workspace. The hub links to Goals & Tasks, Sales Prospects, Content Calendar, the Chat log and Sanity Studio. Goals & Tasks has Today, This week, Board and Goals views, with linked milestones, daily goals, multiple owners, a task details panel and recoverable deletion. The other modules remain first-pass record views.
+The hub links to Goals & Tasks, Sales Prospects, Content Calendar, the Chat log and Sanity Studio. Goals & Tasks has Today, This week, Board and Goals views. Content Calendar has Month and List views, a daily schedule, a backlog, six post templates and PNG exports. Sales Prospects and Chat log are first-pass record views.
 
 ## Local review
 
@@ -49,3 +49,11 @@ Start an isolated team review with an empty planning workspace. Add the authoriz
 The planning workspace stores Goals, Tasks, Milestones and Trash together so related changes can be committed as one revision. Migrated task notes can include Markdown and an optional source link. Current notes are read-only, as in the artifact. The Notion export and previous generic demo records are separate from this workspace until an import is reviewed.
 
 The Brand v2 files are copied from the canonical brand branch at commit `5b2c61b`. Run the checker against changed frontend files and review the longest select option at desktop and 360px widths.
+
+## Content Calendar
+
+Open `/calendar/` directly or from the Tools Hub. The calendar uses the layout and interaction code from the team's [Claude reference](https://claude.ai/artifact/YTfrz1fBQL7bbmr2Lt4B32). In demo mode, posts are fictional and saved in the browser. In team mode, the calendar uses the existing Supabase team membership and the member-only calendar tables and screenshot bucket.
+
+The writing and caption controls open a prompt you can copy to Claude and a field for its reply. The standalone app has no automatic Claude calls or daily topic research. The day planner can show research restored from the backup.
+
+Apply the calendar migration only in the approved Supabase environment. Generate the restore SQL locally from the private calendar backup with `node scripts/calendar-import.mjs <backup-directory> <new-private-sql-file>`. Run the generated SQL against the approved target and compare the counts by collection with the backup. A repeat import preserves existing records with the same IDs. Keep the backup, generated SQL and exported PNGs outside this public repository. If a backup includes uploaded screenshots, upload them to the private bucket and map their IDs before restoring those posts.

@@ -5,15 +5,15 @@ const cards = [
   {
     name: 'Content Calendar',
     icon: 'calendar',
-    summary: 'Plan the studio’s LinkedIn posts, from first ideas to publishing dates.',
+    summary: 'Plan LinkedIn and X posts, from first ideas to publishing dates.',
     features: [
-      'Keep post ideas and drafts together',
-      'Set publishing dates and assign an owner',
-      'Record the channel, caption and notes',
-      'Search posts and filter them by status',
+      'Schedule ideas in the month or list view',
+      'Plan a day by channel and goal',
+      'Create posts with six templates and a brand check',
+      'Preview images and export PNGs',
     ],
-    meta: [['Channel', 'LinkedIn'], ['View', 'Post list']],
-    href: '#calendar',
+    meta: [['Channels', 'LinkedIn and X'], ['Views', 'Month and list']],
+    href: '/calendar/',
     action: 'Open the calendar',
   },
   {
