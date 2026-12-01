@@ -63,20 +63,15 @@ function demoData(): Snapshot {
   return { revision: 0, goals, milestones, tasks, archive: [], people: demoPeople }
 }
 
-export async function readPlanning(readOnly = false): Promise<Snapshot> {
+export async function readPlanning(): Promise<Snapshot> {
   if (demo) {
     const stored = localStorage.getItem(storageKey)
     return stored ? JSON.parse(stored) as Snapshot : demoData()
   }
   if (!supabase) throw new Error('Workspace setup is required.')
-  if (readOnly) {
-    const { data, error } = await supabase.rpc('read_public_planning_board')
-    if (error || !data) throw new Error('The public goals and tasks board is unavailable.')
-    return data as Snapshot
-  }
-  const { data, error } = await supabase.from('planning_workspace').select('revision, data').eq('id', 1).maybeSingle()
-  if (error || !data) throw new Error('Goals & Tasks is unavailable. Check your workspace access.')
-  return { ...data.data as PlanningData, revision: data.revision }
+  const { data, error } = await supabase.rpc('read_public_planning_board')
+  if (error || !data) throw new Error('The public goals and tasks board is unavailable.')
+  return data as Snapshot
 }
 
 function selectWeekly(data: PlanningData, id: string, firstDay: string, lastDay: string) {
@@ -186,25 +181,13 @@ export function changePlanning(command: Command): Promise<Snapshot> {
   async function save(): Promise<Snapshot> {
     const newId = crypto.randomUUID().replaceAll('-', '')
     const archivedAt = new Date().toISOString()
-    if (demo) {
-      const saveDemo = async () => {
-        const next = apply(await readPlanning(), command, newId, archivedAt)
-        localStorage.setItem(storageKey, JSON.stringify(next))
-        return next
-      }
-      return navigator.locks ? navigator.locks.request(storageKey, saveDemo) : saveDemo()
+    if (!demo) throw new Error('The public board is read-only.')
+    const saveDemo = async () => {
+      const next = apply(await readPlanning(), command, newId, archivedAt)
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      return next
     }
-    if (!supabase) throw new Error('Workspace setup is required.')
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const current = await readPlanning()
-      const next = apply(current, command, newId, archivedAt)
-      const { revision, ...data } = next
-      const { data: updated, error } = await supabase.from('planning_workspace')
-        .update({ data, revision }).eq('id', 1).eq('revision', current.revision).select('revision').maybeSingle()
-      if (error) throw new Error('The workspace could not confirm the save. Refresh before trying again.')
-      if (updated) return next
-    }
-    throw new Error('Someone else updated the workspace. Refresh and try again.')
+    return navigator.locks ? navigator.locks.request(storageKey, saveDemo) : saveDemo()
   }
   const pending = queue.then(save)
   queue = pending.catch(() => {})

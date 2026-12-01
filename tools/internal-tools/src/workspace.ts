@@ -36,8 +36,8 @@ const mode = import.meta.env.VITE_WORKSPACE_MODE
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 export const demo = mode === 'demo' || (!mode && import.meta.env.DEV)
-export const supabase = !demo && mode === 'team' && url && key
-  ? createClient(url, key, { auth: { flowType: 'pkce' } })
+export const supabase = !demo && mode === 'public' && url && key
+  ? createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
   : null
 
 const examples: Array<[ToolId, string, string, string, string, string]> = [
@@ -61,35 +61,13 @@ function readDemo(): Entry[] {
 }
 
 export async function listEntries(): Promise<Entry[]> {
-  if (demo) return [...readDemo()].sort((a, b) => b.updated_at.localeCompare(a.updated_at))
-  if (!supabase) throw new Error('Workspace setup is incomplete.')
-  const entries: Entry[] = []
-  const pageSize = 500
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await supabase.from('workspace_entries')
-      .select('id, tool, kind, title, status, owner, due_on, notes, created_at, updated_at')
-      .order('updated_at', { ascending: false }).order('id').range(offset, offset + pageSize - 1)
-    if (error) throw error
-    entries.push(...data as Entry[])
-    if (data.length < pageSize) return entries
-  }
+  return demo ? [...readDemo()].sort((a, b) => b.updated_at.localeCompare(a.updated_at)) : []
 }
 
 export async function saveEntry(draft: Draft, original?: Entry): Promise<Entry> {
-  if (demo) {
-    const now = new Date().toISOString()
-    const entry = { ...draft, id: original?.id ?? crypto.randomUUID(), created_at: original?.created_at ?? now, updated_at: now }
-    localStorage.setItem(keyName, JSON.stringify([entry, ...readDemo().filter(row => row.id !== entry.id)]))
-    return entry
-  }
-  if (!supabase) throw new Error('Workspace setup is incomplete.')
-  const table = supabase.from('workspace_entries')
-  const { tool, ...changes } = draft
-  const query = original
-    ? table.update(changes).eq('id', original.id).eq('updated_at', original.updated_at)
-    : table.insert({ tool, ...changes })
-  const { data, error } = await query.select().maybeSingle()
-  if (error) throw error
-  if (!data) throw new Error('This item changed. Refresh the workspace before editing it again.')
-  return data as Entry
+  if (!demo) throw new Error('The public workspace is read-only.')
+  const now = new Date().toISOString()
+  const entry = { ...draft, id: original?.id ?? crypto.randomUUID(), created_at: original?.created_at ?? now, updated_at: now }
+  localStorage.setItem(keyName, JSON.stringify([entry, ...readDemo().filter(row => row.id !== entry.id)]))
+  return entry
 }

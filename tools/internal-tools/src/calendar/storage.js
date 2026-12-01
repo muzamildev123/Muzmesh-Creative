@@ -1,7 +1,5 @@
 import { demo, supabase } from '../workspace'
 
-const table = 'calendar_documents'
-const bucket = 'calendar-screenshots'
 const demoKey = 'muzmesh-calendar-demo-v1'
 const dateKey = (date) => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
@@ -51,30 +49,18 @@ function assetStorage() {
   let local
   return {
     async url(id) {
-      if (cached.get(id)?.expires > Date.now()) return cached.get(id).url
-      let url
-      if (demo) {
-        local ??= demoAssetStore()
-        const blob = await local('readonly', (store) => store.get(id))
-        if (!blob) return undefined
-        url = URL.createObjectURL(blob)
-      } else {
-        const { data, error } = await supabase.storage.from(bucket).createSignedUrl(id, 3600)
-        if (error) return undefined
-        url = data.signedUrl
-      }
-      cached.set(id, { url, expires: demo ? Infinity : Date.now() + 45 * 60 * 1000 })
+      if (cached.has(id)) return cached.get(id)
+      local ??= demoAssetStore()
+      const blob = await local('readonly', (store) => store.get(id))
+      if (!blob) return undefined
+      const url = URL.createObjectURL(blob)
+      cached.set(id, url)
       return url
     },
     async upload(file) {
       const id = crypto.randomUUID()
-      if (demo) {
-        local ??= demoAssetStore()
-        await local('readwrite', (store) => store.add(file, id))
-      } else {
-        const { error } = await supabase.storage.from(bucket).upload(id, file)
-        if (error) throw error
-      }
+      local ??= demoAssetStore()
+      await local('readwrite', (store) => store.add(file, id))
       const url = await this.url(id)
       if (!url) throw new Error('The screenshot could not be opened.')
       return { id, url }
@@ -96,15 +82,9 @@ async function withAssetUrls(rows, assets) {
 
 async function readRows() {
   if (demo) return demoRows()
-  const rows = []
-  const pageSize = 250
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await supabase.from(table).select('collection,id,data,updated_at')
-      .order('collection').order('id').range(offset, offset + pageSize - 1)
-    if (error) throw error
-    rows.push(...data)
-    if (data.length < pageSize) return rows
-  }
+  const { data, error } = await supabase.rpc('read_public_calendar')
+  if (error || !Array.isArray(data)) throw new Error('The public calendar could not be loaded.')
+  return data
 }
 
 function rowSnapshot(row) {
@@ -146,7 +126,8 @@ function calendarStorage() {
   }
 
   async function mutate(collection, id, action, value = {}, expectedUpdatedAt) {
-    const currentRows = demo ? demoRows() : rows
+    if (!demo) throw new Error('The public calendar is read-only.')
+    const currentRows = demoRows()
     const current = currentRows.find((row) => row.collection === collection && row.id === id)
     if ((expectedUpdatedAt !== undefined && current?.data.updatedAt !== expectedUpdatedAt)
       || (!current && (action === 'update' || action === 'delete'))) {
@@ -158,20 +139,9 @@ function calendarStorage() {
         .filter(([, asset]) => typeof asset?.id === 'string')
         .map(([key, asset]) => [key, { id: asset.id }]))
     }
-    if (demo) {
-      const other = currentRows.filter((row) => row !== current)
-      if (action !== 'delete') other.push({ collection, id, data, updated_at: new Date().toISOString() })
-      localStorage.setItem(demoKey, JSON.stringify(other))
-    } else {
-      const docs = supabase.from(table)
-      const query = current
-        ? (action === 'delete' ? docs.delete() : docs.update({ data }))
-          .eq('collection', collection).eq('id', id).eq('updated_at', current.updated_at)
-        : docs.insert({ collection, id, data })
-      const { data: result, error } = await query.select('id').maybeSingle()
-      if (error) throw error
-      if (!result) throw { code: 'conflict' }
-    }
+    const other = currentRows.filter((row) => row !== current)
+    if (action !== 'delete') other.push({ collection, id, data, updated_at: new Date().toISOString() })
+    localStorage.setItem(demoKey, JSON.stringify(other))
     await refresh()
   }
 
@@ -203,22 +173,8 @@ function calendarStorage() {
   }
 }
 
-export async function openCalendarStorage() {
-  if (demo) return calendarStorage()
-  if (!supabase) throw new Error('The calendar connection needs to be configured.')
-  const { data: { session }, error: sessionError } = await supabase.auth.getSession()
-  if (sessionError && sessionError.name !== 'AuthSessionMissingError') throw sessionError
-  if (!session) {
-    location.replace('/?next=calendar')
-    return null
-  }
-  const { data, error } = await supabase.from('workspace_members').select('user_id')
-    .eq('user_id', session.user.id).maybeSingle()
-  if (error) throw new Error('Team access could not be checked. Reload to try again.')
-  if (!data) throw new Error('This account has no Content Calendar access.')
-  supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') location.replace('/?next=calendar')
-  })
+export function openCalendarStorage() {
+  if (!demo && !supabase) throw new Error('The public calendar connection needs to be configured.')
   return calendarStorage()
 }
 

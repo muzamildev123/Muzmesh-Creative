@@ -6,9 +6,7 @@ import { readPlanning, changePlanning, demoPeople } from './storage'
 
 /* UI from the MuzMesh Goals & Tasks reference. The workspace owns its storage. */
 let TEAM = demo ? demoPeople : {};
-let readOnly = false;
-let taskOnly = false;
-const taskEditorEmail = import.meta.env.VITE_TASK_EDITOR_EMAIL;
+const readOnly = !demo;
 const TASK_STATUSES = ['To do', 'Doing', 'Blocked', 'Done'];
 const VIEWS = ['today', 'week', 'board', 'goals'];
 const requestedView = new URLSearchParams(location.search).get('view');
@@ -760,21 +758,16 @@ function render() {
   renderSummary(); renderTabs(); renderPeople(); renderFilters(); fillSelects();
   if (state.off) { for (const id of ['#weekly', '#today', '#week', '#board', '#goals']) $(id).innerHTML = ''; fillDetails(); return; }
   renderWeekly(); renderToday(); renderWeek(); renderBoard(); renderGoals(); fillDetails();
-  if (readOnly || taskOnly) lockEditingControls();
+  if (readOnly) lockEditingControls();
 }
 
 function lockEditingControls() {
   const wrap = $('.wrap');
-  if (readOnly) {
-    const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter, #openTaskAccess';
-    for (const control of wrap.querySelectorAll('button, select, input')) {
-      if (!control.matches(viewControls)) control.disabled = true;
-    }
-    for (const task of wrap.querySelectorAll('[title="Drag to move"]')) task.removeAttribute('title');
-  } else {
-    const goalControls = '#openDaily, #openMile, #openGoal, [data-open="goalForm"], [data-adddaily], [data-editdaily], [data-addweekly], [data-addmile], [data-setweekly], [data-weekly], [data-mdone], [data-mdel], [data-mdue], [data-gstatus], [data-current], [data-cat^="g|"], [data-cat^="m|"], [data-editowners^="goals|"], [data-editowners^="milestones|"]';
-    for (const control of wrap.querySelectorAll(goalControls)) control.disabled = true;
+  const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter';
+  for (const control of wrap.querySelectorAll('button, select, input')) {
+    if (!control.matches(viewControls)) control.disabled = true;
   }
+  for (const task of wrap.querySelectorAll('[title="Drag to move"]')) task.removeAttribute('title');
 }
 
 /* ---------- sync status + notices ---------- */
@@ -811,7 +804,7 @@ async function refresh() {
   if (refreshing || pendingWrites) { refreshQueued = true; return; }
   refreshing = true;
   try {
-    const next = await readPlanning(readOnly);
+    const next = await readPlanning();
     if (!pendingWrites && (!snapshot || next.revision >= snapshot.revision)) {
       snapshot = next;
       publish(next);
@@ -1257,7 +1250,7 @@ function loadNotes(id) {
 function showTrash() {
   const items = $('#trashItems');
   items.replaceChildren();
-  const archive = (snapshot?.archive ?? []).filter(({ kind }) => !taskOnly || kind === 'tasks');
+  const archive = snapshot?.archive ?? [];
   if (!archive.length) {
     const empty = document.createElement('p');
     empty.textContent = 'Trash is empty.';
@@ -1514,90 +1507,21 @@ $('#gForm').addEventListener('submit', async (e) => {
 });
 
 /* ---------- boot ---------- */
-function configureTaskAccess() {
-  if (!taskEditorEmail || !supabase) return;
-  const open = $('#openTaskAccess');
-  const lock = $('#lockTaskAccess');
-  const dialog = $('#taskAccessDialog');
-  const form = $('#taskAccessForm');
-  const code = $('#taskAccessCode');
-  const error = $('#taskAccessError');
-  const cancel = $('#cancelTaskAccess');
-  const submit = form.querySelector('[type=submit]');
-  open.hidden = !readOnly;
-  lock.hidden = !taskOnly;
-
-  open.onclick = () => {
-    form.reset();
-    error.hidden = true;
-    dialog.showModal();
-  };
-  cancel.onclick = () => dialog.close();
-  dialog.addEventListener('cancel', (event) => { if (submit.disabled) event.preventDefault(); });
-  dialog.addEventListener('close', () => form.reset());
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    error.hidden = true;
-    submit.disabled = cancel.disabled = code.disabled = true;
-    try {
-      const { error: authError } = await supabase.auth.signInWithPassword({ email: taskEditorEmail, password: code.value.trim() });
-      if (authError) throw authError;
-      const url = new URL(location.href);
-      url.searchParams.set('view', state.view);
-      location.replace(url);
-    } catch (failure) {
-      error.textContent = failure.status === 429 ? 'Too many attempts. Try again in a minute.' : 'Could not start editing. Check the team edit code and try again.';
-      error.hidden = false;
-    } finally {
-      submit.disabled = cancel.disabled = code.disabled = false;
-      code.value = '';
-    }
-  };
-  lock.onclick = async () => {
-    lock.disabled = true;
-    const { error: authError } = await supabase.auth.signOut({ scope: 'local' });
-    if (authError) {
-      lock.disabled = false;
-      toast('Could not lock editing. Try again.');
-    }
-  };
+if (readOnly) {
+  document.body.classList.add('public-board');
+  $('.intro .lead').textContent = 'What we’re aiming for this month, this week’s milestone, today’s goals and what each of us is doing.';
+  $('#openTrash').hidden = true;
+  lockEditingControls();
 }
-
 render();
 
 if (demo) {
   await refresh();
   window.addEventListener('storage', (event) => { if (event.key === 'muzmesh-planning-v1') refresh(); });
 } else if (supabase) {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (import.meta.env.VITE_PUBLIC_TASKS === 'true') {
-    const membership = session && await supabase.from('workspace_members').select('user_id').eq('user_id', session.user.id).maybeSingle();
-    if (session && taskEditorEmail && !membership?.data) {
-      const grant = await supabase.from('planning_task_editors').select('user_id').eq('user_id', session.user.id).maybeSingle();
-      taskOnly = Boolean(grant.data);
-    }
-    readOnly = !membership?.data && !taskOnly;
-  }
-  if (!session && !readOnly) window.location.replace('/?next=goals');
-  else {
-    if (readOnly) {
-      document.body.classList.add('public-board');
-      $('.intro .lead').textContent = 'What we’re aiming for this month, this week’s milestone, today’s goals and what each of us is doing. The public board updates from the team workspace.';
-      $('#openTrash').hidden = true;
-      lockEditingControls();
-    }
-    configureTaskAccess();
-    await refresh();
-    const timer = setInterval(refresh, 60_000);
-    window.addEventListener('focus', refresh);
-    supabase.auth.onAuthStateChange((event) => {
-      if (event === 'SIGNED_OUT') {
-        clearInterval(timer);
-        window.location.reload();
-      }
-    });
-  }
+  await refresh();
+  setInterval(refresh, 60_000);
+  window.addEventListener('focus', refresh);
 } else {
   state.off = true;
   state.loaded = { goals: true, tasks: true, milestones: true };

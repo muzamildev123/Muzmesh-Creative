@@ -5,42 +5,31 @@ const cards = [
   {
     name: 'Content Calendar',
     icon: 'calendar',
-    summary: 'Plan LinkedIn and X posts, from first ideas to publishing dates.',
+    summary: 'See the studio’s LinkedIn and X schedule.',
     features: [
-      'Schedule ideas in the month or list view',
-      'Plan a day by channel and goal',
-      'Create posts with six templates and a brand check',
-      'Preview images and export PNGs',
+      'Browse posts by month or as a list',
+      'See each day’s schedule by channel',
+      'View post titles and their status',
     ],
     meta: [['Channels', 'LinkedIn and X'], ['Views', 'Month and list']],
     href: '/calendar/',
     action: 'Open the calendar',
   },
   {
-    name: 'Sanity Studio',
+    name: 'MuzMesh website',
     icon: 'studio',
-    summary: 'Edit the website: homepage copy, blog posts and case studies.',
-    features: [
-      'Change homepage sections without touching code',
-      'Write and edit blog posts and case studies',
-      'Preview website edits in Studio',
-      'Publish approved changes from Studio',
-    ],
-    meta: [['Site', 'muzmeshcreative.com'], ['Sign in', 'Sanity account']],
-    href: 'https://muzmesh.sanity.studio/',
-    action: 'Open Sanity Studio',
+    summary: 'Explore the studio’s work and services.',
+    features: ['Read what we do', 'Browse our work and articles'],
+    meta: [['Site', 'muzmeshcreative.com']],
+    href: 'https://muzmeshcreative.com/',
+    action: 'Open the website',
   },
   {
     name: 'Sales Prospects',
     icon: 'pipeline',
-    summary: 'Track leads from the first message to a signed project.',
-    features: [
-      'Track each prospect’s stage, from To contact to Won',
-      'Keep the owner and follow-up date on each record',
-      'Record conversations and next steps in notes',
-      'Search leads and filter them by stage',
-    ],
-    meta: [['Records', 'Prospects'], ['Follow-up', 'By date']],
+    summary: 'See prospects the studio has shared publicly.',
+    features: [],
+    meta: [['Records', 'Public prospects']],
     href: '#sales',
     action: 'Open sales prospects',
   },
@@ -50,18 +39,17 @@ const cards = [
     summary: 'See what the studio is working toward and who owns the next step.',
     features: [
       'Track monthly goals and weekly milestones',
-      'Plan the day by category or by person',
-      'Move tasks on the board and edit them in the details panel',
+      'See the daily plan by category or by person',
       'Filter tasks by owner, category and status',
     ],
-    meta: [['Records', 'Goals, milestones and tasks'], ['Edit in', 'Workspace']],
+    meta: [['Records', 'Goals, milestones and tasks']],
     href: '/goals/',
     action: 'Open goals and tasks',
   },
 ] as const
 
 const references = [
-  { name: 'Brand guideline', note: 'Colours, type, logo and voice (v2)', href: 'https://claude.ai/artifact/NK3Tfrv2J1CZfGvVgevsRV' },
+  { name: 'Brand guideline', note: 'Colours, type, logo and voice (v2)', href: 'https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/ai/BRAND.md' },
   { name: 'Repository', note: 'Website and Studio source on GitHub', href: 'https://github.com/muzamildev123/Muzmesh-Creative' },
 ]
 
@@ -120,8 +108,7 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
     }
   }
 
-  const data = demo ? ['Data', 'Demo data']
-    : card.href === '/goals/' ? ['Edit tasks', 'Team code'] : ['Access', 'Team sign-in']
+  const data = demo ? ['Data', 'Demo data'] : ['Access', 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
     <div className="hub-card-top">
@@ -134,9 +121,9 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
       <h3 className="mm-h4">{card.name}</h3>
       <p>{card.summary}</p>
     </div>
-    <ul className="hub-features">
+    {card.features.length > 0 && <ul className="hub-features">
       {card.features.map(feature => <li key={feature}>{feature}</li>)}
-    </ul>
+    </ul>}
     <div className="hub-card-foot">
       <div className="hub-card-meta mm-micro">
         {metadata.map(([label, value]) => <span key={label}>{label} <strong>{value}</strong></span>)}
@@ -155,7 +142,7 @@ function ToolCard({ card, primary, demo }: { card: typeof cards[number]; primary
   </article>
 }
 
-export function Hub({ demo, signOut }: { demo: boolean; signOut?: () => void }) {
+export function Hub({ demo }: { demo: boolean }) {
   const today = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date())
   return <div className="hub">
     <div className="hub-wrap">
@@ -163,7 +150,7 @@ export function Hub({ demo, signOut }: { demo: boolean; signOut?: () => void }) 
         <div className="hub-brand">
           <img src="/brand/muzmesh-wordmark-light.svg" alt="MuzMesh" />
           <span className="hub-divider" aria-hidden="true" />
-          <span className="mm-micro">Internal tools</span>
+          <span className="mm-micro">Studio tools</span>
         </div>
         <div className="hub-status mm-micro mm-num">
           <span><i className="hub-live-dot" aria-hidden="true" />{demo ? '1 live' : '4 live'}</span>
@@ -175,7 +162,7 @@ export function Hub({ demo, signOut }: { demo: boolean; signOut?: () => void }) 
         <section className="hub-intro">
           <span className="mm-label">Studio workbench</span>
           <h1 className="mm-h2"><span className="hub-dim">Everything we run the studio with.</span> One place to open it<span className="hub-stop">.</span></h1>
-          <p className="mm-lead">Every MuzMesh tool lives on this page. Pick one and it opens in a new tab{demo ? ' with demo data for review' : ''}.</p>
+          <p className="mm-lead">Open a MuzMesh tool in a new tab{demo ? ' with demo data for review' : ''}.</p>
         </section>
         <section className="hub-section" aria-labelledby="hub-tools-heading">
           <div className="hub-section-head">
@@ -193,7 +180,6 @@ export function Hub({ demo, signOut }: { demo: boolean; signOut?: () => void }) 
                 <h3 className="mm-h4">Next tool</h3>
                 <p>Proposals, invoices, client reports or anything else we do by hand every week.</p>
               </div>
-              <p className="hub-slot-note">Use the Chat log to record ideas for the next tool.</p>
             </article>
           </div>
         </section>
@@ -210,7 +196,6 @@ export function Hub({ demo, signOut }: { demo: boolean; signOut?: () => void }) 
         <span>MuzMesh Creative · designed by people</span>
         <div className="hub-footer-links">
           <a href="#log">Chat log</a>
-          {signOut && <button type="button" onClick={signOut}>Sign out</button>}
           <span className="mm-micro">Brand v2</span>
         </div>
       </footer>

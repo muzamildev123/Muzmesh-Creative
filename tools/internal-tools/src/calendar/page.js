@@ -3,6 +3,7 @@ import '@fontsource-variable/jetbrains-mono'
 import './calendar.css'
 import { createPromptSampler } from './claude-prompt'
 import { downloadFile, openCalendarStorage } from './storage'
+import { demo } from '../workspace'
 
 
 /* ---------- constants ---------- */
@@ -179,7 +180,7 @@ const S = {
   db: null,
   assets: null,
   downloads: null,
-  canWrite: true,
+  canWrite: demo,
   month: firstOf(new Date()),
   view: store.get('view') === 'list' ? 'list' : 'month',
   days: [0, 1, 2, 3, 4, 5, 6],
@@ -488,7 +489,7 @@ const toGo = s => Math.max(0, targetFor(s) - postsOn(s).length);
 function postsToGo() { return openSlots().reduce((a, s) => a + toGo(s), 0); }
 
 async function writeGuard(fn, okMsg) {
-  if (!S.db || !S.loaded) { toast('Wait for the calendar to connect.'); return false; }
+  if (!S.canWrite || !S.db || !S.loaded) return false;
   try { await fn(); if (okMsg) toast(okMsg); return true; }
   catch (e) {
     if (e && e.code === 'invalid_argument') { S.canWrite = false; showNotice('You can view this calendar but not change it. Ask the owner for Contributor access.'); }
@@ -539,7 +540,7 @@ function renderStats() {
 function renderDays() {
   const box = $('#days'); box.replaceChildren();
   for (const d of [1, 2, 3, 4, 5, 6, 0]) {
-    box.append(el('button', { type: 'button', 'aria-pressed': String(S.days.includes(d)), 'aria-label': `Post on ${DOW[d]}`, text: DOW[d].slice(0, 2), onclick: () => toggleDay(d) }));
+    box.append(el('button', { type: 'button', 'aria-pressed': String(S.days.includes(d)), 'aria-label': `Post on ${DOW[d]}`, disabled: !demo, text: DOW[d].slice(0, 2), onclick: () => toggleDay(d) }));
   }
   const o = S.schedule.filter(x => x.goal === 'orders').length;
   $('#dayshelp').textContent = `${S.days.length} post ${S.days.length === 1 ? 'day' : 'days'} a week. ${S.schedule.length} time slots a day: ${S.schedule.length - o} for reach, ${o} for orders.`;
@@ -550,8 +551,8 @@ async function toggleDay(d) {
 }
 
 function cardEl(p) {
-  const issues = brandIssues(p);
-  const c = el('div', { class: 'card s-' + p.status, draggable: 'true', role: 'button', tabindex: '0', 'aria-label': `${titleOf(p)}, ${STATUS_LABEL[p.status] || ''}` },
+  const issues = demo ? brandIssues(p) : [];
+  const c = el('div', { class: 'card s-' + p.status, draggable: demo ? 'true' : 'false', role: 'button', tabindex: '0', 'aria-label': `${titleOf(p)}, ${STATUS_LABEL[p.status] || ''}` },
     el('span', { class: 'row' },
       el('span', { class: 'micro st s-' + p.status, text: STATUS_LABEL[p.status] || 'Idea' }),
       issues.length && p.status !== 'idea' ? el('span', { class: 'micro flag', text: 'Check', title: issues.join('\n') }) : el('span', { class: 'micro', text: p.time || '' })),
@@ -564,6 +565,7 @@ function cardEl(p) {
   return c;
 }
 function dropZone(node, date) {
+  if (!demo) return;
   node.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; node.classList.add('drop'); });
   node.addEventListener('dragleave', e => { if (!node.contains(e.relatedTarget)) node.classList.remove('drop'); });
   node.addEventListener('drop', e => { e.preventDefault(); node.classList.remove('drop'); const id = e.dataTransfer.getData('text/plain'); if (id) movePost(id, date); });
@@ -581,7 +583,7 @@ function renderMonth() {
     const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i); const s = ymd(dt);
     const inMonth = dt.getMonth() === first.getMonth();
     const cell = el('div', { class: 'cell' + (inMonth ? '' : ' out') + (s === t ? ' today' : ''), role: 'gridcell' });
-    const add = el('button', { class: 'addday', type: 'button', 'aria-label': `New post on ${fmtDay(s)}`, onclick: () => openEditor(null, s) }, svgIcon('M8 3v10M3 8h10'));
+    const add = demo && el('button', { class: 'addday', type: 'button', 'aria-label': `New post on ${fmtDay(s)}`, onclick: () => openEditor(null, s) }, svgIcon('M8 3v10M3 8h10'));
     const dayPosts = postsOn(s), target = targetFor(s);
     const count = target ? el('span', { class: 'count' + (dayPosts.length >= target ? ' full' : ''), text: `${dayPosts.length}/${target}` }) : null;
     cell.append(el('div', { class: 'dnum' }, el('button', { class: 'daybtn', type: 'button', 'aria-label': `Plan ${fmtDay(s)}`, onclick: () => openDay(s) }, el('b', {}, s === t ? el('span', { class: 'live', 'aria-label': 'Today' }) : null, String(dt.getDate())), count), add));
@@ -589,7 +591,7 @@ function renderMonth() {
     if (tps.length) cell.append(el('button', { class: 'celltopic', type: 'button', onclick: () => openDay(s), title: tps.map(x => x.title).join('\n') }, el('span', { class: 'micro', text: tps.length > 1 ? `${tps.length} topics` : 'Topic' }), el('span', { text: tps[0].title })));
     dayPosts.slice(0, 3).forEach(p => cell.append(cardEl(p)));
     if (dayPosts.length > 3) cell.append(el('button', { class: 'morebtn', type: 'button', onclick: () => openDay(s), text: `+${dayPosts.length - 3} more` }));
-    if (slots.has(s)) cell.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: 'Plan the day' })));
+    if (slots.has(s)) cell.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: demo ? 'Plan the day' : 'See the schedule' })));
     dropZone(cell, s);
     grid.append(cell);
   }
@@ -601,12 +603,12 @@ function renderList() {
   const slots = openSlots();
   const dates = [...new Set([...monthPosts().map(p => p.date), ...slots])].sort();
   const t = todayStr();
-  if (!dates.length) list.append(el('p', { class: 'empty', style: 'padding:16px 4px', text: 'Nothing planned this month. Add a post, or pick post days above to see open slots.' }));
+  if (!dates.length) list.append(el('p', { class: 'empty', style: 'padding:16px 4px', text: demo ? 'Nothing planned this month. Add a post, or pick post days above to see open slots.' : 'Nothing scheduled this month.' }));
   for (const s of dates) {
     const d = parseYmd(s);
     const items = el('div', { class: 'items' });
     for (const p of postsOn(s)) items.append(cardEl(p));
-    if (slots.includes(s)) items.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: 'Plan the day' })));
+    if (slots.includes(s)) items.append(el('button', { class: 'slot', type: 'button', onclick: () => openDay(s) }, el('span', { class: 'micro', text: `${toGo(s)} to go` }), el('span', { text: demo ? 'Plan the day' : 'See the schedule' })));
     const row = el('div', { class: 'lrow' + (s === t ? ' today' : '') }, el('div', { class: 'd' }, el('button', { class: 'morebtn', type: 'button', onclick: () => openDay(s), style: 'padding:0' }, el('b', { text: `${DOW[d.getDay()]} ${d.getDate()}` })), MONTHS[d.getMonth()].slice(0, 3).toUpperCase(), el('br'), `${postsOn(s).length}/${targetFor(s) || '–'}`), items);
     dropZone(row, s);
     list.append(row);
@@ -624,9 +626,30 @@ function renderIdeas() {
 function blankPost(date) {
   return { title: '', date: date || '', time: '09:00', channel: 'linkedin-company', goal: 'reach', owner: '', status: date ? 'drafting' : 'idea', pillar: '', template: null, fields: {}, caption: '', alt: '', notes: '', assets: {} };
 }
+function openPublicPost(post) {
+  if (!post) return;
+  const close = el('button', { class: 'btn sm', type: 'button' }, 'Close');
+  const details = [
+    STATUS_LABEL[post.status] || 'Idea',
+    post.date ? fmtDay(post.date) : 'Backlog',
+    post.date ? post.time : '',
+    CHANNEL_LABEL[post.channel],
+  ].filter(Boolean).join(' · ');
+  const dialog = el('dialog', { class: 'callout calendar-prompt', 'aria-labelledby': 'public-post-title' },
+    el('div', { class: 'prompt-actions' }, el('span', { class: 'label', text: 'Calendar post' })),
+    el('h2', { class: 'cur', id: 'public-post-title', text: titleOf(post) }),
+    el('p', { class: 'note', text: details }),
+    el('div', { class: 'prompt-actions' }, close));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  dialog.addEventListener('keydown', (event) => { if (event.key === 'Escape') event.stopPropagation(); });
+  document.body.append(dialog);
+  dialog.showModal();
+}
 function openEditor(id, date, preset) {
   if (S.ed) return;
   const src = id ? S.posts.find(p => p.id === id) : null;
+  if (!demo) return openPublicPost(src);
   if (id && !src) return;
   const draft = src ? clone(src) : { ...blankPost(date), ...(preset || {}) };
   if (preset?.channel && CHANNEL_OWNER[preset.channel]) draft.owner = CHANNEL_OWNER[preset.channel];
@@ -1110,7 +1133,7 @@ function renderDay() {
   const day = S.day; if (!day) return;
   document.body.style.overflow = 'hidden';
   const head = el('div', { class: 'sheet-head' },
-    el('div', { class: 'l' }, el('span', { class: 'label', text: `Day plan · ${fmtDay(day.date)}` }), el('h2', { id: 'day-title', text: 'Schedule and topics' })),
+    el('div', { class: 'l' }, el('span', { class: 'label', text: `Day plan · ${fmtDay(day.date)}` }), el('h2', { id: 'day-title', text: demo ? 'Schedule and topics' : 'Daily schedule' })),
     el('div', { style: 'display:flex;gap:8px;align-items:center' },
       el('button', { class: 'btn sm', type: 'button', onclick: () => { const s = day.date; shiftDay(s, -1); } }, 'Previous day'),
       el('button', { class: 'btn sm', type: 'button', onclick: () => { const s = day.date; shiftDay(s, 1); } }, 'Next day'),
@@ -1118,8 +1141,8 @@ function renderDay() {
   const body = el('div', { class: 'sheet-body' },
     el('div', { class: 'day' },
       el('div', { class: 'daycol' }, el('div', { id: 'day-count', class: 'fs' }), el('div', { id: 'day-gen', class: 'fs' }), el('div', { id: 'day-slots', class: 'fs' })),
-      el('div', { class: 'daycol' }, el('div', { id: 'day-topics', class: 'fs' }))));
-  const foot = el('div', { class: 'sheet-foot', id: 'day-foot' });
+      demo && el('div', { class: 'daycol' }, el('div', { id: 'day-topics', class: 'fs' }))));
+  const foot = demo && el('div', { class: 'sheet-foot', id: 'day-foot' });
   const sheet = el('div', { class: 'sheet wide', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'day-title' }, head, body, foot);
   const ov = el('div', { class: 'overlay' }, sheet);
   ov.addEventListener('mousedown', e => { if (e.target === ov) closeDay(); });
@@ -1142,7 +1165,7 @@ function renderDayCount() {
       el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Reach' }), el('b', { text: String(reach) })),
       el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Orders' }), el('b', { text: String(orders) })),
       el('div', { class: 'stat' }, el('span', { class: 'micro faint', text: 'Ready' }), el('b', { text: String(ps.filter(p => p.status === 'ready' || p.status === 'posted').length) }))),
-    tps.length ? el('p', { class: 'note' }, el('span', { class: 'micro', text: 'Topics today  ' }), tps.map(t => t.title).join(' · ')) : el('p', { class: 'note', text: 'No topic chosen for this day yet. Pick one on the right.' }));
+    demo && (tps.length ? el('p', { class: 'note' }, el('span', { class: 'micro', text: 'Topics today  ' }), tps.map(t => t.title).join(' · ')) : el('p', { class: 'note', text: 'No topic chosen for this day yet. Pick one on the right.' })));
 }
 function topicCard(t, kind, docDate) {
   const day = S.day;
@@ -1266,8 +1289,8 @@ function renderDaySlots() {
   const draftAt = t => g?.status === 'done' ? g.drafts.find(d => d.slot.time === t) : null;
   const pending = g && g.status !== 'done' && g.status !== 'error' ? new Set(g.slots.map(s => s.time)) : (!g && day.topic ? new Set(openSlotsOf(day.date).slice(0, day.n || 0).map(s => s.time)) : new Set());
   box.replaceChildren(el('div', { class: 'sechead' }, el('span', { class: 'label', text: 'Schedule' }),
-    el('span', { style: 'display:flex;gap:8px;align-items:center' }, el('span', { class: 'micro faint', text: 'Times are Pakistan time' }), el('button', { class: 'btn sm', type: 'button', onclick: () => openSchedule() }, 'Edit daily schedule'))));
-  if (!rows.length) { box.append(el('p', { class: 'empty', text: 'This is not a post day. Turn the day on in the calendar’s post days, or add a post yourself.' })); }
+    el('span', { style: 'display:flex;gap:8px;align-items:center' }, el('span', { class: 'micro faint', text: 'Times are Pakistan time' }), demo && el('button', { class: 'btn sm', type: 'button', onclick: () => openSchedule() }, 'Edit daily schedule'))));
+  if (!rows.length) { box.append(el('p', { class: 'empty', text: demo ? 'This is not a post day. Turn the day on in the calendar’s post days, or add a post yourself.' : 'No posts are scheduled for this day.' })); }
   const list = el('div', { class: 'slots' });
   for (const r of rows) {
     const meta = el('div', { class: 'slotmeta' },
@@ -1276,6 +1299,7 @@ function renderDaySlots() {
       r.extra ? el('span', { class: 'micro faint', text: 'Extra' }) : null);
     let content;
     if (r.post) content = cardEl(r.post);
+    else if (!demo) content = el('span', { class: 'slotopen', text: 'Open slot' });
     else {
       const d = draftAt(r.time);
       if (d) content = draftEl(d);
@@ -1334,7 +1358,7 @@ async function redoDraft(i) {
 }
 async function addDrafts() {
   const day = S.day; const g = day?.gen; if (!g || day.adding) return;
-  if (!S.db) { toast('Sign in to the team workspace to change the calendar.'); return; }
+  if (!S.canWrite || !S.db) return;
   const sel = g.drafts.filter(d => d.on); if (!sel.length) return;
   day.adding = true; renderDayFoot();
   const t = day.topic; let ok = 0;
@@ -1433,6 +1457,11 @@ $('#plantoday').addEventListener('click', () => openDay(todayStr()));
 $('#editschedule').addEventListener('click', () => openSchedule());
 
 /* ---------- boot ---------- */
+if (!demo) {
+  document.body.classList.add('calendar-public');
+  $('#plantoday').lastChild.textContent = 'Today’s schedule';
+  $('#rail .help').textContent = 'Ideas without a scheduled date.';
+}
 render();
 try {
   Promise.all([
@@ -1443,25 +1472,24 @@ try {
 
 (async () => {
   let db;
-  try { db = await openCalendarStorage(); }
+  try { db = openCalendarStorage(); }
   catch (error) {
     S.loaded = true;
     S.canWrite = false;
-    showNotice(error.message, [el('a', { class: 'btn sm', href: '/?next=calendar' }, 'Team sign-in')]);
+    showNotice(error.message);
     render();
     return;
   }
-  if (!db) return;
   S.assets = db.assets;
   S.downloads = { save: downloadFile };
-  S.sample = createPromptSampler();
+  S.sample = demo ? createPromptSampler() : null;
   S.db = db;
   if (S.ed) renderImprove();
   if (S.day) renderDayGen();
   const timer = setTimeout(() => { if (!S.loaded) showNotice('The calendar can’t be reached yet. It will appear when the connection comes back.'); }, 10000);
   db.collection('posts').onSnapshot(snap => {
     S.posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache) { clearTimeout(timer); $('#notice').hidden = true; S.loaded = true; S.canWrite = true; }
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('#notice').hidden = true; S.loaded = true; S.canWrite = demo; }
     if (!S.jumped && S.loaded) {
       S.jumped = true;
       const t = todayStr();
@@ -1484,6 +1512,7 @@ try {
       if (ok.length) { S.schedule = ok.sort((a, b) => a.time.localeCompare(b.time)); render(); renderDayAll(); }
     }
   }, () => {});
+  if (!demo) return;
   db.collection('days').onSnapshot(snap => {
     S.dayDocs = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
     render(); if (S.day) renderDayCount();

@@ -18,8 +18,6 @@
         </a>
         <div class="top-actions">
           <div class="sync micro" role="status"><i class="dot" id="syncDot" aria-hidden="true"></i><span id="syncText">Connecting to workspace</span></div>
-          <button class="btn small" type="button" id="openTaskAccess" hidden>Edit tasks</button>
-          <button class="btn small" type="button" id="lockTaskAccess" hidden>Lock editing</button>
         </div>
       </header>
 
@@ -210,19 +208,6 @@
         <h2 id="trashTitle">Trash</h2>
         <div id="trashItems"></div>
         <form method="dialog" class="formfoot"><button class="btn" autofocus>Close</button></form>
-      </dialog>
-      <dialog id="taskAccessDialog" class="ownerDialog" aria-labelledby="taskAccessTitle">
-        <h2 id="taskAccessTitle">Edit tasks</h2>
-        <form id="taskAccessForm">
-          <label class="field" for="taskAccessCode">Team edit code
-            <input id="taskAccessCode" class="mm-input" type="password" autocomplete="current-password" maxlength="128" required autofocus>
-          </label>
-          <p id="taskAccessError" class="mm-error" role="alert" hidden></p>
-          <div class="formfoot">
-            <button class="btn" id="cancelTaskAccess" type="button">Cancel</button>
-            <button class="btn primary" type="submit">Start editing</button>
-          </div>
-        </form>
       </dialog>
     <script type="module" src="/src/planning/page.js"></script>
   </body>

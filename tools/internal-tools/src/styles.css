@@ -20,8 +20,6 @@ nav a:hover, nav a[aria-current] { color: var(--mm-text); text-decoration: under
 .intro .mm-lead { align-self: end; }
 .record p { margin: var(--mm-space-2) 0 0; color: var(--mm-text-muted); overflow-wrap: anywhere; white-space: pre-wrap; }
 .editor { margin-bottom: var(--mm-space-6); padding: var(--mm-space-6); display: grid; gap: var(--mm-space-5); }
-.signin { max-width: 420px; }
-.signin .mm-btn { justify-self: start; }
 .field { display: grid; gap: var(--mm-space-2); min-width: 0; }
 .editor .mm-label { margin-bottom: var(--mm-space-4); }
 .field input, .field select, .field textarea { width: 100%; }
