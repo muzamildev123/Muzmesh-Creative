@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { salesPath } from './sales/destination'
 import './hub.css'
 
 type ToolDestination = {
@@ -49,7 +50,7 @@ const cards: ToolCardDetails[] = [
     summary: 'See prospects the studio has shared publicly.',
     features: [],
     meta: [['Records', 'Public prospects']],
-    href: '#sales',
+    href: salesPath,
     action: 'Open sales prospects',
   },
   {

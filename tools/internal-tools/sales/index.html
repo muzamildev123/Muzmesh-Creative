@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/brand/tokens.css">
+  <title>MuzMesh Sales Prospects</title>
+</head>
+<body hidden>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <a id="wm" href="/" aria-label="MuzMesh Tools home"><img src="/brand/muzmesh-wordmark-light.svg" alt="MuzMesh"></a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="micro" href="/">Internal tools</a>
+      <span class="micro" style="color:var(--mm-text-dim)">/</span>
+      <span class="micro">Sales prospects</span>
+    </div>
+    <div class="sync micro">
+      <span><i class="dot" aria-hidden="true"></i><span id="syncText">Loading leads</span></span>
+      <button type="button" class="linkbtn micro" id="refreshBtn" hidden>Refresh</button>
+    </div>
+  </header>
+
+  <main class="sales-main">
+    <section class="intro">
+      <span class="label">Pipeline</span>
+      <h1 id="headline"><span class="dim">Every lead in one place.</span> Who to write to next<span class="stop">.</span></h1>
+      <p class="lead">Review the studio’s outreach pipeline and choose who to write to next. Change a lead’s stage, relationship or follow-up, and answer three questions to rate it.</p>
+      <div class="intro-actions">
+        <button type="button" class="btn primary" id="addBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add a lead</button>
+        <span class="hint">Demo changes save in this browser.</span>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="section" aria-labelledby="todayHead">
+      <div class="sechead">
+        <span class="label" id="todayHead">Today</span>
+        <span class="count" id="todayHint"></span>
+      </div>
+      <div class="today" id="todayList"></div>
+      <p class="ratehelp" id="todayMore" hidden></p>
+    </section>
+
+    <section class="section" aria-labelledby="stageHead">
+      <div class="sechead">
+        <span class="label" id="stageHead">Stages</span>
+        <span class="count" id="stageHint">Pick a stage to filter</span>
+      </div>
+      <div class="track-scroll"><div class="track" id="track"></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="leadsHead">
+      <div class="sechead">
+        <span class="label" id="leadsHead">Leads</span>
+        <span class="count num" id="leadCount"></span>
+      </div>
+      <div class="controls">
+        <div class="seg" id="rateSeg" role="group" aria-label="Lead rating"></div>
+        <div class="right">
+          <input class="search" id="q" type="search" placeholder="Search name, site or context" aria-label="Search leads">
+          <select class="sort sales-select" id="sort" aria-label="Sort leads"><option value="best">Best first</option><option value="stage">Furthest stage</option><option value="name">Name A to Z</option></select>
+          <div class="seg" id="viewSeg" role="group" aria-label="View">
+            <button type="button" data-view="cards" aria-pressed="true">Cards</button>
+            <button type="button" data-view="board" aria-pressed="false">Board</button>
+          </div>
+        </div>
+      </div>
+      <div class="raterow"><p class="ratehelp" id="rateHelp"></p><div class="ratedone" id="rateDone" hidden></div></div>
+      <div id="out"></div>
+      <span class="sr" id="rateLive" role="status"></span>
+    </section>
+  </main>
+
+  <dialog class="add-dialog" id="addModal" aria-labelledby="addTitle">
+    <form class="sheet" id="addForm" novalidate>
+      <div class="sheethead">
+        <div><span class="label">New lead</span><h2 id="addTitle">Add a lead</h2></div>
+        <button type="button" class="iconbtn" id="addClose" aria-label="Close"><svg class="ric" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+      <div class="fields">
+        <div class="field wide"><label for="f-name">Lead name <b>*</b></label><input id="f-name" required maxlength="240" type="text" autocomplete="off" placeholder="Person or company"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" maxlength="320" type="email" autocomplete="off" placeholder="name@company.com"></div>
+        <div class="field"><label for="f-site">Website</label><input id="f-site" maxlength="2048" type="url" autocomplete="off" placeholder="company.com"></div>
+        <div class="field"><label for="f-social">LinkedIn or social</label><input id="f-social" maxlength="2048" type="url" autocomplete="off" placeholder="linkedin.com/in/..."></div>
+        <div class="field"><label for="f-follow">Follow-up date</label><input id="f-follow" min="2020-01-01" max="2099-12-31" type="date"></div>
+        <div class="field"><label for="f-type">Lead type</label><select class="sales-select" id="f-type"><option value="Possible lead">Possible: no work together yet</option><option value="Potential lead">Potential: warm, knows our work</option></select></div>
+        <div class="field"><label for="f-rel">Relationship</label><select class="sales-select" id="f-rel"><option value="No prior client work">No prior client work</option><option value="Past client">Past client</option><option value="Current project">Current project</option></select></div>
+        <div class="field"><label for="f-status">Stage</label><select class="sales-select" id="f-status"></select></div>
+        <div class="field wide"><label for="f-ctx">Project context</label><textarea id="f-ctx" maxlength="16000" placeholder="What they do and what they might need"></textarea></div>
+        <div class="field wide"><label for="f-next">Next step</label><input id="f-next" maxlength="1000" type="text" autocomplete="off" placeholder="e.g. Ask how they take bookings today"></div>
+      </div>
+      <div class="formfoot">
+        <p class="formmsg" id="addMsg" role="status"></p>
+        <div class="btns">
+          <button type="button" class="btn" id="addCancel">Cancel</button>
+          <button type="submit" class="btn primary" id="addSave">Save lead</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ask" id="delDialog" aria-labelledby="delTitle" aria-describedby="delName delNote">
+    <h2 id="delTitle">Delete this lead?</h2>
+    <p class="what" id="delName"></p>
+    <p class="note" id="delNote">This removes the lead and its notes from this browser’s demo.</p>
+    <p class="note err" id="delErr" role="alert"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="delCancel" autofocus>Cancel</button>
+      <button type="button" class="btn del" id="delYes">Delete lead</button>
+    </div>
+  </dialog>
+
+  <footer class="pagefoot">
+    <span>MuzMesh Creative · designed by people</span>
+    <a class="micro" href="https://claude.ai/artifact/AzxhjBHNbbYhRWJMLuygTw" target="_blank" rel="noopener">Open the original dashboard</a>
+  </footer>
+</div>
+  <script type="module" src="/src/sales/page.js"></script>
+</body>
+</html>

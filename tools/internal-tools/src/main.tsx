@@ -4,6 +4,7 @@ import type { FormEvent, ReactNode } from 'react'
 import '@fontsource-variable/inter-tight'
 import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
+import { salesPath } from './sales/destination'
 import { Hub } from './Hub'
 import { demo, kinds, listEntries, saveEntry, statuses, tools } from './workspace'
 import type { Draft, Entry, ToolId } from './workspace'
@@ -16,6 +17,7 @@ const message = (error: unknown) => error instanceof Error
 function legacyToolPath() {
   const previous = new URLSearchParams(location.search).get('next')
   if (location.hash === '#work' || (!location.hash && previous === 'goals')) return '/goals/'
+  if (location.hash === '#sales' || (!location.hash && previous === 'sales')) return salesPath
   if (location.hash === '#calendar' || (!location.hash && previous === 'calendar')) return '/calendar/'
 }
 
@@ -168,7 +170,7 @@ function App() {
         <nav aria-label="Workspace">
           <a href="/">Hub</a>
           <a href="/goals/">Goals &amp; tasks</a>
-          {tools.map(tool => <a key={tool.id} href={tool.id === 'calendar' ? '/calendar/' : '#' + tool.id} aria-current={view === tool.id ? 'page' : undefined}>{tool.title}</a>)}
+          {tools.map(tool => <a key={tool.id} href={tool.id === 'calendar' ? '/calendar/' : tool.id === 'sales' ? salesPath : '#' + tool.id} aria-current={view === tool.id ? 'page' : undefined}>{tool.title}</a>)}
         </nav>
         {demo && <span className="mm-micro demo">Demo data</span>}
       </div>
