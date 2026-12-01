@@ -40,7 +40,7 @@ The public app reads through `read_public_planning_board()` and `read_editable_p
 
 ## Brand guideline
 
-The Hub’s Brand guideline link opens `/brand-guideline/`. Replace `public/brand-guideline/index.html` with the generated [Brand v2 guideline](https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/brand-guidelines.html) when the studio publishes a new version. The file is served as exported, including the examples of what to avoid.
+The Hub’s Brand guideline link opens `/brand-guideline/`. Replace `public/brand-guideline/index.html` with the generated [Brand v2 guideline](https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/brand-guidelines.html) when the studio publishes a new version. Keep the small-screen text wrapping rules when replacing the export. The guideline includes the original examples of what to avoid.
 
 ## Content Calendar
 

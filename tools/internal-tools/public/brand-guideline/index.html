@@ -312,6 +312,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .g-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--mm-bg); border-bottom: 1px solid var(--mm-hair); }
 .g-nav .g-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--mm-nav-h); }
 .g-nav img { height: 19px; width: auto; display: block; }
+@media (max-width: 420px) {
+  .g-nav .is-quiet { white-space: normal; text-align: right; }
+  #icons code { overflow-wrap: anywhere; }
+}
 .g-in { max-width: var(--mm-frame); margin: 0 auto; }
 .g-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; max-width: 1340px; margin: 0 auto; }
 .g-toc { position: sticky; top: calc(var(--mm-nav-h) + 32px); align-self: start; padding-top: 48px; display: grid; gap: 2px; }
