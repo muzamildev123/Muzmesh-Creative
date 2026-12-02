@@ -8,7 +8,7 @@ One task has one human owner and a different human reviewer. Roles rotate by tas
 
 ## Start and switch work
 
-1. Read AGENTS.md, recent Supabase context, the relevant planning records and current Git status.
+1. Read AGENTS.md, the scoped Supabase context and current Git status. Use recent context for triage when you lack a reference or the scoped read has no results.
 2. Claim the task and shared files. Use `feature/<task>`, `fix/<task>` or `chore/<task>`; start from the agreed base. Existing `staging` has newer visual editing changes; choose its base intentionally.
 3. Import the clone into Orca. Create one worktree per task; setup hooks must not copy production .env files or run deployment/migration commands.
 4. Pick Codex for ordinary work, Claude/Opus for a bounded complex problem, or OpenCode/OpenRouter for provider flexibility. Keep one writer per worktree and normal approvals enabled. Review context before sending client code to a new provider.
@@ -43,15 +43,16 @@ After the PR check exists, an administrator should protect `main` and `staging`:
 
 ## Shared context in Supabase
 
-On the configured Mac, use `"$HOME/Library/Application Support/MuzMesh/supabase-context/context"`. From a checkout on another machine, run the repository helper with Python 3 and a Supabase CLI that supports remote `db query`. The helper uses the operator's CLI login and existing permissions on the MuzMesh project. Team app membership and CLI project access are separate.
+On the configured Mac, use `"$HOME/Library/Application Support/MuzMesh/supabase-context/context"`. If the launcher predates `read task`, use the repository helper shown below. The repository helper requires Python 3 and a Supabase CLI that supports remote `db query`. Both use the operator's CLI login and existing permissions on the MuzMesh project. Team app membership and CLI project access are separate.
 
 ```sh
-python3 automation/supabase-context/context.py read recent
-python3 automation/supabase-context/context.py read planning
-python3 automation/supabase-context/context.py log "Codex" "Short topic" "Decision or completed change" "Next step"
+python3 automation/supabase-context/context.py read task fix/card-links
+python3 automation/supabase-context/context.py log --task fix/card-links "Codex" "Update card links" "Completed change and checks" "Next step"
 ```
 
-Use `read all` for the full context log and `read sales` or `read calendar` when relevant. The log operation appends a handoff. Use live Git and GitHub for branch, PR and release status.
+Use the planning task's exact ID when available. Otherwise use a stable lowercase slug, such as the task branch name. The scoped read returns the matching planning task, latest tagged handoff and latest tagged decision when present. For older records, pass the full handoff title (including the harness and ` · `) as one quoted argument. An empty result is `[]`. Use `log --task <task-ref> --kind Decision` to record an approved decision under the same reference.
+
+Use `read recent` for triage, `read all` for the full context log, and `read planning`, `read sales` or `read calendar` when needed. Use live Git and GitHub for branch, PR and release status.
 
 Keep private records, pending handoffs, transcripts and credentials outside the public repository. If Supabase is unavailable, keep the pending handoff in a private local file and record it when access returns.
 
