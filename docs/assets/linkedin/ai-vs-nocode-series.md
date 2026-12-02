@@ -27,3 +27,7 @@ Post copy: see the Claude Code chat from 2026-12-02. The final versions include 
 Alt text: an ownership check comparing Webflow, Framer, Wix and an AI-built site. Stays on your domain if you stop paying, exported code keeps the CMS working, host anywhere with the CMS included, and the code lives in your own repo: Webflow no, Framer no, Wix no, AI yes.
 
 Check before posting: Framer and Wix don't export code. Webflow exports static code without a working CMS. Check these against each tool's current plans.
+
+## Business matrix post: `ai-vs-nocode-business-matrix`
+
+Alt text: why AI wins for business, comparing no-code with AI. Cost in year two: goes up compared with stays flat. Time to make a change: days compared with same day. Who can request a change: one expert compared with anyone. Launching a new page: a project compared with a request. Leaving the platform: start over compared with take it with you. Growing the business: rebuild compared with no ceiling.
