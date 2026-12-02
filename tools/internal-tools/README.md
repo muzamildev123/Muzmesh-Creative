@@ -24,7 +24,7 @@ The [live Tools Hub](https://muzmesh-creative-tools.netlify.app/) is hosted by t
 
 ## Public deployment
 
-The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks and Chat log are read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
+The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks opens in read-only mode and accepts the team edit code. Chat log is read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
 
 ### Netlify Git deploys
 
@@ -41,6 +41,12 @@ The public app reads through `read_public_planning_board()` and `read_editable_p
 ## Brand guideline
 
 The Hub’s Brand guideline link opens `/brand-guideline/`. Replace `public/brand-guideline/index.html` with the generated [Brand v2 guideline](https://github.com/muzamildev123/Muzmesh-Creative/blob/claude/project-thread-0a6298/docs/brand/brand-guidelines.html) when the studio publishes a new version. Keep the small-screen text wrapping rules when replacing the export. The guideline includes the original examples of what to avoid.
+
+## Goals & Tasks
+
+Open `/goals/` and choose **Edit board**. The team edit code enables task, goal and milestone changes in the current tab. **Lock editing** returns to the public board. Edits save to the shared Supabase board.
+
+After review, apply `20261202000200_planning_board_editors.sql` and set `can_edit_board` to true for the dedicated Goals & Tasks editor grant. Use the existing team code from the private credential store. The grant applies only to the planning board. To roll back board editing, set `can_edit_board` to false and republish the previous frontend. The public board stays readable during rollback.
 
 ## Content Calendar
 
