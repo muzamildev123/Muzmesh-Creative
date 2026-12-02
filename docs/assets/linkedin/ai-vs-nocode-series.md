@@ -21,3 +21,9 @@ Images are 1080×1350 (`.png`) and 2160×2700 (`@2x.png`). Editable sources are 
 - MuzMesh still sells Webflow work (Fiverr gig, past Webflow clients). Weigh that before posting Day 3.
 
 Post copy: see the Claude Code chat from 2026-12-02. The final versions include speed and workflow time.
+
+## Anti no-code post (replaces Day 2): `ai-vs-nocode-ownership`
+
+Alt text: an ownership check comparing Webflow, Framer, Wix and an AI-built site. Stays on your domain if you stop paying, exported code keeps the CMS working, host anywhere with the CMS included, and the code lives in your own repo: Webflow no, Framer no, Wix no, AI yes.
+
+Check before posting: Framer and Wix don't export code. Webflow exports static code without a working CMS. Check these against each tool's current plans.
