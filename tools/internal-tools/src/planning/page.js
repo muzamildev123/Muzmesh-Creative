@@ -3,10 +3,11 @@ import '@fontsource-variable/jetbrains-mono'
 import './planning.css'
 import { demo, supabase } from '../workspace'
 import { readPlanning, changePlanning, demoPeople } from './storage'
+import { hasPlanningEditAccess, planningEditor, startPlanningEditing } from './access'
 
 /* UI from the MuzMesh Goals & Tasks reference. The workspace owns its storage. */
 let TEAM = demo ? demoPeople : {};
-const readOnly = !demo;
+const readOnly = !demo && !await hasPlanningEditAccess();
 const TASK_STATUSES = ['To do', 'Doing', 'Blocked', 'Done'];
 const VIEWS = ['today', 'week', 'board', 'goals'];
 const requestedView = new URLSearchParams(location.search).get('view');
@@ -763,7 +764,7 @@ function render() {
 
 function lockEditingControls() {
   const wrap = $('.wrap');
-  const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter';
+  const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter, #openPlanningAccess';
   for (const control of wrap.querySelectorAll('button, select, input')) {
     if (!control.matches(viewControls)) control.disabled = true;
   }
@@ -795,7 +796,7 @@ function publish(snapshot, repaint = true) {
   for (const task of state.tasks) task.milestoneIds = task.milestoneIds.filter((id) => activeMilestones.has(id));
   state.off = false;
   showNotice('');
-  setSync('on', demo ? 'Demo data · saved in this browser' : `Synced ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}${readOnly ? ' · Read-only' : ''}`);
+  setSync('on', demo ? 'Demo data · saved in this browser' : `Synced ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}${readOnly ? ' · Read-only' : ' · Editing'}`);
   if (repaint) render();
   if (view.id) loadNotes(view.id);
 }
@@ -804,7 +805,7 @@ async function refresh() {
   if (refreshing || pendingWrites) { refreshQueued = true; return; }
   refreshing = true;
   try {
-    const next = await readPlanning();
+    const next = await readPlanning(readOnly);
     if (!pendingWrites && (!snapshot || next.revision >= snapshot.revision)) {
       snapshot = next;
       publish(next);
@@ -1506,7 +1507,66 @@ $('#gForm').addEventListener('submit', async (e) => {
   finally { $('#gSave').disabled = false; $('#gNote').textContent = 'Saves in this workspace.'; }
 });
 
+/* ---------- team access ---------- */
+function configurePlanningAccess() {
+  const open = $('#openPlanningAccess');
+  const lock = $('#lockPlanningAccess');
+  const dialog = $('#planningAccessDialog');
+  const form = $('#planningAccessForm');
+  const code = $('#planningAccessCode');
+  const error = $('#planningAccessError');
+  const cancel = $('#cancelPlanningAccess');
+  const submit = form.querySelector('[type=submit]');
+  open.hidden = !readOnly;
+  lock.hidden = readOnly;
+
+  function reloadBoard() {
+    const url = new URL(location.href);
+    url.searchParams.set('view', state.view);
+    location.replace(url);
+  }
+
+  open.onclick = () => {
+    form.reset();
+    error.hidden = true;
+    dialog.showModal();
+  };
+  cancel.onclick = () => dialog.close();
+  dialog.addEventListener('cancel', (event) => { if (submit.disabled) event.preventDefault(); });
+  dialog.addEventListener('close', () => form.reset());
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    error.hidden = true;
+    submit.disabled = cancel.disabled = code.disabled = true;
+    try {
+      await startPlanningEditing(code.value.trim());
+      reloadBoard();
+    } catch (failure) {
+      error.textContent = failure.status === 429
+        ? 'Too many attempts. Try again in a minute.'
+        : 'Could not start editing. Check the team edit code and try again.';
+      error.hidden = false;
+      submit.disabled = cancel.disabled = code.disabled = false;
+      code.value = '';
+      code.focus();
+    }
+  };
+  lock.onclick = async () => {
+    lock.disabled = true;
+    const { error } = await planningEditor.auth.signOut({ scope: 'local' });
+    if (error) {
+      lock.disabled = false;
+      toast('Could not lock editing. Try again.');
+    }
+  };
+  planningEditor.auth.onAuthStateChange((event) => {
+    if (!readOnly && event === 'SIGNED_OUT') reloadBoard();
+  });
+}
+
 /* ---------- boot ---------- */
+if (planningEditor) configurePlanningAccess();
 if (readOnly) {
   document.body.classList.add('public-board');
   $('.intro .lead').textContent = 'What we’re aiming for this month, this week’s milestone, today’s goals and what each of us is doing.';
