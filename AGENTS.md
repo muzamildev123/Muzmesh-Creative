@@ -74,7 +74,7 @@ Keep it short, in this order:
 1. **Who to write to:** the person, role, and why they decide. Others found.
 2. **What we found:** the specific problems or openings, one line each.
 3. **Check before sending:** anything that could make the message wrong (who built the site, unconfirmed role, unverified mobile issue).
-4. **Openers:** 3 or 4 options, each with a short label. Mark one "my pick" and say why in one or two sentences.
+4. **Openers:** separate sets for **email** and **LinkedIn**, never the same text in both. 2 or 3 options per channel, each with a short label. Mark one "my pick" per channel and say why in one or two sentences. If one channel isn't available (no email address, no profile), still write it and say what's missing.
 5. **Proposed record changes:** exact field values (see step 5).
 6. End by asking which opener to save and any open question. Say clearly that nothing is saved yet.
 
@@ -85,7 +85,9 @@ Keep it short, in this order:
 - The interest line must be specific and true (name the project or post), not generic praise. No "Hi", no "Curious:", no "great post", "loved this".
 - Plain words, short sentences, like a quick note someone typed. English. Two or three sentences at most.
 - Brand voice applies: no emoji and none of the banned words (revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect).
-- LinkedIn connection notes: warm up first (follow, react to a recent post), send the note the next day.
+- **Email and LinkedIn openers must be different messages**, each built on a different hook, so someone who sees both doesn't get the same note twice.
+  - **LinkedIn connection note:** no subject, under 300 characters, two sentences. Hook on something they posted or shared on LinkedIn. Warm up first (follow, react to a recent post) and send the note the next day.
+  - **Email:** a short, plain subject line (no clickbait, no "Quick question"), body of two to four sentences. Hook on their company's work (a launch, project, article, story). After the question, one line can say who we are ("We're MuzMesh, a small design studio."). No links or attachments in the first email.
 
 ### 5. Save (only after the user approves)
 
@@ -96,7 +98,7 @@ Record fields (`public.workspace_entries`, `sales_details` jsonb):
 | Field | Meaning |
 |---|---|
 | `ans` | `Clear problem`, `Decision-maker`, `Interested`: `Yes`, `No` or `Not sure`. All three `Yes` = Best. |
-| `draft` | `{subject, body}`. Subject for email; for LinkedIn use e.g. "LinkedIn connection note to <name>". |
+| `draft` | `{subject, body}`: the message for the channel we'll use first. Email: real subject. LinkedIn: subject "LinkedIn connection note to <name>". Save the other channel's approved message in `notes` under "Email draft:" or "LinkedIn note:". |
 | `next` | One concrete next step, including anything to confirm before sending. |
 | `notes` | Contacts and roles, socials, dated research findings, open questions. Append; don't wipe earlier notes. |
 | `context` | The project angle or idea for the pitch. |
@@ -165,3 +167,4 @@ Don't change the role, scope or safety rules without the user asking.
 - 2026-12-02: Added the lead exploration playbook (research, report, opener rules, save, log) and this self-update rule, from the ST&T and Prime Renovations sessions.
 - 2026-12-02: Self-updates are now committed and pushed to the current branch automatically.
 - 2026-12-02: Openers never correct anything in the first message, past clients included. Show interest in their work first, then ask a question.
+- 2026-12-02: Email and LinkedIn openers are always different messages with different hooks; added a format for each channel and where to store both.
