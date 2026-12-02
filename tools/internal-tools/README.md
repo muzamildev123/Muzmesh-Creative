@@ -50,8 +50,8 @@ Generate restore SQL locally with `node scripts/calendar-import.mjs <backup-dire
 
 ## Sales Prospects
 
-Open `/sales/` from the Tools Hub. Production uses the existing Supabase workspace and one Sales-only sign-in account. The browser keeps its session in the current tab. Demo previews use fictional records and browser-local saves.
+Open `/sales/` from the Tools Hub. Anyone can view, add, update or delete production prospects without signing in. Demo previews use fictional records and browser-local saves.
 
-Apply `20261201000800_sales_prospects.sql` to the approved workspace after review. Provision the Sales account `sales-access@muzmesh.invalid` using Supabase Auth Admin, with a confirmed email, a unique high-entropy password and boolean `muzmesh_sales_access: true` in its app metadata. Keep the access code in the team’s private credentials store. The account needs no workspace membership grant. Rotate its password through Supabase Auth Admin when needed.
+After review, apply `20261202000100_public_sales_prospects.sql` to the approved workspace before publishing the frontend. The public functions only access Sales prospect rows. Updates and deletes require the current row revision. To revoke public access, revoke execute on these functions from `anon` and restore the previous signed-in frontend.
 
-To restore prospect details from the verified Notion backup, run `python3 scripts/sales-import.py <backup-directory> <new-private-sql-file>`. The restore matches stable source IDs to existing prospects, aborts on mismatches, and leaves enriched records alone on repeats. Verify the restored counts, test anonymous denial and check the signed-in route after release. Keep the generated SQL and source exports outside Git.
+To restore prospect details from the verified Notion backup, run `python3 scripts/sales-import.py <backup-directory> <new-private-sql-file>`. The restore matches stable source IDs to existing prospects, aborts on mismatches, and leaves enriched records alone on repeats. Verify the restored counts, check the public route after release and confirm that anonymous visitors cannot access the underlying workspace table. Keep the generated SQL and source exports outside Git.

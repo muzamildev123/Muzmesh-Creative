@@ -5,7 +5,7 @@ export { demo }
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 export const client = !demo && url && key ? createClient(url, key, {
-  auth: { storage: sessionStorage, storageKey: 'muzmesh-sales-session', detectSessionInUrl: false },
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
 }) : null
 
 export const storageKey = 'muzmesh-sales-demo-v1'
@@ -54,10 +54,9 @@ function writeDemo(leads) {
 }
 
 
-const fields = 'id,title,status,due_on,updated_at,sales_details'
 const prospects = () => {
   if (!client) throw new Error('Sales Prospects is unavailable.')
-  return client.from('workspace_entries')
+  return client
 }
 
 function https(value) {
@@ -102,8 +101,7 @@ export async function readLeads() {
   const result = []
   const pageSize = 200
   for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await prospects().select(fields).eq('tool', 'sales')
-      .order('id').range(offset, offset + pageSize - 1)
+    const { data, error } = await prospects().rpc('read_sales_prospects', { p_offset: offset })
     if (error) throw error
     result.push(...data.map(fromRow))
     if (data.length < pageSize) return result
@@ -120,13 +118,14 @@ export async function patchLead(lead, changes) {
     return updated
   }
   const { status, follow, ...details } = changes
-  const patch = {
-    ...(status !== undefined && { status }),
-    ...(follow !== undefined && { due_on: follow || null }),
-    ...(Object.keys(details).length && { sales_details: { ...lead.details, ...details } }),
-  }
-  const { data, error } = await prospects().update(patch).eq('tool', 'sales')
-    .eq('id', lead.id).eq('updated_at', lead.version).select(fields).maybeSingle()
+  const { data, error } = await prospects().rpc('save_sales_prospect', {
+    p_id: lead.id,
+    p_revision: lead.version,
+    p_title: lead.name,
+    p_status: status ?? lead.status,
+    p_due_on: (follow ?? lead.follow) || null,
+    p_details: { ...lead.details, ...details },
+  })
   if (error) throw error
   return data ? fromRow(data) : null
 }
@@ -137,9 +136,14 @@ export async function createLead(lead) {
     return lead
   }
   const { id, name: title, status, follow, ...sales_details } = lead
-  const { data, error } = await prospects().insert({
-    tool: 'sales', kind: 'Prospect', title, status, due_on: follow || null, sales_details,
-  }).select(fields).single()
+  const { data, error } = await prospects().rpc('save_sales_prospect', {
+    p_id: null,
+    p_revision: null,
+    p_title: title,
+    p_status: status,
+    p_due_on: follow || null,
+    p_details: sales_details,
+  })
   if (error) throw error
   return fromRow(data)
 }
@@ -149,8 +153,9 @@ export async function deleteLead(lead) {
     writeDemo(readDemo().filter(item => item.id !== lead.id))
     return true
   }
-  const { data, error } = await prospects().delete().eq('tool', 'sales')
-    .eq('id', lead.id).eq('updated_at', lead.version).select('id').maybeSingle()
+  const { data, error } = await prospects().rpc('delete_sales_prospect', {
+    p_id: lead.id, p_revision: lead.version,
+  })
   if (error) throw error
-  return Boolean(data)
+  return data
 }

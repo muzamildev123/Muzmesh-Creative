@@ -292,8 +292,3 @@ select.sales-select, .field select.sales-select, .edit select.sales-select {
   .brand { flex-wrap: wrap; gap: 10px; }
   .stat { padding-inline: 12px; }
 }
-
-.sales-access { width: min(100%, 480px); }
-.sales-access h1 { margin-top: 12px; }
-.sales-access .btn { justify-self: start; }
-.sales-access .formmsg:empty { display: none; }

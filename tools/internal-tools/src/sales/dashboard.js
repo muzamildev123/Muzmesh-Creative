@@ -334,16 +334,13 @@ const RELS = ['No prior client work', 'Past client', 'Current project'];
 const find = (id) => state.leads.find(lead => lead.id === id);
 
 const pendingLeads = new Set();
-let accessGeneration = 0;
 let active = false;
 
 async function update(lead, changes) {
   if (!active || pendingLeads.has(lead.id)) return false;
   pendingLeads.add(lead.id);
-  const generation = accessGeneration;
   try {
     const updated = await patchLead(lead, changes);
-    if (generation !== accessGeneration) return false;
     if (!updated) {
       await refresh();
       toast('This lead changed elsewhere. Check the latest version and try again.');
@@ -469,11 +466,9 @@ $('#delYes').addEventListener('click', async () => {
   if (!lead) { delDialog.close(); return; }
   if (pendingLeads.has(lead.id)) return;
   pendingLeads.add(lead.id);
-  const generation = accessGeneration;
   $('#delYes').disabled = true;
   try {
     const deleted = await deleteLead(lead);
-    if (generation !== accessGeneration) return;
     if (!deleted) {
       await refresh();
       $('#delErr').textContent = 'This lead changed elsewhere. Close this dialog and check the latest version.';
@@ -650,11 +645,9 @@ form.addEventListener('submit', async event => {
     type: value('#f-type'), rel: value('#f-rel'), follow: value('#f-follow'),
     context: value('#f-ctx'), next: value('#f-next'), notes: '', last: '', pick: false, ans: {},
   };
-  const generation = accessGeneration;
   button.disabled = true;
   try {
     const created = await createLead(lead);
-    if (generation !== accessGeneration) return;
     if (!state.leads.some(item => item.id === created.id)) state.leads.unshift(created);
   } catch {
     formMsg('The lead could not be saved. Refresh the list before trying again.', true);
@@ -692,32 +685,7 @@ export async function refresh() {
   }
 }
 
-export function clear() {
-  accessGeneration++;
-  refreshId++;
-  active = false;
-  state.leads = [];
-  state.q = '';
-  $('#q').value = '';
-  form.reset();
-  delete form.dataset.dupOk;
-  $('#addMsg').textContent = '';
-  $('#delName').textContent = '';
-  $('#delErr').textContent = '';
-  $('#rateLive').textContent = '';
-  addDialog.close();
-  delDialog.close();
-  editing = null;
-  for (const open of [draftOpen, expanded, checkOpen]) open.clear();
-  render();
-  const status = $('.toast');
-  if (status) {
-    status.textContent = '';
-    status.hidden = true;
-  }
-}
-
-$('#salesSaveHint').textContent = demo ? 'Demo changes save in this browser.' : 'Changes save for the team.';
+$('#salesSaveHint').textContent = demo ? 'Demo changes save in this browser.' : 'Anyone can edit this shared board.';
 $('#refreshBtn').hidden = false;
 $('#refreshBtn').addEventListener('click', refresh);
 window.addEventListener('storage', event => {
