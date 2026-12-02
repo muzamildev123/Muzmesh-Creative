@@ -7,7 +7,7 @@ type Fields = Record<string, string | string[] | number | null>
 type PlanningRecord = { id: string; fields: Fields; notes?: string; notesTruncated?: boolean; sourceUrl?: string }
 type Archive = { kind: Kind; record: PlanningRecord; archivedAt: string }
 type PlanningData = Record<Kind, PlanningRecord[]> & { archive: Archive[]; people: Record<string, string> }
-type Snapshot = PlanningData & { revision: number }
+type Snapshot = PlanningData & { revision: number; editable?: boolean }
 type Command =
   | { action: 'create'; kind: Kind; fields: Fields; week?: [string, string] }
   | { action: 'update'; id: string; fields: Fields }
@@ -64,13 +64,13 @@ function demoData(): Snapshot {
   return { revision: 0, goals, milestones, tasks, archive: [], people: demoPeople }
 }
 
-export async function readPlanning(readOnly = true): Promise<Snapshot> {
+export async function readPlanning(teamMode = false): Promise<Snapshot> {
   if (demo) {
     const stored = localStorage.getItem(storageKey)
     return stored ? JSON.parse(stored) as Snapshot : demoData()
   }
   if (!supabase) throw new Error('Workspace setup is required.')
-  if (!readOnly) {
+  if (teamMode) {
     if (!planningEditor) throw new Error('Workspace setup is required.')
     const { data, error } = await planningEditor.from('planning_workspace')
       .select('revision, data').eq('id', 1).single()
@@ -185,7 +185,7 @@ function apply(source: Snapshot, command: Command, newId: string, archivedAt: st
 
 let queue: Promise<unknown> = Promise.resolve()
 
-export function changePlanning(command: Command): Promise<Snapshot> {
+export function changePlanning(command: Command, teamMode: boolean): Promise<Snapshot> {
   async function save(): Promise<Snapshot> {
     const newId = crypto.randomUUID().replaceAll('-', '')
     const archivedAt = new Date().toISOString()
@@ -198,10 +198,28 @@ export function changePlanning(command: Command): Promise<Snapshot> {
       return navigator.locks ? navigator.locks.request(storageKey, saveDemo) : saveDemo()
     }
 
-    if (!planningEditor) throw new Error('Workspace setup is required.')
+    if (!supabase) throw new Error('Workspace setup is required.')
     for (let attempt = 0; attempt < 5; attempt++) {
-      const current = await readPlanning(false)
+      const current = await readPlanning(teamMode)
+      if (!teamMode && !current.editable) throw new Error('This board is read-only.')
       const next = apply(current, command, newId, archivedAt)
+
+      if (!teamMode) {
+        const fields = 'fields' in command
+          ? Object.fromEntries(Object.entries(command.fields).filter(([key]) => !key.endsWith(':is_datetime')))
+          : undefined
+        const { data, error } = await supabase.rpc('save_public_planning_change', {
+          p_revision: current.revision,
+          p_command: { ...command, fields },
+        })
+        if (error) {
+          throw new Error(error.code === '22023' ? error.message : 'Could not confirm the save. Refresh and try again.')
+        }
+        if (data) return data as Snapshot
+        continue
+      }
+
+      if (!planningEditor) throw new Error('Workspace setup is required.')
       const { revision, ...data } = next
       const { data: updated, error } = await planningEditor.from('planning_workspace')
         .update({ data, revision }).eq('id', 1).eq('revision', current.revision)
