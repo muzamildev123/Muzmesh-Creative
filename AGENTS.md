@@ -80,10 +80,10 @@ Keep it short, in this order:
 
 ### 4. Opener rules
 
-- Start with the person's first name and a real question about their own work or recent activity. No "Hi", no "Curious:", no compliment opener ("great post", "loved this").
-- Plain words, short sentences, like a quick note someone typed. English. End with a question. Two or three sentences at most.
-- Don't open by telling a prospect what's wrong with their site or brand. Save problems for after they reply, framed as help.
-- Exception: for a **past client** whose site we built, a concrete offer to fix small issues on our own work is fine.
+- Shape: first name, then one line that shows real interest in something specific they did (a project, post, event, launch), then a question about it. Interest first, question second.
+- Never correct anything in the first message. No pointing out problems with their site, brand, links or copy, even for past clients or sites we built. It reads as negative and puts people off. Raise problems only after they reply, framed as help.
+- The interest line must be specific and true (name the project or post), not generic praise. No "Hi", no "Curious:", no "great post", "loved this".
+- Plain words, short sentences, like a quick note someone typed. English. Two or three sentences at most.
 - Brand voice applies: no emoji and none of the banned words (revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect).
 - LinkedIn connection notes: warm up first (follow, react to a recent post), send the note the next day.
 
@@ -164,3 +164,4 @@ Don't change the role, scope or safety rules without the user asking.
 
 - 2026-12-02: Added the lead exploration playbook (research, report, opener rules, save, log) and this self-update rule, from the ST&T and Prime Renovations sessions.
 - 2026-12-02: Self-updates are now committed and pushed to the current branch automatically.
+- 2026-12-02: Openers never correct anything in the first message, past clients included. Show interest in their work first, then ask a question.
