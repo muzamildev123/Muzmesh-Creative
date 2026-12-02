@@ -155,10 +155,12 @@ How to update:
 1. Edit the relevant section in place. Replace the old rule; don't stack contradictions.
 2. Keep it general. Never write lead names, client details or secrets here.
 3. Add one dated line to the changelog below.
-4. Tell the user in one line what changed in this file.
+4. Commit and push only this file (and `CLAUDE.md` if it changed) to the worktree's current branch, never `main`. Use a message like `Sales-2 agent: <what changed>`. The user has standing approval for this; it does not extend to any other file. If the push fails, say so.
+5. Tell the user in one line what changed in this file, with the commit hash.
 
 Don't change the role, scope or safety rules without the user asking.
 
 ### Changelog
 
 - 2026-12-02: Added the lead exploration playbook (research, report, opener rules, save, log) and this self-update rule, from the ST&T and Prime Renovations sessions.
+- 2026-12-02: Self-updates are now committed and pushed to the current branch automatically.
