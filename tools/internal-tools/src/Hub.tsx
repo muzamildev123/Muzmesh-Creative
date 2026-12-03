@@ -92,6 +92,7 @@ const icons = {
     <circle cx="12" cy="12" r=".6" />
   </>,
   plus: <path d="M12 5v14M5 12h14" />,
+  next: <path d="M4.5 12h14.25M12.75 5.25 19.5 12l-6.75 6.75" />,
   open: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   copy: <>
     <rect x="8" y="8" width="12" height="12" rx="2" />
@@ -105,12 +106,16 @@ function Icon({ name }: { name: keyof typeof icons }) {
 }
 
 function isInternalTool(href: string) {
-  return href.startsWith('#') || href.startsWith('/')
+  return href.startsWith('#') || (href.startsWith('/') && !href.startsWith('//'))
+}
+
+function externalLinkProps(href: string) {
+  return isInternalTool(href) ? undefined : { target: '_blank', rel: 'noopener noreferrer' }
 }
 
 function ToolLink({ destination }: { destination: ToolDestination }) {
-  return <a className={'mm-btn hub-button ' + (destination.primary ? 'is-primary' : 'is-ghost')} href={destination.href} target="_blank" rel="noopener noreferrer">
-    <Icon name="open" />{destination.action}
+  return <a className={'mm-btn hub-button ' + (destination.primary ? 'is-primary' : 'is-ghost')} href={destination.href} {...externalLinkProps(destination.href)}>
+    <Icon name={isInternalTool(destination.href) ? 'next' : 'open'} />{destination.action}
   </a>
 }
 
@@ -153,7 +158,7 @@ function ToolActions({ destination }: { destination: ToolDestination }) {
 
 function ToolCard({ card, demo }: { card: ToolCardDetails; demo: boolean }) {
   const internal = isInternalTool(card.href)
-  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : card.href === salesPath ? 'Team sign-in' : 'Public view']
+  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/goals/' ? 'Public view' : 'Public editing']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
     <div className="hub-card-top">
@@ -204,7 +209,7 @@ export function Hub({ demo }: { demo: boolean }) {
         <section className="hub-intro">
           <span className="mm-label">Studio workbench</span>
           <h1 className="mm-h2"><span className="hub-dim">Everything we run the studio with.</span> One place to open it<span className="hub-stop">.</span></h1>
-          <p className="mm-lead">Open a MuzMesh tool in a new tab{demo ? ' with demo data for review' : ''}.</p>
+          {demo && <p className="mm-lead">Preview the tools with demo data.</p>}
         </section>
         <section className="hub-section" aria-labelledby="hub-tools-heading">
           <div className="hub-section-head">
@@ -228,8 +233,8 @@ export function Hub({ demo }: { demo: boolean }) {
         <section className="hub-section" aria-labelledby="hub-reference-heading">
           <h2 className="mm-label" id="hub-reference-heading">Reference</h2>
           <div className="hub-refs">
-            {references.map(reference => <a className="hub-ref" key={reference.name} href={reference.href} target="_blank" rel="noopener noreferrer">
-              <strong>{reference.name}</strong><span>{reference.note}</span><Icon name="arrow" />
+            {references.map(reference => <a className="hub-ref" key={reference.name} href={reference.href} {...externalLinkProps(reference.href)}>
+              <strong>{reference.name}</strong><span>{reference.note}</span><Icon name={isInternalTool(reference.href) ? 'next' : 'arrow'} />
             </a>)}
           </div>
         </section>
