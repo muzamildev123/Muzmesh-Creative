@@ -5,7 +5,7 @@ description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, F
 
 # MuzMesh social posts
 
-Version 1.3 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.4 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -104,6 +104,7 @@ Each format has one layout. `visuals/make_visual.py` builds it from a few text f
 | A | `strike`: the old belief struck through in grey, the new view large in bone | label, before_kicker, before, after_kicker, after, question | black or paper |
 | B | `screen`: a real screenshot in a browser window with its real URL, a two-tone headline and a stack line | label, setup, payoff, url, image, spec, question | black |
 | C | `callouts`: a plain page diagram with 4 numbered labels level with each part (headline, button, media, proof row) | label, setup, payoff, points (4), question; optional `media`: `clip` (play icon) or `trace` (text lines, for a page that shows the product working as text) | black or paper |
+| Checklist (company page) | `list`: a two-tone headline over 3 to 7 numbered rows | label, setup, payoff, items (3 to 7), question | black or paper |
 
 ```
 python3 visuals/make_visual.py fields.json out.html   # add "theme": "paper" for Paper

@@ -3,13 +3,14 @@
 
 usage: make_visual.py <fields.json> <out.html>   then: render.sh <out.html>
 
-Add "theme": "paper" for the Paper version (strike and callouts). Image paths are relative to the fields file.
+Add "theme": "paper" for the Paper version (strike, callouts and list). Image paths are relative to the fields file.
 The "spec" field in screen is HTML (use <b>→</b> for the bright arrow); every other field is plain text.
 
 fields.json needs "layout", one of:
   strike     Format A. label, before_kicker, before, after_kicker, after, question
   screen     Format B. label, setup, payoff, url, image (path to a real screenshot), spec, question
   callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question; optional media: clip | trace
+  list       Checklist posts. label, setup, payoff, items (3 to 7 short strings), question
   choice     Any format. label, setup, payoff, a, b, question
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
@@ -86,6 +87,17 @@ h1{margin-top:44px;font-size:96px;line-height:1.02;letter-spacing:-.045em}
 .lab{position:absolute;left:468px;right:0;display:flex;align-items:baseline;gap:22px;transform:translateY(-50%)}
 .lab .k{font-size:30px;color:#77777C;flex:none}
 .lab .t{font-size:40px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+""",
+"list": """
+h1{margin-top:44px;font-size:96px;line-height:1.02;letter-spacing:-.045em}
+.rows{margin:auto 0;list-style:none;border-top:1.5px solid #2C2C35}
+.foot{margin-top:0}
+.rows li{display:flex;align-items:baseline;gap:32px;padding:20px 0;border-bottom:1.5px solid #2C2C35}
+.rows .k{font-size:30px;color:#77777C;flex:none}
+.rows .t{font-size:44px;line-height:1.1;letter-spacing:-.025em;min-width:0}
+.paper .rows,.paper .rows li{border-color:#D9D4C7}
+.paper .rows .k{color:#595857}
+.paper .rows .t{color:#1D1D1F}
 """,
 "choice": """
 h1{margin-top:44px;font-size:80px;line-height:1.03;letter-spacing:-.035em}
@@ -172,6 +184,14 @@ def body(f):
 <div class="stage"><div class="page">{blocks}
 </div>{leads}{labs}</div>'''
         extra = '<div class="dots"></div>'
+    elif lay == "list":
+        items = f["items"]
+        if not 3 <= len(items) <= 7:
+            raise SystemExit("list takes 3 to 7 items")
+        rows = "".join(f'<li><span class="mono k">0{i}</span><span class="t">{esc(t)}</span></li>' for i, t in enumerate(items, 1))
+        main = f'''<h1>{two_tone(f["setup"], f["payoff"])}</h1>
+<ol class="rows">{rows}</ol>'''
+        extra = ""
     elif lay == "choice":
         main = f'''<h1>{two_tone(f["setup"], f["payoff"])}</h1>
 <div class="opts"><div class="opt"><span class="k">A</span><span class="t">{esc(f["a"])}</span></div><div class="opt"><span class="k">B</span><span class="t">{esc(f["b"])}</span></div></div>'''

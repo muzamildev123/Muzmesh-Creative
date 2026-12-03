@@ -2,6 +2,7 @@
 
 Newest first. One line each: date · agent · what changed · why.
 
+- 2026-12-03 · Claude Code · v1.4: new list layout (headline over 3 to 7 numbered rows, black or paper) · Post 3, the launch-day checklist for the company page, had no layout that fit; it reached 10/10 with a long-text test.
 - 2026-12-03 · Claude Code · v1.3: callouts takes an optional media field, clip (play icon, default) or trace (text lines) · Post 1 (Soket AI) shows its model working as a text trace, so a play icon would have been untrue.
 - 2026-12-03 · Claude Code · v1.2: the skill now makes visuals. Added visuals/make_visual.py and render.sh with three layouts (strike for A, screen for B, callouts for C), a Paper theme and a 10-check visual rubric where only 10/10 ships · The user asked for engaging, uncluttered visuals; each layout reached 10/10 after 3 rounds.
 - 2026-12-03 · Claude Code · v1.1: team copy in the repo at .agents/skills (Codex) with a .claude/skills link, sync.sh install/publish, and update rules that publish each change as a PR to main · So the team gets the skill and its updates.
