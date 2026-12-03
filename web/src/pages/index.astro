@@ -10,7 +10,6 @@ import LaunchBrief from '@/components/home/LaunchBrief.astro';
 import HomeFooter from '@/components/home/HomeFooter.astro';
 import { getHome, tokens, plain } from '@/lib/home';
 import faqJs from '@/scripts/home/faq.js?raw';
-import briefJs from '@/scripts/home/brief.js?raw';
 import footerJs from '@/scripts/home/footer.js?raw';
 
 const c = await getHome();
@@ -25,9 +24,9 @@ const t = tokens(c);
   <HomeFooter c={c} t={t} />
   <script>
     import '@/scripts/home/story.js';
+    import '@/scripts/home/brief.js';
     import 'lenis/dist/lenis.css';
   </script>
   <script is:inline set:html={faqJs} />
-  <script is:inline set:html={briefJs} />
   <script is:inline set:html={footerJs} />
 </HomeLayout>
