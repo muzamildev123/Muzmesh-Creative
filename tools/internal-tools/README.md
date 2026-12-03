@@ -61,3 +61,9 @@ Open `/sales/` from the Tools Hub. Anyone can view, add, update or delete produc
 After review, apply `20261202000100_public_sales_prospects.sql` to the approved workspace before publishing the frontend. The public functions only access Sales prospect rows. Updates and deletes require the current row revision. To revoke public access, revoke execute on these functions from `anon` and restore the previous signed-in frontend.
 
 To restore prospect details from the verified Notion backup, run `python3 scripts/sales-import.py <backup-directory> <new-private-sql-file>`. The restore matches stable source IDs to existing prospects, aborts on mismatches, and leaves enriched records alone on repeats. Verify the restored counts, check the public route after release and confirm that anonymous visitors cannot access the underlying workspace table. Keep the generated SQL and source exports outside Git.
+
+## Website submissions
+
+Open `/website-submissions/` from the Tools Hub. Workspace members sign in with a link sent to their existing Supabase Auth email. The page reads the original Contact and Launch Brief submissions from `public.website_leads` through a read-only row-level policy. Preview builds use fictional records.
+
+After review, apply `20261203000200_workspace_read_website_leads.sql` after the original website-leads migration. Add `https://muzmesh-creative-tools.netlify.app/website-submissions/` as an exact Supabase Auth redirect URL alongside the existing entries. Verify that a workspace member can receive and open a sign-in link, and that a signed-out visitor or nonmember cannot read submissions.
