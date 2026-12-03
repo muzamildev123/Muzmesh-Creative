@@ -1,3 +1,5 @@
+import { leadEndpoint } from '@/lib/lead-endpoint';
+
 /* ---------- Final CTA: the launch brief ---------- */
 (() => {
   const sec = document.getElementById('launch-brief'); if (!sec) return;
@@ -33,7 +35,7 @@
     if (c === all) chips.forEach(o => o.setAttribute('aria-pressed', o === all && on));
     else { c.setAttribute('aria-pressed', on); all.setAttribute('aria-pressed', 'false'); if (!chips.some(o => o.getAttribute('aria-pressed') === 'true')) all.setAttribute('aria-pressed', 'true'); }
   }));
-  const started = Date.now();
+  let requestId;
   const done = () => {
     f('lc-first').textContent = name.value.trim().split(/\s+/)[0];
     sync(); sec.classList.add('sent'); f('lc-done').focus({ preventScroll: true });
@@ -50,20 +52,19 @@
       m[0][0].focus(); return;
     }
     const data = new FormData(form);
-    // bots fill the hidden field and send instantly: pretend it worked
-    if (data.get('company_url') || Date.now() - started < 3000) return done();
-    const endpoint = form.dataset.endpoint;
+    if (data.get('company_url')) return done();
+    const endpoint = leadEndpoint(location.origin);
     if (!endpoint) {
-      // local preview without a lead endpoint: show the thank-you, send nothing
-      if ('dev' in form.dataset) { console.warn('PUBLIC_LEAD_ENDPOINT is not set; the brief was not sent.'); return done(); }
       need.textContent = 'We couldn’t send this. Email us at ' + form.dataset.email + ' and we’ll reply the same day.'; return;
     }
     sending = true; send.setAttribute('aria-busy', 'true');
     try {
+      requestId ??= crypto.randomUUID();
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          request_id: requestId, company_url: data.get('company_url'),
           name: data.get('name'), email: data.get('email'), company: data.get('startup'),
           building: data.get('building'), timeline: data.get('launch'), website: data.get('site'),
           needs: chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent.trim()),
@@ -71,6 +72,7 @@
         }),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      requestId = undefined;
       done();
     } catch {
       need.textContent = 'That didn’t go through. Try again, or email us at ' + form.dataset.email + '.';
