@@ -5,7 +5,7 @@ description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, F
 
 # MuzMesh social posts
 
-Version 1.5 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.6 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -119,6 +119,8 @@ node docs/brand/ai/check-brand.mjs out.html           # must say "on brand"
 - B uses only a real screen of something we built. Never a mock-up or another company's site.
 - **For a real screen, use a close-up, not a small screenshot in a browser frame.** A whole page shrunk into a fake browser window looks like a template (user feedback, 3 Dec 2026). Instead, crop into the one part that makes the point so its text reads at phone size, drop the browser bar, let the image run off one edge, and add numbered markers (60px circles, 30px mono) explained in a short key underneath. Example: `visuals/examples/b-annotated-closeup.py`.
 - Mix the feed: about a quarter on Paper, the rest black. Never an orange background.
+
+**Taste check (design-taste-frontend).** The third-party taste-skill is installed on the MuzMesh Mac for Claude and Codex. Use its anti-template judgement when reviewing a card or page: real material over mock-ups, no captions explaining a picture, no stock phrases. For MuzMesh work, Brand v2 always wins. Don't use its dealt palettes, fonts, effects or violet rule, and don't run its page gate on post cards; those checks are for full websites.
 
 **Score every visual, then loop.** Open both the PNG and the `-360` preview, and check these 10 points. Each is pass or fail; the score is the number that pass.
 
