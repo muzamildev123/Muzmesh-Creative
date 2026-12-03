@@ -1,0 +1,144 @@
+---
+name: muzmesh-social-posts
+description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, Facebook, Instagram) with the three tested formats, the 8-point rubric and the 20-posts-a-day mix. Use for any MuzMesh post, caption, post idea, content batch, post rating or posting plan, and when someone shares post results or asks to change how MuzMesh posts. Self-updating; the update rules are at the end.
+---
+
+# MuzMesh social posts
+
+Version 1.1 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+
+Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
+
+**Where it lives.** The team copy is in the Muzmesh-Creative repo at `.agents/skills/muzmesh-social-posts/`. Codex reads it from there, and `.claude/skills/muzmesh-social-posts` links to it for Claude Code. Each machine can also install it once with `./sync.sh install <repo checkout>`. That puts it in `~/.agents/skills/` so it works in every worktree, whatever branch the worktree is on.
+
+## 1. Before you write
+
+0. **Get the newest version.** If this checkout's `.agents/skills/muzmesh-social-posts/SKILL.md` shows a higher version than the installed `~/.agents/skills/muzmesh-social-posts/SKILL.md`, run `~/.agents/skills/muzmesh-social-posts/sync.sh install .` from the repo root and use the new copy.
+
+1. **Check the role of the worktree.** Follow its `AGENTS.md`. In a planning worktree (Strategy, Social-Media), give formats, ideas and plans only, and say the posts get written in a work worktree.
+2. **Read the latest decisions.** On the MuzMesh Mac, run `"$HOME/Library/Application Support/MuzMesh/supabase-context/context" read recent` and look for posting rules, targets and allowed topics. A newer Chat log decision overrides this file. If the decision is a lasting change, update this skill (section 7).
+3. **Read the brand.** Read `docs/brand/ai/BRAND.md`, or `git show origin/claude/project-thread-0a6298:docs/brand/ai/BRAND.md`, or https://claude.ai/artifact/NK3Tfrv2J1CZfGvVgevsRV. If none can be read, say so before making any card.
+4. **Check the examples and results.** Read `references/examples.md` for full samples and the belief bank. Read `results.md` to see which formats are working.
+
+## 2. Hard rules for every post
+
+- First person, founder to founder, posted from a personal profile first. The company page reposts or posts the clip.
+- **No price and no delivery time** (Chat log decision, 30 Nov 2026). Leave the price out until a newer decision allows it.
+- **No invented facts.** Every number, news item, quote and "I used to think" must be true. Use `[brackets]` for anything the poster has to fill in or check. Check news against 2 sources and put the sources in the first comment.
+- **No case studies or client results** until the client approves them. Never criticize a real company or person. Only say what they did right.
+- **No emoji.** Never use: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect. Write "designed by people" word for word, and never "built by humans".
+- **Links go in the first comment**, not the body. Use 0–3 hashtags.
+- **End with an easy question** that can be answered in under 10 words, ideally either/or or yes/no.
+- **Visuals look native:** a real screen recording or screenshot, or a simple brand v2 card (diagram, then/now, data list). Never an ad poster with a price or a button. Run `node docs/brand/ai/check-brand.mjs <file>` on every card, and look at it rendered.
+- Every post says which aim it serves: **reach** or **orders**.
+
+## 3. The three formats
+
+### A. "I was wrong about…" (reach and comments)
+```
+[N] months ago, I thought [a common belief about AI, design or launching].
+With [named tools] getting better so fast, I expected [what would follow].
+Building launch kits for AI startups at MuzMesh, I'm seeing the opposite.
+[2–3 lines on what really happens now. One real number from our work, or cut it.]
+[X] is getting easier.
+[Y] isn't.                    <- the one bold line
+[Short question 1]?
+[Short question 2]?
+[Short question 3]?
+[One line on where people still matter.]
+So I was wrong. [One-line reframe.]
+[Either/or question to the reader]?
+```
+Visual: brand v2 then/now card. Topics come from the belief bank in `references/examples.md`. Use only beliefs the poster really held.
+
+### B. "Built it the same day" build log (reach, proves skill)
+```
+[Company] released [thing] [today/yesterday], so I spent [real time] building with it.
+[What it does, in one line.] [Honest caveat: still early, rough edges.]
+I ended up with two things:
+- [Concrete build 1, a real number, a wry aside]
+- [Concrete build 2, tied to what AI founders need]
+[Credit the tools and data, and tag them.]
+([A personality aside about a taste choice.])
+Links in the comments.
+[Yes/no question]?
+```
+Visual: a real 15–30 s screen recording or screenshot of what we built. Micro-build rule: at most 45 minutes, one section or one prompt test. One build makes 3 posts: a founder post, an X clip and a company-page video.
+
+### C. "The news, the numbers, what to copy" (reach among AI founders, best fit for leads)
+```
+[AI startup] just [raised $X / launched / was acquired][, N months after launch].
+Most AI startups [common approach]. [Company] [did what differently].
+I spent ten minutes on their site. Here's what it does in the first five seconds:
+→ [Specific thing they got right]
+→ [Specific thing]
+→ [Specific thing]
+→ [Specific thing]
+[One-line opinion. Setup, then payoff: "None of it is clever. All of it is clear."]
+Congrats to [founder tags].
+[Question answered with a number, e.g. "Which of the four would you add first?"]
+```
+Visual: a brand v2 data card with 4 mono-labelled lines. Don't screenshot their site. A weekly variant is the AEO receipt: "We asked ChatGPT/Perplexity [question]. Here's who it cited and what to copy."
+
+## 4. Score before you hand over
+
+Score each draft 0–10 on these 8 criteria:
+
+1. **Hook:** do the first 2 lines, before "…see more", earn the click?
+2. **Specificity:** named tools, real numbers, concrete detail.
+3. **Comment trigger:** can someone reply in under 10 words?
+4. **Fit for AI founders:** would an AI founder at pre-seed or seed care?
+5. **Native feel:** does it read like a person, not an ad?
+6. **Brand and rules:** does it meet every rule in section 2?
+7. **Volume-ready:** can it be made in about 20 minutes, with topics that won't run out?
+8. **Lead path:** does it give a founder a reason to open the profile or DM, without a pitch?
+
+**Pass: average ≥ 8.0 and no criterion below 7.** If a draft fails, name the weakest criterion, fix it and score again. Do at most 3 rounds, then drop the idea or flag it. Show the final score row with each post. Scores are judgment. Real results in `results.md` take priority.
+
+## 5. Output for each post
+
+```
+Format: A | B | C   Channel: LinkedIn (person) | LinkedIn company | X | Facebook | Instagram   Aim: reach | orders
+Post: <caption>
+First comment: <links and sources, or "none">
+Visual: <a brief for the card or the recording>
+Check before posting: <every [bracket] and claim the poster must verify>
+Score: Hook · Spec · Comment · Fit · Native · Brand · Volume · Lead = avg
+```
+X versions: under 280 characters, or a 3–5 post thread. Same rules.
+
+## 6. The 20-a-day mix
+
+This is a suggestion and not yet the team target. The Chat log has the current target (10 a day on 3 Dec 2026). Don't put more than 1–2 posts a day on one LinkedIn profile.
+
+| Channel | Per day | What |
+|---|---|---|
+| LinkedIn, 3 founder profiles | 3 | 1 each: 2× C, 1× A or B |
+| LinkedIn company page | 1 | B clip, or a repost with a one-line take |
+| X | 14 | 4 short versions of the originals, 6 quick C news takes, 4 quote-posts on AI founder news |
+| Facebook / Instagram | 2 | The day's best post as a carousel or clip |
+
+That's about 5 originals a day; the rest are rewrites for each channel. Reply to every comment within an hour with a follow-up question. Pass commenters who look like AI founders, and "seeking a web partner" posts, to Sales.
+
+## 7. Keeping this skill up to date
+
+Any agent (Claude, Codex or another) may edit this skill without asking first when one of these happens:
+
+- **The user corrects or approves a change** to a rule, format, template, rubric, mix or wording.
+- **A newer Chat log decision** changes a posting rule, a target or the allowed topics.
+- **Results show a pattern.** `results.md` has at least 5 posts of a format, and one format or version clearly beats or trails the others. Then promote, demote or rewrite it.
+- **A draft keeps failing** the same rule, and changing the template would fix it.
+
+How to update:
+
+1. Edit the installed copy at `~/.agents/skills/muzmesh-social-posts/`, so the change works straight away. If the skill isn't installed on this machine, edit the repo copy in the current worktree instead. Read the current file first, because another agent may have changed it. Make the smallest change that does the job.
+2. Keep it true and short. Never weaken the rules on facts, privacy, price or brand unless the user or a Chat log decision says so explicitly. The repo is public, so don't add client names, lead details or secrets. Results numbers are fine.
+3. Bump the version and date in the line under the title, and add one line to `CHANGELOG.md`: date, agent, what changed, why.
+4. If the installed folder is a git repo, save a local version: `git -C ~/.agents/skills/muzmesh-social-posts add -A && git -C ~/.agents/skills/muzmesh-social-posts commit -m "<what changed>"`. Rolling back is `git -C … log`, then `git -C … revert <sha>`.
+5. **Publish it for the team** (standing approval for these skill files only):
+   - In a Muzmesh-Creative worktree that is **not on `main`**, run `~/.agents/skills/muzmesh-social-posts/sync.sh publish .`.
+   - Commit only `.agents/skills/muzmesh-social-posts` and `.claude/skills/muzmesh-social-posts`, with a message like `Skill: social posts v1.2 (<what changed>)`. Push, then open a PR to `main` or update the existing one.
+   - A person reviews and merges it. Never merge it yourself and never push to `main`.
+6. Tell the user in one line what changed, with the PR link. On the MuzMesh Mac, also log it: `"$HOME/Library/Application Support/MuzMesh/supabase-context/context" log "<agent>" "Social posts skill updated" "<what changed>" "<PR link and next step>"`.
+
+When the user shares post stats, add them to `results.md` first, then check whether a rule above applies.

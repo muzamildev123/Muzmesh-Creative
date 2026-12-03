@@ -1,0 +1,6 @@
+# Changelog
+
+Newest first. One line each: date · agent · what changed · why.
+
+- 2026-12-03 · Claude Code · v1.1: team copy in the repo at .agents/skills (Codex) with a .claude/skills link, sync.sh install/publish, and update rules that publish each change as a PR to main · So the team gets the skill and its updates.
+- 2026-12-03 · Claude Code · v1.0: created the skill with Formats A/B/C, the 8-point rubric (pass at an average of 8 or more, nothing under 7), the 20-a-day mix, hard rules and self-update rules · From the analysis of 5 high-engagement LinkedIn posts approved on 3 Dec 2026.
