@@ -1,11 +1,11 @@
 ---
 name: muzmesh-social-posts
-description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, Facebook, Instagram) with the three tested formats, the 8-point rubric and the 20-posts-a-day mix. Use for any MuzMesh post, caption, post idea, content batch, post rating or posting plan, and when someone shares post results or asks to change how MuzMesh posts. Self-updating; the update rules are at the end.
+description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, Facebook, Instagram), and make their brand v2 images, with the three tested formats, the post and visual rubrics and the 20-posts-a-day mix. Use for any MuzMesh post, caption, post image or card, post idea, content batch, post rating or posting plan, and when someone shares post results or asks to change how MuzMesh posts. Self-updating; the update rules are at the end.
 ---
 
 # MuzMesh social posts
 
-Version 1.1 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.2 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -16,7 +16,7 @@ Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths b
 0. **Get the newest version.** If this checkout's `.agents/skills/muzmesh-social-posts/SKILL.md` shows a higher version than the installed `~/.agents/skills/muzmesh-social-posts/SKILL.md`, run `~/.agents/skills/muzmesh-social-posts/sync.sh install .` from the repo root and use the new copy.
 
 1. **Check the role of the worktree.** Follow its `AGENTS.md`. In a planning worktree (Strategy, Social-Media), give formats, ideas and plans only, and say the posts get written in a work worktree.
-2. **Read the latest decisions.** On the MuzMesh Mac, run `"$HOME/Library/Application Support/MuzMesh/supabase-context/context" read recent` and look for posting rules, targets and allowed topics. A newer Chat log decision overrides this file. If the decision is a lasting change, update this skill (section 7).
+2. **Read the latest decisions.** On the MuzMesh Mac, run `"$HOME/Library/Application Support/MuzMesh/supabase-context/context" read recent` and look for posting rules, targets and allowed topics. A newer Chat log decision overrides this file. If the decision is a lasting change, update this skill (section 8).
 3. **Read the brand.** Read `docs/brand/ai/BRAND.md`, or `git show origin/claude/project-thread-0a6298:docs/brand/ai/BRAND.md`, or https://claude.ai/artifact/NK3Tfrv2J1CZfGvVgevsRV. If none can be read, say so before making any card.
 4. **Check the examples and results.** Read `references/examples.md` for full samples and the belief bank. Read `results.md` to see which formats are working.
 
@@ -49,7 +49,7 @@ Building launch kits for AI startups at MuzMesh, I'm seeing the opposite.
 So I was wrong. [One-line reframe.]
 [Either/or question to the reader]?
 ```
-Visual: brand v2 then/now card. Topics come from the belief bank in `references/examples.md`. Use only beliefs the poster really held.
+Visual: the `strike` layout (section 5). Topics come from the belief bank in `references/examples.md`. Use only beliefs the poster really held.
 
 ### B. "Built it the same day" build log (reach, proves skill)
 ```
@@ -63,7 +63,7 @@ I ended up with two things:
 Links in the comments.
 [Yes/no question]?
 ```
-Visual: a real 15–30 s screen recording or screenshot of what we built. Micro-build rule: at most 45 minutes, one section or one prompt test. One build makes 3 posts: a founder post, an X clip and a company-page video.
+Visual: a real 15–30 s screen recording, with the `screen` layout (section 5) as its cover or as the image when there is no recording. Micro-build rule: at most 45 minutes, one section or one prompt test. One build makes 3 posts: a founder post, an X clip and a company-page video.
 
 ### C. "The news, the numbers, what to copy" (reach among AI founders, best fit for leads)
 ```
@@ -78,7 +78,7 @@ I spent ten minutes on their site. Here's what it does in the first five seconds
 Congrats to [founder tags].
 [Question answered with a number, e.g. "Which of the four would you add first?"]
 ```
-Visual: a brand v2 data card with 4 mono-labelled lines. Don't screenshot their site. A weekly variant is the AEO receipt: "We asked ChatGPT/Perplexity [question]. Here's who it cited and what to copy."
+Visual: the `callouts` layout (section 5). Don't screenshot their site. A weekly variant is the AEO receipt: "We asked ChatGPT/Perplexity [question]. Here's who it cited and what to copy."
 
 ## 4. Score before you hand over
 
@@ -95,19 +95,57 @@ Score each draft 0–10 on these 8 criteria:
 
 **Pass: average ≥ 8.0 and no criterion below 7.** If a draft fails, name the weakest criterion, fix it and score again. Do at most 3 rounds, then drop the idea or flag it. Show the final score row with each post. Scores are judgment. Real results in `results.md` take priority.
 
-## 5. Output for each post
+## 5. Make the visual
+
+Each format has one layout. `visuals/make_visual.py` builds it from a few text fields, and `visuals/render.sh` exports it. Examples are in `visuals/examples/`, and the 3 Dec 2026 set is on the team page https://claude.ai/artifact/T33ChKwARRx8wRMDGLAVzh.
+
+| Format | Layout | Fields | Theme |
+|---|---|---|---|
+| A | `strike`: the old belief struck through in grey, the new view large in bone | label, before_kicker, before, after_kicker, after, question | black or paper |
+| B | `screen`: a real screenshot in a browser window with its real URL, a two-tone headline and a stack line | label, setup, payoff, url, image, spec, question | black |
+| C | `callouts`: a plain page diagram with 4 numbered labels level with each part | label, setup, payoff, points (4), question | black or paper |
+
+```
+python3 visuals/make_visual.py fields.json out.html   # add "theme": "paper" for Paper
+visuals/render.sh out.html                            # out.png (1080×1350), out@2x.png, out-360.png
+node docs/brand/ai/check-brand.mjs out.html           # must say "on brand"
+```
+
+**Rules:**
+- Labels and the question are UPPERCASE.
+- `question` is the post's own closing question, shortened.
+- End `after` or `payoff` with a full stop to get the single orange stop.
+- B uses only a real screen of something we built. Never a mock-up or another company's site.
+- Mix the feed: about a quarter on Paper, the rest black. Never an orange background.
+
+**Score every visual, then loop.** Open both the PNG and the `-360` preview, and check these 10 points. Each is pass or fail; the score is the number that pass.
+
+1. **One focal point.** Squint: one thing clearly wins.
+2. **Readable on a phone.** Every word reads in the 360 preview. Mono is 30px or more, headlines 72px or more at 1080.
+3. **25 words or fewer** on the card, not counting the wordmark.
+4. **Room to breathe.** At least 35% of the card is empty, with 86px margins.
+5. **Adds to the caption.** It shows a contrast, a diagram or a real screen, and doesn't repeat the first line.
+6. **Same question as the post**, so people know what to reply.
+7. **Orange as small marks only:** the label square and at most one full stop.
+8. **Brand v2.** The checker passes, and the right wordmark is used (bone on black, ink on Paper).
+9. **Not an ad.** No price, no button, no offer.
+10. **Survives long text.** Render a long version of the fields once per new layout or field change. No overflow and no bad breaks.
+
+Only 10/10 ships. Fix what failed, render again and look again. If the text is the problem, shorten the words rather than shrinking the type. After 3 rounds, flag it to the user. If a new layout is needed, add it to `make_visual.py`, test it the same way, and record it in the changelog.
+
+## 6. Output for each post
 
 ```
 Format: A | B | C   Channel: LinkedIn (person) | LinkedIn company | X | Facebook | Instagram   Aim: reach | orders
 Post: <caption>
 First comment: <links and sources, or "none">
-Visual: <a brief for the card or the recording>
+Visual: <PNG path and layout, or a brief for the recording>   Visual score: N/10
 Check before posting: <every [bracket] and claim the poster must verify>
 Score: Hook · Spec · Comment · Fit · Native · Brand · Volume · Lead = avg
 ```
 X versions: under 280 characters, or a 3–5 post thread. Same rules.
 
-## 6. The 20-a-day mix
+## 7. The 20-a-day mix
 
 This is a suggestion and not yet the team target. The Chat log has the current target (10 a day on 3 Dec 2026). Don't put more than 1–2 posts a day on one LinkedIn profile.
 
@@ -120,7 +158,7 @@ This is a suggestion and not yet the team target. The Chat log has the current t
 
 That's about 5 originals a day; the rest are rewrites for each channel. Reply to every comment within an hour with a follow-up question. Pass commenters who look like AI founders, and "seeking a web partner" posts, to Sales.
 
-## 7. Keeping this skill up to date
+## 8. Keeping this skill up to date
 
 Any agent (Claude, Codex or another) may edit this skill without asking first when one of these happens:
 
