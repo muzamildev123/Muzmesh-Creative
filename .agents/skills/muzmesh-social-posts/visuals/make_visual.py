@@ -9,7 +9,7 @@ The "spec" field in screen is HTML (use <b>→</b> for the bright arrow); every 
 fields.json needs "layout", one of:
   strike     Format A. label, before_kicker, before, after_kicker, after, question
   screen     Format B. label, setup, payoff, url, image (path to a real screenshot), spec, question
-  callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question
+  callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question; optional media: clip | trace
   choice     Any format. label, setup, payoff, a, b, question
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
@@ -145,13 +145,19 @@ def body(f):
         # Each label sits level with the part of the page it describes.
         rows = [  # (label centre y, element right edge x)
             (124, 316), (236, 216), (380, 324), (530, 312)]
-        blocks = '''
+        # "media": "clip" (default) draws a play icon; "trace" draws step lines, for a page that shows the product working as text.
+        if f.get("media") == "trace":
+            media = "".join(f'<div class="blk lo" style="top:{t}px;left:60px;width:{w}px;height:10px"></div>'
+                            for t, w in ((326, 200), (352, 160), (378, 220), (404, 140), (430, 180)))
+        else:
+            media = '''<svg style="position:absolute;left:162px;top:362px" width="36" height="36" viewBox="0 0 16 16" fill="none" stroke="#77777C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5v9l7-4.5z"/></svg>'''
+        blocks = f'''
   <div class="blk lo" style="top:40px;width:120px;height:14px"></div>
   <div class="blk hi" style="top:92px;width:280px;height:30px"></div>
   <div class="blk hi" style="top:134px;width:210px;height:30px"></div>
   <div class="blk btn" style="top:212px;width:180px;height:48px"></div>
   <div class="blk vid" style="top:300px;width:288px;height:160px"></div>
-  <svg style="position:absolute;left:162px;top:362px" width="36" height="36" viewBox="0 0 16 16" fill="none" stroke="#77777C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5v9l7-4.5z"/></svg>
+  {media}
   <div class="blk lo" style="top:520px;width:54px;height:20px"></div>
   <div class="blk lo" style="top:520px;left:110px;width:54px;height:20px"></div>
   <div class="blk lo" style="top:520px;left:184px;width:54px;height:20px"></div>
