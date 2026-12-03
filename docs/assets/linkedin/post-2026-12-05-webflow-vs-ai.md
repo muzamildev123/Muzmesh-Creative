@@ -4,7 +4,11 @@ Format: B (built it the same day)   Channel: LinkedIn (founder's personal profil
 
 This post takes Saturday's reach slot. It covers the planned topic, "generated sites all feel the same", from a Webflow vs AI angle. It makes no claim about how fast people decide.
 
-Visual: `post-2026-12-05-webflow-vs-ai.png` (1080×1350, `@2x` for upload), black. It puts the prompt next to what the AI wrote back: the quoted prompt, with the phrases the AI reused in bone, above a real crop of the AI page's eyebrow and headline. No markers, badges or key. Source: `post-2026-12-05-webflow-vs-ai-build.py`, which makes the `.html` from the raw screenshot `post-2026-12-05-webflow-vs-ai-ai-draft-screen.png`. Visual score: 10/10 (version 3; versions 1 and 2, a framed screenshot and an annotated close-up, looked like templates).
+Visual: `post-2026-12-05-webflow-vs-ai.png` (1080×1350, `@2x` for upload). A dark panel holds the draft headline, with two cropped details from the same screenshot overlapping its lower edge: “Reconciliation” and “Example data.” The visual uses the reference’s layered composition and the MuzMesh Brand v2 palette. Visual score: 10/10 (version 4). The Brand v2 checker passed, and the full-size, 360px and long-text renders were reviewed.
+
+Image alt text: Post card reading “109 seconds. It said it back.” The Ledgerline draft headline reads “Match invoices to payments with AI.” Two overlapping details from the same draft read “Reconciliation” and “Example data.” The card asks “Ship it?”
+
+To regenerate, run `python3 post-2026-12-05-webflow-vs-ai-build.py` and render the resulting HTML with the social-posts skill’s `visuals/render.sh`. The HTML loads the original capture `post-2026-12-05-webflow-vs-ai-ai-draft-screen.png` from the same directory.
 
 ## How the test was run
 
