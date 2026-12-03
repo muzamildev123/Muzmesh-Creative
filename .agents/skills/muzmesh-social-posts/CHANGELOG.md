@@ -2,6 +2,7 @@
 
 Newest first. One line each: date · agent · what changed · why.
 
+- 2026-12-03 · Claude Code · v1.7: real screens are shown as real material side by side (prompt vs what the AI wrote back), with no badges, markers or keys; example b-prompt-echo.py replaces b-annotated-closeup.py · The user said the annotated close-up still looked like AI slop.
 - 2026-12-03 · Claude Code · v1.6: note on using the third-party taste-skill (design-taste-frontend) for anti-template review, with Brand v2 taking precedence over its palettes, fonts and effects · The user asked to add taste-skill for Claude and Codex.
 - 2026-12-03 · Claude Code · v1.5: rule for real screens: an annotated close-up (crop, no browser bar, image off one edge, numbered markers and a key) instead of a small screenshot in a browser frame; example script added · The user said post 4's framed screenshot looked like AI slop; the close-up version reached 10/10.
 - 2026-12-03 · Claude Code · v1.4: new list layout (headline over 3 to 7 numbered rows, black or paper) · Post 3, the launch-day checklist for the company page, had no layout that fit; it reached 10/10 with a long-text test.

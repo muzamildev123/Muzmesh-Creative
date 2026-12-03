@@ -5,7 +5,7 @@ description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, F
 
 # MuzMesh social posts
 
-Version 1.6 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.7 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -117,7 +117,7 @@ node docs/brand/ai/check-brand.mjs out.html           # must say "on brand"
 - `question` is the post's own closing question, shortened.
 - End `after` or `payoff` with a full stop to get the single orange stop.
 - B uses only a real screen of something we built. Never a mock-up or another company's site.
-- **For a real screen, use a close-up, not a small screenshot in a browser frame.** A whole page shrunk into a fake browser window looks like a template (user feedback, 3 Dec 2026). Instead, crop into the one part that makes the point so its text reads at phone size, drop the browser bar, let the image run off one edge, and add numbered markers (60px circles, 30px mono) explained in a short key underneath. Example: `visuals/examples/b-annotated-closeup.py`.
+- **For a real screen, show the real material side by side, nothing added.** A whole page in a fake browser window looked like a template, and so did an annotated close-up with numbered badges, a dashed placeholder box and a key underneath (user feedback twice, 3 Dec 2026; taste-skill's house rule is no caption explaining a picture). Instead, pair two real things so the point needs no explanation: for example the prompt as typed, with the words the AI reused in bone and the rest in ash, above a tight crop of what it wrote back (crop to the part that makes the point, so its text reads at phone size; no browser bar). No badges, markers, arrows, placeholder boxes or keys. Example: `visuals/examples/b-prompt-echo.py`.
 - Mix the feed: about a quarter on Paper, the rest black. Never an orange background.
 
 **Taste check (design-taste-frontend).** The third-party taste-skill is installed on the MuzMesh Mac for Claude and Codex. Use its anti-template judgement when reviewing a card or page: real material over mock-ups, no captions explaining a picture, no stock phrases. For MuzMesh work, Brand v2 always wins. Don't use its dealt palettes, fonts, effects or violet rule, and don't run its page gate on post cards; those checks are for full websites.
