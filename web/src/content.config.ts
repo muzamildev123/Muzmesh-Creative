@@ -30,7 +30,7 @@ const blog = defineCollection({
 const work = defineCollection({
   loader: withFallback(sanityLoader(`*[_type == "caseStudy" && defined(slug.current)]{
     "slug": slug.current, title, client, description, industry, pillars, stack,
-    "results": results[]{label, value}, liveUrl, order, body, placeholder,
+    "results": results[]{label, value}, liveUrl, order, featured, body, placeholder,
     "image": coverImage.asset->url, "imageAlt": coverImage.alt,
     "gallery": gallery[]{"src": asset->url, alt, caption}
   }`), legacy('work')),
@@ -48,6 +48,8 @@ const work = defineCollection({
     imageAlt: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string().nullish() })).default([]),
     order: z.number().default(100),
+    // Proof card on the homepage. Shown only when verified and with a result.
+    featured: z.boolean().default(false),
     placeholder,
   }),
 });

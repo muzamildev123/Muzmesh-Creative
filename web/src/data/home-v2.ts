@@ -50,3 +50,17 @@ export const receipt = {
   ready: '5 days',
   note: 'Monthly starts the month after launch.',
 };
+
+// Proof cards: projects from Sanity (Projects) with "Show on the homepage" on,
+// "Not verified yet" off and at least one result. The section stays hidden
+// until at least one project qualifies. Never add a project, number or quote
+// here by hand.
+export const proofV2 = {
+  eyebrow: 'Proof',
+  line1: 'Don’t take our word for it.',
+  line2: 'See the launches.',
+  intro: 'Real projects, real numbers, shown with each client’s OK.',
+  cardLink: 'Read the case study',
+  allLink: 'See all our work',
+  max: 3,
+};

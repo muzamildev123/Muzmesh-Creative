@@ -1,0 +1,68 @@
+---
+// v2 homepage proof cards: up to three real, approved projects from Sanity.
+// A project shows only when "Show on the homepage" is on, "Not verified yet"
+// is off and it has at least one result, so nothing unverified can go live.
+// With no qualifying project the section renders nothing.
+import { getCollection } from 'astro:content';
+import { proofV2 as p } from '@/data/home-v2';
+
+const projects = (await getCollection('work'))
+  .filter((w) => w.data.featured && !w.data.placeholder && w.data.results.length > 0)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, p.max);
+
+const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : '');
+---
+
+{projects.length > 0 && (
+  <section class="mm-section v2-proof" id="work" aria-labelledby="v2-proof-h">
+    <div class="mm-container v2-wide">
+      <div class="mm-split">
+        <div>
+          <span class="mm-label">{p.eyebrow}</span>
+          <h2 class="mm-h2 v2-proof-h" id="v2-proof-h"><span class="mm-dim">{p.line1}</span> {p.line2}</h2>
+        </div>
+        <p class="mm-lead">{p.intro}</p>
+      </div>
+
+      <ul class="v2-proof-grid">
+        {projects.map((w) => {
+          const r = w.data.results[0];
+          return (
+            <li class="v2-card">
+              <a class="v2-card-link" href={`/work/${w.id}`}>
+                <div class="mm-window v2-card-window">
+                  <div class="mm-window-bar">
+                    <i /><i /><i />
+                    {w.data.liveUrl && <span class="mm-data v2-card-url">{host(w.data.liveUrl)}</span>}
+                  </div>
+                  {w.data.image ? (
+                    <img
+                      src={`${w.data.image}?w=880&h=550&fit=crop&auto=format`}
+                      alt={w.data.imageAlt ?? `${w.data.client} website`}
+                      width="880"
+                      height="550"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="v2-card-blank mm-dots" aria-hidden="true" />
+                  )}
+                </div>
+                <span class="mm-micro v2-card-industry">{w.data.industry}</span>
+                <h3 class="mm-h4 v2-card-client">{w.data.client}</h3>
+                <p class="v2-card-result">
+                  <span class="mm-stat">{r.value}</span>
+                  <span class="v2-card-label">{r.label}</span>
+                </p>
+                <span class="mm-link v2-card-more">{p.cardLink}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <a class="mm-btn is-ghost v2-proof-all" href="/work">{p.allLink}</a>
+    </div>
+  </section>
+)}
