@@ -71,6 +71,11 @@ img { display: block; max-width: 100%; }
 .v2-hero-lead { margin-top: var(--mm-space-6); }
 .v2-hero-ctas { margin-top: var(--mm-space-8); display: flex; flex-wrap: wrap; gap: var(--mm-space-3); }
 .v2-hero-proof { margin: var(--mm-space-5) 0 0; }
+/* the guarantees, right under the buttons */
+.v2-promises { list-style: none; margin: var(--mm-space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--mm-space-2) var(--mm-space-5); font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
+.v2-promises li { display: flex; align-items: center; gap: var(--mm-space-2); }
+.v2-promises svg { flex: none; width: 14px; height: 14px; }
+.v2-promises path { fill: none; stroke: var(--mm-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .v2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -110,11 +115,14 @@ img { display: block; max-width: 100%; }
 .v2-rcpt-body { padding: var(--mm-space-5) var(--mm-space-5) var(--mm-space-6); }
 .v2-rcpt-from { margin: 0 0 var(--mm-space-4); font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-faint); }
 
-.v2-rcpt-items { list-style: none; margin: 0; padding: var(--mm-space-2) 0; border-block: 1px dashed var(--mm-border); }
+.v2-rcpt-group { margin: 0; padding: var(--mm-space-3) 0 var(--mm-space-1); border-top: 1px dashed var(--mm-border); color: var(--mm-text-faint); }
+.v2-rcpt-items { list-style: none; margin: 0; padding: 0 0 var(--mm-space-2); }
+.v2-rcpt-items.is-bonus { border-bottom: 1px dashed var(--mm-border); }
+.v2-rcpt-free { flex: none; padding: 2px var(--mm-space-2); border: 1px solid var(--mm-text); border-radius: var(--mm-radius-sm); }
 .v2-rcpt-items li {
   display: flex; justify-content: space-between; align-items: center; gap: var(--mm-space-4);
-  padding: var(--mm-space-2) 0;
-  font-size: var(--mm-type-body); line-height: var(--mm-type-body-lh);
+  padding: var(--mm-space-1) 0;
+  font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh);
 }
 .v2-rcpt-items svg { flex: none; width: 16px; height: 16px; }
 .v2-rcpt-items path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -126,7 +134,14 @@ img { display: block; max-width: 100%; }
   font-size: var(--mm-type-h4); font-weight: 500; letter-spacing: var(--mm-type-h4-ls); line-height: 1.2;
   font-feature-settings: var(--mm-features-num);
 }
-.v2-rcpt-note { margin: var(--mm-space-4) 0 0; font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
+/* the guarantee, boxed like a stamp on the receipt */
+.v2-rcpt-stamp {
+  margin: var(--mm-space-4) 0 0; padding: var(--mm-space-3) var(--mm-space-4);
+  border: 1.5px solid var(--mm-text); border-radius: var(--mm-radius-md);
+  display: grid; gap: var(--mm-space-1);
+  font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); font-weight: 500;
+}
+.v2-rcpt-note { margin: var(--mm-space-3) 0 0; font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
 
 /* the five days, along the bottom */
 .v2-days { padding-bottom: var(--mm-space-8); }
@@ -157,8 +172,7 @@ img { display: block; max-width: 100%; }
   /* the receipt feeds down from its top edge, then prints line by line and ticks each item */
   .v2-rcpt { animation: v2-feed 900ms var(--mm-ease-out) both; animation-delay: 400ms; }
   @keyframes v2-feed { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  .v2-rcpt-items li, .v2-rcpt-totals, .v2-rcpt-note { animation: v2-print 320ms var(--mm-ease-out) both; animation-delay: calc(var(--i, 0) * 140ms + 900ms); }
-  .v2-rcpt-note { --i: 7; }
+  .v2-rcpt-items li, .v2-rcpt-totals, .v2-rcpt-stamp, .v2-rcpt-note { animation: v2-print 320ms var(--mm-ease-out) both; animation-delay: calc(var(--i, 0) * 140ms + 900ms); }
   @keyframes v2-print { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .v2-rcpt-items path { stroke-dasharray: 16; animation: v2-tick 360ms var(--mm-ease-out) both; animation-delay: calc(var(--i, 0) * 140ms + 1080ms); }
   @keyframes v2-tick { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }

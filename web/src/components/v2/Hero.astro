@@ -66,6 +66,14 @@ const nav = [
         </a>
         <a class="mm-btn is-ghost" href={h.secondaryHref} data-track="cta_click" data-location="hero-work">{h.secondary}</a>
       </div>
+      <ul class="v2-promises v2-in" style="--d:4" aria-label="Our guarantees">
+        {h.promises.map((p) => (
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+            {p}
+          </li>
+        ))}
+      </ul>
       {h.proof && <p class="mm-small v2-hero-proof v2-in" style="--d:4" set:html={rich(h.proof, t)} />}
       </div>
 
@@ -78,6 +86,7 @@ const nav = [
           </div>
           <div class="v2-rcpt-body">
             <p class="v2-rcpt-from">{r.from}</p>
+            <p class="mm-micro v2-rcpt-group">{r.kitLabel}</p>
             <ul class="v2-rcpt-items">
               {r.items.map((item, i) => (
                 <li style={`--i:${i}`}>
@@ -86,12 +95,29 @@ const nav = [
                 </li>
               ))}
             </ul>
-            <dl class="v2-rcpt-totals" style={`--i:${r.items.length}`}>
+            <p class="mm-micro v2-rcpt-group">{r.bonusLabel}</p>
+            <ul class="v2-rcpt-items is-bonus">
+              {r.bonuses.map((b, i) => (
+                <li style={`--i:${r.items.length + i}`}>
+                  <span>{b.label}</span>
+                  {b.free ? (
+                    <span class="mm-micro v2-rcpt-free">{r.freeLabel}</span>
+                  ) : (
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <dl class="v2-rcpt-totals" style={`--i:${r.items.length + r.bonuses.length}`}>
               <div><dt class="mm-micro">{r.setupLabel}</dt><dd class="mm-num">{t.setup}</dd></div>
               <div><dt class="mm-micro">{r.monthlyLabel}</dt><dd class="mm-num">{t.monthly}</dd></div>
               <div><dt class="mm-micro">{r.readyLabel}</dt><dd>{r.ready}</dd></div>
             </dl>
-            <p class="v2-rcpt-note">{r.note}</p>
+            <p class="v2-rcpt-stamp" style={`--i:${r.items.length + r.bonuses.length + 1}`}>
+              <span class="mm-micro">{r.guaranteeLabel}</span>
+              {r.guarantee}
+            </p>
+            <p class="v2-rcpt-note" style={`--i:${r.items.length + r.bonuses.length + 2}`}>{r.note}</p>
           </div>
         </div>
       </figure>
