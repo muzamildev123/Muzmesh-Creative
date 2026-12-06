@@ -48,11 +48,11 @@ const [once, monthly] = p.plans;
           <span class="mm-micro v2-bill-stamp">{p.stamp}</span>
         </div>
       )}
-      <div class="v2-bill-perf" aria-hidden="true">
-        <svg class="v2-bill-scissors" viewBox="0 0 20 20"><circle cx="5" cy="5.5" r="2.5" /><circle cx="5" cy="14.5" r="2.5" /><path d="M7.2 6.8 17 13.5M7.2 13.2 17 6.5" /></svg>
-      </div>
       {monthly && (
         <div class="v2-bill-part is-monthly" role="group" aria-label={monthly.label}>
+        <div class="v2-bill-perf" aria-hidden="true">
+          <svg class="v2-bill-scissors" viewBox="0 0 20 20"><circle cx="5" cy="5.5" r="2.5" /><circle cx="5" cy="14.5" r="2.5" /><path d="M7.2 6.8 17 13.5M7.2 13.2 17 6.5" /></svg>
+        </div>
           <div class="v2-bill-row">
             <p class="v2-bill-label">
               <span class="mm-micro">{monthly.label}</span>

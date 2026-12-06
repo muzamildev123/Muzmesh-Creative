@@ -4,6 +4,15 @@
 @import './brand/tokens.css';
 @import './brand/brand.css';
 
+/* While Inter Tight downloads, text shows in a local fallback scaled to Inter
+   Tight's measurements (measured against Arial per weight), so the page does not
+   reflow and jump when the real font arrives. Only used before the font loads. */
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 95.8%; ascent-override: 101.1%; descent-override: 25.2%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 500; size-adjust: 102.6%; ascent-override: 94.4%; descent-override: 23.5%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600; size-adjust: 92.8%; ascent-override: 104.4%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; size-adjust: 92.8%; ascent-override: 104.4%; descent-override: 26%; line-gap-override: 0%; }
+:root { --mm-font-sans: "Inter Tight", "Inter Tight Fallback", "Inter", system-ui, sans-serif; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--mm-bg); }
 body { margin: 0; min-height: 100svh; }
@@ -599,8 +608,10 @@ img { display: block; max-width: 100%; }
   -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
           mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
 }
-/* the perforation and scissors show only while the bill is whole */
-.v2-bill-perf { display: none; }
+/* the perforation and scissors show only while the bill is whole. The perforation
+   sits on the top edge of the monthly part, out of the layout, so tearing never
+   changes the page height. */
+.v2-bill-perf { display: none; position: absolute; top: 0; left: var(--mm-space-8); right: var(--mm-space-8); height: 0; border-top: 1px dashed var(--mm-border); }
 .v2-bill-row {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label figure" "note figure" "list list";
   gap: var(--mm-space-2) var(--mm-space-6); align-items: end; padding: var(--mm-space-8);
@@ -631,14 +642,14 @@ img { display: block; max-width: 100%; }
 .v2-bill-out .mm-micro { color: var(--mm-text-faint); }
 
 /* whole: the two parts meet at a dashed perforation with scissors at the left */
-.is-armed .v2-bill:not(.is-torn) { gap: 0; }
-.is-armed .v2-bill:not(.is-torn) .v2-bill-part { -webkit-mask: none; mask: none; transform: none; }
+/* whole: the setup part is moved down onto the monthly part with a transform (the
+   gap stays in the layout), then springs back up when torn */
+.is-armed .v2-bill:not(.is-torn) .v2-bill-part { -webkit-mask: none; mask: none; }
+.is-armed .v2-bill:not(.is-torn) .is-once { transform: translateY(calc(var(--mm-space-6) + var(--z))); }
 /* while whole, no hairline where the parts meet: only the dashed perforation */
 .is-armed .v2-bill:not(.is-torn) .is-once { box-shadow: inset 0 1px 0 rgba(244, 244, 241, .16), inset 1px 0 0 var(--mm-hair), inset -1px 0 0 var(--mm-hair); }
 .is-armed .v2-bill:not(.is-torn) .is-monthly { box-shadow: inset 1px 0 0 var(--mm-hair), inset -1px 0 0 var(--mm-hair), inset 0 -1px 0 var(--mm-hair); }
-.is-armed .v2-bill:not(.is-torn) .v2-bill-perf {
-  display: block; position: relative; height: 0; border-top: 1px dashed var(--mm-border); margin: 0 var(--mm-space-8);
-}
+.is-armed .v2-bill:not(.is-torn) .v2-bill-perf { display: block; }
 .v2-bill-scissors { position: absolute; left: calc(-1 * var(--mm-space-6)); top: -10px; width: 20px; height: 20px; }
 .v2-bill-scissors :is(path, circle) { fill: none; stroke: var(--mm-text-muted); stroke-width: 1.4; stroke-linecap: round; }
 .is-armed .v2-bill:not(.is-torn) .v2-bill-stamp { opacity: 0; }
@@ -657,7 +668,7 @@ img { display: block; max-width: 100%; }
   .v2-bill-part.is-once { transform: rotate(-1deg) translate(-2px, -6px); }
   .v2-bill-list { grid-template-columns: minmax(0, 1fr); }
   .v2-bill-out { grid-template-columns: minmax(0, 1fr); padding: var(--mm-space-6); }
-  .is-armed .v2-bill:not(.is-torn) .v2-bill-perf { margin: 0 var(--mm-space-6); }
+  .v2-bill-perf { left: var(--mm-space-6); right: var(--mm-space-6); }
   .v2-bill-promises { flex-direction: column; }
 }
 @media (max-width: 640px) {
@@ -669,7 +680,7 @@ img { display: block; max-width: 100%; }
   /* the bill rises in whole; then the scissors cut along the perforation,
      the setup part tears away and tilts, and gets stamped paid once */
   .is-armed .v2-bill { opacity: 0; transform: translateY(24px); }
-  .is-armed .v2-bill.is-in { opacity: 1; transform: none; transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out), gap 700ms var(--mm-ease-out); }
+  .is-armed .v2-bill.is-in { opacity: 1; transform: none; transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out); }
   .is-armed .v2-bill-part.is-once { transition: transform 700ms cubic-bezier(.3, 1.4, .5, 1); }
   /* first the scissors run along the perforation */
   .is-armed .v2-bill.is-cutting .v2-bill-scissors { left: calc(100% + 4px); transition: left 600ms cubic-bezier(.6, 0, .4, 1); }
@@ -834,16 +845,23 @@ img { display: block; max-width: 100%; }
 .v2-booking-date-grid { display: contents; }
 .v2-booking-days .mm-micro { padding-block: var(--mm-space-2); color: var(--mm-text-muted); }
 .v2-booking-day { font-size: var(--mm-type-ui); font-variant-numeric: tabular-nums; }
+.v2-booking-filler { min-height: var(--mm-space-8); }
+/* while the next month's times load, the current month stays, dimmed */
+.v2-booking-days,
+.v2-booking-slots { transition: opacity var(--mm-dur-fast) ease; }
+.v2-booking-calendar.is-loading :is(.v2-booking-days, .v2-booking-slots) { opacity: .4; pointer-events: none; }
 .v2-booking-slots,
 .v2-booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mm-space-3); margin-top: var(--mm-space-5); }
 .v2-booking-slots {
-  max-block-size: 244px;
+  /* four rows of times, always, so changing day or month never changes the height */
+  block-size: 244px;
+  align-content: start;
   overflow: auto;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--mm-border) transparent;
 }
-.v2-booking-slots:empty,
+.v2-booking-calendar:not(.is-loading) .v2-booking-slots:empty,
 .v2-booking-times [data-availability]:empty,
 .v2-booking-form [data-booking-status]:empty { display: none; }
 .v2-booking-slots .mm-btn { padding-inline: var(--mm-space-2); }
@@ -871,26 +889,44 @@ img { display: block; max-width: 100%; }
 }
 
 /* ---------- footer ---------- */
-/* The page's dashed thread comes down the left, turns along the hairline under
-   the wordmark and ends in one orange dot. The wordmark rises from behind that
-   line. Without motion all of it shows finished. */
+/* Brand experiment (pending approval): the footer is signal orange with ink
+   text. With motion, it starts black: the page's dashed thread comes down,
+   turns along the line under the wordmark and ends in one orange dot, the
+   wordmark rises from behind that line, then the dot floods the footer orange.
+   Without motion it is simply orange. */
 .v2-footer {
   --v2-footer-turn: var(--mm-space-3);
+  --v2-footer-fg: var(--mm-on-accent);
+  --v2-footer-line: rgba(14, 14, 16, .55);
+  --v2-footer-mark: var(--mm-on-accent);
+  position: relative;
   padding: var(--mm-space-7) var(--mm-gutter) var(--mm-space-6);
-  border-top: 1px solid var(--mm-hair);
-  background: var(--mm-bg);
+  border-top: 1px solid transparent; /* same height black or orange, so nothing moves */
+  background: var(--mm-accent);
+  color: var(--v2-footer-fg);
+}
+.v2-footer-flood { display: none; }
+.v2-footer-tail {
+  /* the end of the thread from the section above, outside the footer */
+  position: absolute;
+  top: calc(-1 * (var(--mm-space-7) + var(--mm-space-8)));
+  left: calc(-1 * var(--v2-footer-turn));
+  height: var(--mm-space-8);
+  border-left: 1px dashed var(--mm-text-dim);
+  transform-origin: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  pointer-events: none;
 }
 .v2-footer-lead { position: relative; }
 .v2-footer-thread {
   position: absolute;
-  top: calc(-1 * (var(--mm-space-7) + var(--mm-space-8)));
+  top: calc(-1 * var(--mm-space-7));
   bottom: 0;
   left: calc(-1 * var(--v2-footer-turn));
   width: 0;
-  border-left: 1px dashed var(--mm-text-dim);
+  border-left: 1px dashed var(--v2-footer-line);
   transform-origin: top;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%);
   pointer-events: none;
 }
 .v2-footer-rule {
@@ -899,12 +935,12 @@ img { display: block; max-width: 100%; }
   right: 0;
   bottom: 0;
   height: 0;
-  border-top: 1px dashed var(--mm-text-dim);
+  border-top: 1px dashed var(--v2-footer-line);
   transform-origin: left;
   pointer-events: none;
 }
 .v2-footer-rule::after {
-  /* where the thread ends */
+  /* where the thread ends; on the finished orange footer it has done its job */
   content: '';
   position: absolute;
   right: -3px;
@@ -913,6 +949,7 @@ img { display: block; max-width: 100%; }
   height: 7px;
   border-radius: 50%;
   background: var(--mm-accent);
+  opacity: 0;
 }
 .v2-footer-nav,
 .v2-footer-meta {
@@ -931,7 +968,8 @@ img { display: block; max-width: 100%; }
   padding: 0;
 }
 .v2-footer a { display: inline-flex; align-items: center; min-height: var(--mm-space-6); color: inherit; text-decoration: none; }
-.v2-footer a:is(:hover, :focus-visible) { color: var(--mm-text); text-decoration: underline; text-underline-offset: 4px; }
+.v2-footer a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.v2-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
 .v2-footer-stage {
   /* the line is the floor the wordmark rises from */
   overflow: clip;
@@ -946,37 +984,70 @@ img { display: block; max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--mm-c-stone);
+  background: var(--v2-footer-mark);
   mask: url('/brand/muzmesh-wordmark-light.svg') center / contain no-repeat;
 }
 .v2-footer-meta { padding-top: var(--mm-space-4); }
 .v2-footer-meta p { margin: 0; }
+.v2-footer .mm-small { color: var(--v2-footer-fg); }
 
 @media (max-width: 640px) {
   .v2-footer-stage { margin-top: var(--mm-space-7); padding-bottom: var(--mm-space-3); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .v2-footer.is-armed .v2-footer-thread { transform: scaleY(0); }
-  .v2-footer.is-armed .v2-footer-rule { transform: scaleX(0); }
-  .v2-footer.is-armed .v2-footer-rule::after { opacity: 0; transform: scale(0); }
-  .v2-footer.is-armed .v2-footer-mark { transform: translateY(112%); }
+  /* before the flood: the black footer, bone text, stone wordmark */
+  .v2-footer.is-armed:not(.is-flooded) {
+    --v2-footer-fg: var(--mm-text);
+    --v2-footer-line: var(--mm-text-dim);
+    --v2-footer-mark: var(--mm-c-stone);
+    background: var(--mm-bg);
+    border-top-color: var(--mm-hair);
+  }
+  .v2-footer.is-armed:not(.is-flooded) > .mm-container .v2-footer-rule::after { opacity: 1; }
 
-  .v2-footer.is-armed.is-in .v2-footer-thread {
-    transform: none;
-    transition: transform 700ms var(--mm-ease-in-out);
+  /* the copy the dot reveals: already orange, already finished */
+  .v2-footer.is-armed:not(.is-flooded) .v2-footer-flood {
+    display: block;
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    background: var(--mm-accent);
+    color: var(--mm-on-accent);
+    --v2-footer-fg: var(--mm-on-accent);
+    --v2-footer-line: rgba(14, 14, 16, .55);
+    --v2-footer-mark: var(--mm-on-accent);
+    clip-path: circle(0 at var(--v2-flood-x, 90%) var(--v2-flood-y, 70%));
+    pointer-events: none;
   }
-  .v2-footer.is-armed.is-in .v2-footer-rule {
+  .v2-footer-flood .v2-footer-rule::after { opacity: 0; }
+
+  /* order: tail, thread, line, wordmark, dot, then the flood */
+  .v2-footer.is-armed .v2-footer-tail { transform: scaleY(0); }
+  .v2-footer.is-armed > .mm-container .v2-footer-thread { transform: scaleY(0); }
+  .v2-footer.is-armed > .mm-container .v2-footer-rule { transform: scaleX(0); }
+  .v2-footer.is-armed > .mm-container .v2-footer-rule::after { transform: scale(0); }
+  .v2-footer.is-armed > .mm-container .v2-footer-mark { transform: translateY(112%); }
+
+  .v2-footer.is-armed.is-in .v2-footer-tail { transform: none; transition: transform 300ms var(--mm-ease-in-out); }
+  .v2-footer.is-armed.is-in > .mm-container .v2-footer-thread {
     transform: none;
-    transition: transform 900ms var(--mm-ease-in-out) 650ms;
+    transition: transform 600ms var(--mm-ease-in-out) 250ms;
   }
-  .v2-footer.is-armed.is-in .v2-footer-rule::after {
-    opacity: 1;
+  .v2-footer.is-armed.is-in > .mm-container .v2-footer-rule {
     transform: none;
-    transition: opacity 200ms ease 1500ms, transform 400ms cubic-bezier(.34, 1.56, .64, 1) 1500ms;
+    transition: transform 850ms var(--mm-ease-in-out) 800ms;
   }
-  .v2-footer.is-armed.is-in .v2-footer-mark {
+  .v2-footer.is-armed.is-in > .mm-container .v2-footer-mark {
     transform: none;
-    transition: transform 1100ms cubic-bezier(.16, 1, .3, 1) 1350ms;
+    transition: transform 1000ms cubic-bezier(.16, 1, .3, 1) 1100ms;
+  }
+  .v2-footer.is-armed.is-in > .mm-container .v2-footer-rule::after {
+    transform: none;
+    transition: transform 400ms cubic-bezier(.34, 1.56, .64, 1) 1600ms;
+  }
+  .v2-footer.is-armed.is-in:not(.is-flooded) .v2-footer-flood {
+    clip-path: circle(var(--v2-flood-r, 150vmax) at var(--v2-flood-x, 90%) var(--v2-flood-y, 70%));
+    transition: clip-path 1100ms cubic-bezier(.65, 0, .35, 1) 2150ms;
   }
 }
