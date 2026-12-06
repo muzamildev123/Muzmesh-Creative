@@ -21,7 +21,6 @@
         </a>
         <div class="top-actions">
           <div class="sync micro" role="status"><i class="dot" id="syncDot" aria-hidden="true"></i><span id="syncText">Connecting to workspace</span></div>
-          <button class="btn small" type="button" id="openPlanningAccess" hidden>Team access</button>
           <button class="btn small" type="button" id="lockPlanningAccess" hidden>Exit team mode</button>
         </div>
       </header>
@@ -214,20 +213,6 @@
         <div id="trashItems"></div>
         <form method="dialog" class="formfoot"><button class="btn" autofocus>Close</button></form>
       </dialog>
-    <dialog id="planningAccessDialog" class="ownerDialog" aria-labelledby="planningAccessTitle">
-      <h2 id="planningAccessTitle">Team access</h2>
-      <form id="planningAccessForm">
-        <div class="field">
-          <label for="planningAccessCode">Team edit code</label>
-          <input id="planningAccessCode" class="mm-input" type="password" autocomplete="current-password" maxlength="128" required autofocus>
-        </div>
-        <p id="planningAccessError" class="mm-error" role="alert" hidden></p>
-        <div class="formfoot">
-          <button class="btn" id="cancelPlanningAccess" type="button">Cancel</button>
-          <button class="btn primary" type="submit">Open team view</button>
-        </div>
-      </form>
-    </dialog>
     <script type="module" src="/src/planning/page.js"></script>
   </body>
 </html>
