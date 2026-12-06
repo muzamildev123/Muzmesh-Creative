@@ -1,0 +1,90 @@
+---
+// v2 homepage hero: nav, the offer in one two-tone headline, one orange button,
+// and the five days along the bottom. The copper light curtain is drawn by
+// src/scripts/v2/curtain.js into #v2-curtain.
+import type { HomeContent } from '@/data/home';
+import { heroV2 } from '@/data/home-v2';
+import { rich } from '@/lib/home';
+
+interface Props {
+  c: HomeContent;
+  t: Record<string, string>;
+}
+const { c, t } = Astro.props;
+const h = heroV2;
+
+// One place for the five days: the FAQ answer that lists them.
+const days =
+  c.faq.groups.flatMap((g) => g.items).find((i) => i.list?.style === 'days')?.list?.items ?? [];
+
+// Until /start exists, the call button goes to the booking link, then the launch brief.
+const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
+const external = /^https?:/.test(booking);
+const nav = [
+  { label: 'Work', href: '/work' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Blog', href: '/blog' },
+];
+---
+
+<section class="v2-hero" id="hero" aria-labelledby="v2-hero-h">
+  <canvas id="v2-curtain" class="v2-curtain" width="150" height="56" aria-hidden="true"></canvas>
+  <div class="v2-shade" aria-hidden="true"></div>
+  <div class="v2-grain" aria-hidden="true"></div>
+
+  <header class="v2-nav">
+    <div class="v2-nav-in">
+      <a class="v2-logo" href="/" aria-label="muzmesh home">
+        <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
+      </a>
+      <nav class="v2-links" aria-label="Main">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <a class="mm-btn is-solid is-sm" href="/#launch-brief">{c.ctaLabel}</a>
+    </div>
+  </header>
+
+  <div class="v2-hero-main">
+    <div class="mm-container">
+      <span class="mm-label v2-in" style="--d:0">{h.eyebrow}</span>
+      <h1 class="mm-display v2-hero-h v2-in" id="v2-hero-h" style="--d:1">
+        <span class="mm-dim">{h.line1}</span> {h.line2}<span class="v2-stop">.</span>
+      </h1>
+      <p class="mm-lead v2-hero-lead v2-in" style="--d:2" set:html={rich(h.lead, t)} />
+      <div class="v2-hero-ctas v2-in" style="--d:3">
+        <a
+          class="mm-btn is-primary"
+          href={booking}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener' : undefined}
+          data-track="cta_click"
+          data-location="hero"
+        >
+          {h.primary}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+        </a>
+        <a class="mm-btn is-ghost" href={h.secondaryHref} data-track="cta_click" data-location="hero-work">{h.secondary}</a>
+      </div>
+      {h.proof && <p class="mm-small v2-hero-proof v2-in" style="--d:4" set:html={rich(h.proof, t)} />}
+    </div>
+  </div>
+
+  {days.length > 0 && (
+    <div class="v2-days v2-in" style="--d:4">
+      <div class="mm-container">
+        <h2 class="mm-label is-quiet v2-days-h">{h.daysLabel}</h2>
+        <ol class="v2-days-list">
+          {days.map((d, i) => (
+            <li class={i === days.length - 1 ? 'is-live' : undefined}>
+              <span class="mm-micro">
+                {i === days.length - 1 && <i class="mm-live" aria-hidden="true" />}
+                {d.label}
+              </span>
+              <span class="v2-day-text">{d.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  )}
+</section>

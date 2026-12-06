@@ -1,0 +1,116 @@
+/* v2 homepage. Brand v2: the canonical tokens and components (copied unchanged
+   from docs/brand/ai on the brand branch), then the v2 sections below. Only
+   --mm-* tokens here: no new colours, fonts or off-scale sizes. */
+@import './brand/tokens.css';
+@import './brand/brand.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--mm-bg); }
+body { margin: 0; min-height: 100svh; }
+img { display: block; max-width: 100%; }
+.mm-btn svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* side gutters on every screen, safe areas respected */
+.v2-nav-in,
+.v2-hero-main .mm-container,
+.v2-days .mm-container {
+  padding-inline: max(var(--mm-gutter), env(safe-area-inset-left, 0px)) max(var(--mm-gutter), env(safe-area-inset-right, 0px));
+}
+.v2-hero-main .mm-container,
+.v2-days .mm-container { width: min(calc(var(--mm-content) + 2 * var(--mm-gutter)), 100%); }
+
+/* ---------- hero ---------- */
+.v2-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--mm-bg);
+}
+/* copper light curtain: a tiny canvas stretched to full size, so the browser's smoothing blurs it */
+.v2-curtain { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; pointer-events: none; }
+/* keep the headline side dark enough to read */
+.v2-shade {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 28% 46%, rgba(0, 0, 0, .9), rgba(0, 0, 0, .55) 55%, transparent 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .85), transparent 28%);
+}
+.v2-grain {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* nav: wide frame */
+.v2-nav-in {
+  width: min(var(--mm-frame), 100%);
+  margin-inline: auto;
+  height: var(--mm-nav-h);
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-7);
+}
+.v2-logo { display: block; flex: none; }
+.v2-logo img { width: 119px; height: 20px; }
+.v2-links { display: flex; gap: var(--mm-space-6); margin-left: auto; }
+.v2-links a {
+  font-size: var(--mm-type-ui); line-height: var(--mm-type-ui-lh);
+  color: var(--mm-text-muted); text-decoration: none;
+  transition: color var(--mm-dur-fast) var(--mm-ease-out);
+}
+.v2-links a:hover { color: var(--mm-text); }
+
+/* main: the offer */
+.v2-hero-main { display: grid; align-content: center; padding-block: var(--mm-space-11) var(--mm-space-10); }
+.v2-hero-h { margin-top: var(--mm-space-6); max-width: none; }
+/* setup on its own line, so the payoff always reads as one line */
+.v2-hero-h .mm-dim { display: block; }
+.v2-stop { color: var(--mm-accent); }
+.v2-hero-lead { margin-top: var(--mm-space-6); }
+.v2-hero-ctas { margin-top: var(--mm-space-8); display: flex; flex-wrap: wrap; gap: var(--mm-space-3); }
+.v2-hero-proof { margin: var(--mm-space-5) 0 0; }
+
+/* the five days, along the bottom */
+.v2-days { padding-bottom: var(--mm-space-8); }
+.v2-days-h { margin: 0 0 var(--mm-space-4); }
+.v2-days-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--mm-hair);
+}
+.v2-days-list li {
+  display: grid; gap: var(--mm-space-2); align-content: start;
+  padding: var(--mm-space-4) var(--mm-space-4) 0 0;
+}
+.v2-days-list .mm-micro { display: inline-flex; align-items: center; gap: var(--mm-space-2); white-space: nowrap; }
+/* the live dot follows the label, so every day label starts on the same line */
+.v2-days-list .mm-live { order: 1; }
+.v2-days-list .is-live .mm-micro { color: var(--mm-text); }
+.v2-day-text {
+  font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh);
+  color: var(--mm-text-muted); text-wrap: pretty;
+}
+.v2-days-list .is-live .v2-day-text { color: var(--mm-text); }
+
+/* entrance: a short rise, one element after another */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-in { animation: v2-rise var(--mm-dur-slow) var(--mm-ease-out) both; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
+  @keyframes v2-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 900px) {
+  .v2-links { display: none; }
+  .v2-nav-in .mm-btn { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .v2-hero-main { padding-block: var(--mm-space-10) var(--mm-space-9); }
+  .v2-hero-ctas .mm-btn { flex: 1 1 100%; }
+  .v2-days-list { grid-template-columns: 1fr; border-top: 0; }
+  .v2-days-list li {
+    grid-template-columns: 64px 1fr; align-items: baseline;
+    padding: var(--mm-space-3) 0; border-top: 1px solid var(--mm-hair);
+  }
+}
