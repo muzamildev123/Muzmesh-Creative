@@ -71,6 +71,9 @@ img { display: block; max-width: 100%; }
 .v2-hero-lead { margin-top: var(--mm-space-6); }
 .v2-hero-ctas { margin-top: var(--mm-space-8); display: flex; flex-wrap: wrap; gap: var(--mm-space-3); }
 .v2-hero-proof { margin: var(--mm-space-5) 0 0; }
+.v2-hero-note { margin: var(--mm-space-3) 0 0; color: var(--mm-text-faint); }
+.v2-urgency { margin: var(--mm-space-3) 0 0; display: flex; align-items: center; gap: var(--mm-space-2); color: var(--mm-text-muted); }
+.v2-urgency .mm-live { flex: none; }
 /* the guarantees, right under the buttons */
 .v2-promises { list-style: none; margin: var(--mm-space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--mm-space-2) var(--mm-space-5); font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
 .v2-promises li { display: flex; align-items: center; gap: var(--mm-space-2); }
@@ -143,7 +146,7 @@ img { display: block; max-width: 100%; }
 }
 .v2-rcpt-note { margin: var(--mm-space-3) 0 0; font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
 
-/* the five days, along the bottom */
+/* the 3-step plan, along the bottom */
 .v2-days { padding-bottom: var(--mm-space-8); }
 .v2-days-h { margin: 0 0 var(--mm-space-4); }
 .v2-days-list {
@@ -151,13 +154,12 @@ img { display: block; max-width: 100%; }
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--mm-hair);
 }
+.v2-days-list.is-plan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .v2-days-list li {
   display: grid; gap: var(--mm-space-2); align-content: start;
   padding: var(--mm-space-4) var(--mm-space-4) 0 0;
 }
 .v2-days-list .mm-micro { display: inline-flex; align-items: center; gap: var(--mm-space-2); white-space: nowrap; }
-/* the live dot follows the label, so every day label starts on the same line */
-.v2-days-list .mm-live { order: 1; }
 .v2-days-list .is-live .mm-micro { color: var(--mm-text); }
 .v2-day-text {
   font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh);
@@ -191,7 +193,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 640px) {
   .v2-hero-main { padding-block: var(--mm-space-10) var(--mm-space-9); }
   .v2-hero-ctas .mm-btn { flex: 1 1 100%; }
-  .v2-days-list { grid-template-columns: 1fr; border-top: 0; }
+  .v2-days-list, .v2-days-list.is-plan { grid-template-columns: 1fr; border-top: 0; }
   .v2-days-list li {
     grid-template-columns: 64px 1fr; align-items: baseline;
     padding: var(--mm-space-3) 0; border-top: 1px solid var(--mm-hair);

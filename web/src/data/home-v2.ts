@@ -17,21 +17,35 @@ export const seoV2 = {
     'The 5-Day Launch Kit: logo, brand, website, the words and your first posts, designed by people. Live in 5 business days or your first month is free. {setup} to set up, {monthly} a month.',
 };
 
+// StoryBrand: the visitor is the hero with a problem (no time to do it all),
+// we are the guide with a plan (three steps), and one call to action.
+// Hormozi: the guarantees and real urgency sit right next to the button.
 export const heroV2 = {
   eyebrow: '5-Day Launch Kit · founding price',
   line1: 'Your business, launched',
   line2: 'in five days',
-  // The non-breaking spaces keep short phrases together on phones.
-  lead: 'Logo, brand, website, the words and your first posts, designed by people. You give us one call, we do the rest. {setup}\u00a0to\u00a0set\u00a0up, {monthly}\u00a0a\u00a0month.',
+  // The problem, then the guide. Non-breaking spaces keep short phrases together.
+  lead: 'No time to build a website, write the words and post every week? Give us one call. Your logo, brand, website and first posts, designed by people, go live in five\u00a0days. {setup}\u00a0to\u00a0set\u00a0up, {monthly}\u00a0a\u00a0month.',
+  // One call to action, the same label in the nav and the hero.
   primary: 'Book my launch call',
-  secondary: 'See our work',
-  secondaryHref: '/work',
+  primaryNote: '15-minute call, no prep needed.',
+  secondary: 'What’s in the kit',
+  secondaryHref: '#kit',
   // The guarantees under the buttons. Terms: docs/positioning.md section 3.
   promises: ['Live in 5 days or your first month is free', 'Cancel any time, keep everything'],
+  // Real urgency only: true numbers, set here by hand. No dates until we set
+  // launch weeks.
+  urgency: '6 launches a month · founding price for our first 10',
   // One true proof line under the buttons: a launched client and a real result.
   // Leave empty until we have one. Never invent it.
   proof: '',
-  daysLabel: 'The five days',
+  // The plan, from the visitor's side.
+  planLabel: 'How it works',
+  plan: [
+    { label: 'Step 1', text: 'Book a 15-minute call' },
+    { label: 'Step 2', text: 'We design, write and build it in 5 days' },
+    { label: 'Step 3', text: 'You launch, and we keep it running' },
+  ],
 };
 
 // The receipt beside the hero: the value stack. Every line is part of the real
