@@ -1,16 +1,10 @@
 ---
-// v2 homepage proof cards: up to three real, approved projects from Sanity.
-// A project shows only when "Show on the homepage" is on, "Not verified yet"
-// is off and it has at least one result, so nothing unverified can go live.
-// With no qualifying project the section renders nothing.
-import { getCollection } from 'astro:content';
-import { proofV2 as p } from '@/data/home-v2';
+// v2 homepage proof cards: up to three real, approved projects from the list
+// in src/data/home-v2.ts (not Sanity, for now). With an empty list the section
+// renders nothing, so no unverified work can go live.
+import { proofProjects, proofV2 as p } from '@/data/home-v2';
 
-const projects = (await getCollection('work'))
-  .filter((w) => w.data.featured && !w.data.placeholder && w.data.results.length > 0)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, p.max);
-
+const projects = proofProjects.slice(0, p.max);
 const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : '');
 ---
 
@@ -27,19 +21,24 @@ const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : 
 
       <ul class="v2-proof-grid">
         {projects.map((w) => {
-          const r = w.data.results[0];
+          const external = /^https?:/.test(w.href);
           return (
             <li class="v2-card">
-              <a class="v2-card-link" href={`/work/${w.id}`}>
+              <a
+                class="v2-card-link"
+                href={w.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener' : undefined}
+              >
                 <div class="mm-window v2-card-window">
                   <div class="mm-window-bar">
                     <i /><i /><i />
-                    {w.data.liveUrl && <span class="mm-data v2-card-url">{host(w.data.liveUrl)}</span>}
+                    {w.liveUrl && <span class="mm-data v2-card-url">{host(w.liveUrl)}</span>}
                   </div>
-                  {w.data.image ? (
+                  {w.image ? (
                     <img
-                      src={`${w.data.image}?w=880&h=550&fit=crop&auto=format`}
-                      alt={w.data.imageAlt ?? `${w.data.client} website`}
+                      src={w.image}
+                      alt={w.imageAlt ?? `${w.client} website`}
                       width="880"
                       height="550"
                       loading="lazy"
@@ -49,11 +48,11 @@ const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : 
                     <div class="v2-card-blank mm-dots" aria-hidden="true" />
                   )}
                 </div>
-                <span class="mm-micro v2-card-industry">{w.data.industry}</span>
-                <h3 class="mm-h4 v2-card-client">{w.data.client}</h3>
+                <span class="mm-micro v2-card-industry">{w.industry}</span>
+                <h3 class="mm-h4 v2-card-client">{w.client}</h3>
                 <p class="v2-card-result">
-                  <span class="mm-stat">{r.value}</span>
-                  <span class="v2-card-label">{r.label}</span>
+                  <span class="mm-stat">{w.result.value}</span>
+                  <span class="v2-card-label">{w.result.label}</span>
                 </p>
                 <span class="mm-link v2-card-more">{p.cardLink}</span>
               </a>

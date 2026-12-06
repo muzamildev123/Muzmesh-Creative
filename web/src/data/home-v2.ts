@@ -51,10 +51,21 @@ export const receipt = {
   note: 'Monthly starts the month after launch.',
 };
 
-// Proof cards: projects from Sanity (Projects) with "Show on the homepage" on,
-// "Not verified yet" off and at least one result. The section stays hidden
-// until at least one project qualifies. Never add a project, number or quote
-// here by hand.
+// Proof cards: kept here in code for now, not in Sanity. Add a project only
+// when it is finished, the client has said we can show it, and the result is
+// a real number. The section stays hidden while the list is empty.
+export type ProofProject = {
+  client: string;
+  industry: string;
+  result: { value: string; label: string };
+  href: string; // case study page, or the live site
+  liveUrl?: string; // shown in the window bar
+  image?: string; // path under web/public, e.g. /work/client.jpg (880×550)
+  imageAlt?: string;
+};
+
+export const proofProjects: ProofProject[] = [];
+
 export const proofV2 = {
   eyebrow: 'Proof',
   line1: 'Don’t take our word for it.',

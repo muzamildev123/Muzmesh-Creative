@@ -77,14 +77,6 @@ export const caseStudy = defineType({
       description: 'Lower numbers show first on /work and the homepage.',
       initialValue: 100,
     }),
-    defineField({
-      name: 'featured',
-      title: 'Show on the homepage',
-      type: 'boolean',
-      description:
-        'Shows this project as a proof card on the homepage. It only appears once "Not verified yet" is off and it has at least one result. Up to three show, lowest order first.',
-      initialValue: false,
-    }),
     defineField({ name: 'body', type: 'blockContent' }),
     placeholderField,
   ],
