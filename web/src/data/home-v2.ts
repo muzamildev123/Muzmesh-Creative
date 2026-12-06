@@ -81,6 +81,30 @@ export const receipt = {
   bonusSummary: '3 launch bonuses, social media kit free',
 };
 
+// The kit section: the real deliverables on the dotted workbench, each with
+// the worry it answers (Hormozi's problem list) and the result (StoryBrand's
+// success). Every tile shows our own brand, made the same way, never a client
+// or a made-up company. Keep in step with the receipt and positioning section 3.
+export const kitV2 = {
+  eyebrow: 'What’s in the kit',
+  line1: 'Every reason you haven’t launched yet,',
+  line2: 'handled',
+  intro: 'Every piece shown here is from our own launch, made the same way we’ll make yours.',
+  freeLabel: 'Free',
+  tiles: {
+    brand: { label: 'Logo and brand', worry: '“I’ll look amateur.”', answer: 'Look like a real company from day one.' },
+    website: { label: 'Website you can edit', worry: '“I can’t change it myself.”', answer: 'A fast website you can edit in minutes.', url: 'muzmeshcreative.com' },
+    words: { label: 'The words', worry: '“I don’t know what to write.”', answer: 'We write every word. You approve it.', draft: 'Homepage · draft 1', approved: 'Approved' },
+    social: { label: 'Social media kit', worry: '“Nobody will see it.”', answer: 'Profiles, banners and posts that look like one brand.', post: 'Launch', postLine1: 'We’re', postLine2: 'open' },
+    video: { label: 'Intro video', worry: '“People won’t get what we do.”', answer: 'A short video that explains it for you.', title1: 'Meet', title2: 'muzmesh' },
+    alerts: { label: 'Analytics, CRM and lead alerts', worry: '“Enquiries will get lost.”', answer: 'Every enquiry lands in one place and pings your phone.', alert: 'New enquiry', alertFrom: 'From your website · just now', parts: ['Analytics', 'CRM', 'Phone alerts'] },
+  },
+  bonusLabel: 'Launch bonuses',
+  bonuses: ['Social media kit', 'Launch-day post and email', '“Edit your site” video'],
+  bonusNote: 'Included with every launch.',
+  cta: 'Book my launch call',
+};
+
 // Proof cards: kept here in code for now, not in Sanity. Add a project only
 // when it is finished, the client has said we can show it, and the result is
 // a real number. The section stays hidden while the list is empty.
