@@ -231,6 +231,39 @@ img { display: block; max-width: 100%; }
 .v2-card-link:hover .v2-card-more { color: var(--mm-accent-text); }
 .v2-proof-all { margin-top: var(--mm-space-10); }
 
+/* ---------- one seam between every section after the hero ----------
+   Same spacing, no divider. The dotted workbench fades out at the bottom of
+   each section and back in at the top of the next, and a dashed thread drops
+   from the gap into the next section's label. */
+.v2-flow {
+  --v2-pt: clamp(96px, 11vw, 128px); --v2-pb: clamp(72px, 8vw, 96px);
+  position: relative; isolation: isolate; border-top: 0;
+  padding-top: var(--v2-pt); padding-bottom: var(--v2-pb);
+}
+.v2-flow::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(244, 244, 241, .08) 1px, transparent 1.2px); background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 220px, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 220px, #000 calc(100% - 220px), transparent);
+}
+.v2-thread {
+  display: block; width: 0; height: calc(var(--v2-pt) + 40px - var(--mm-space-4));
+  margin: calc(-1 * (var(--v2-pt) + 40px)) 0 var(--mm-space-4) 2px;
+  border-left: 1px dashed var(--mm-text-dim); transform-origin: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%); mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the dots settle in and the thread draws down as each section arrives */
+  .v2-flow.is-armed::before { opacity: 0; transition: opacity 1.2s var(--mm-ease-out); }
+  .v2-flow.is-armed.is-in::before { opacity: 1; }
+  .is-armed .v2-thread { transform: scaleY(0); }
+  .is-armed .v2-thread.is-in { transform: none; transition: transform 900ms var(--mm-ease-out); }
+}
+
+/* every section heading after the hero is one size, a step below h2, so the
+   hero stays the biggest moment and the content of each section leads */
+.v2-flow .mm-h2 { font-size: var(--mm-type-h3); line-height: var(--mm-type-h3-lh); letter-spacing: var(--mm-type-h3-ls); }
+
 /* ---------- the kit: real deliverables on the dotted workbench ---------- */
 .v2-kit .v2-wide, .v2-proof .v2-wide { width: min(var(--mm-content), 100%); }
 .v2-kit { padding-inline: max(var(--mm-gutter), env(safe-area-inset-left, 0px)) max(var(--mm-gutter), env(safe-area-inset-right, 0px)); }
@@ -329,7 +362,6 @@ img { display: block; max-width: 100%; }
 .v2-bonus-list svg { flex: none; width: 16px; height: 16px; }
 .v2-bonus-list path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .v2-bonus-note { margin: var(--mm-space-2) 0 0; color: var(--mm-text-faint); }
-.v2-kit-cta { margin-top: var(--mm-space-10); }
 
 @media (max-width: 900px) {
   .v2-kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -338,25 +370,14 @@ img { display: block; max-width: 100%; }
   .v2-kit-grid { grid-template-columns: minmax(0, 1fr); }
   .v2-tile.is-wide { grid-column: auto; }
   .v2-tile.is-wide .v2-tile-art { aspect-ratio: 4 / 3; height: auto; }
-  .v2-kit-cta { width: 100%; }
 }
 
 /* ---------- kit: the hero's light fades out onto the workbench ---------- */
-.v2-kit { position: relative; isolation: isolate; border-top: 0; }
-/* the dotted workbench under the light, fading out down the page */
-.v2-kit::after {
-  content: ''; position: absolute; inset: 0 0 auto; height: 560px; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(rgba(244, 244, 241, .1) 1px, transparent 1.2px); background-size: 24px 24px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 180px, transparent); mask-image: linear-gradient(to bottom, transparent, #000 180px, transparent);
-}
 .v2-tile-label { display: inline-flex; align-items: center; gap: var(--mm-space-2); }
 .v2-tick { flex: none; width: 12px; height: 12px; }
 .v2-tick path { fill: none; stroke: var(--mm-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* the dots grow in from the top as the section arrives */
-  .v2-kit.is-armed::after { opacity: 0; transform: translateY(-24px); transition: opacity 1.2s var(--mm-ease-out), transform 1.2s var(--mm-ease-out); }
-  .v2-kit.is-armed.is-in::after { opacity: 1; transform: none; }
 
   /* each tile rises in, one after another */
   .is-armed .v2-tile { opacity: 0; transform: translateY(24px); }
@@ -404,4 +425,254 @@ img { display: block; max-width: 100%; }
   .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(1) { animation-delay: 400ms; }
   .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(2) { animation-delay: 540ms; }
   .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(3) { animation-delay: 680ms; }
+}
+
+/* ---------- the launch week: what we do, and what you do ---------- */
+.v2-week {
+  padding-inline: max(var(--mm-gutter), env(safe-area-inset-left, 0px)) max(var(--mm-gutter), env(safe-area-inset-right, 0px));
+}
+.v2-week .v2-wide { width: min(var(--mm-content), 100%); }
+.v2-week-h { margin-top: var(--mm-space-6); max-width: none; }
+.v2-week-h .mm-dim { display: block; }
+.v2-week-grid {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto auto;
+  margin-top: var(--mm-space-10);
+}
+/* WE / YOU down the left, lined up with the two rows */
+.v2-week-rows { grid-column: 1; grid-row: 2 / span 2; display: grid; grid-template-rows: subgrid; }
+.v2-week-rows .mm-micro { padding-top: var(--mm-space-4); color: var(--mm-text-faint); }
+.v2-week-days {
+  grid-column: 2; grid-row: 1 / span 3; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: subgrid;
+}
+.v2-day { grid-row: span 3; display: grid; grid-template-rows: subgrid; min-width: 0; border-left: 1px solid var(--mm-hair); border-bottom: 1px solid var(--mm-hair); }
+.v2-day > * { padding-inline: var(--mm-space-4); }
+.v2-day-name { padding-bottom: var(--mm-space-3); color: var(--mm-text-muted); }
+.v2-day-we {
+  margin: 0; padding-top: var(--mm-space-4); padding-bottom: var(--mm-space-6); border-top: 1px solid var(--mm-border);
+  font-size: var(--mm-type-body); line-height: var(--mm-type-body-lh); color: var(--mm-text); text-wrap: pretty;
+}
+.v2-day-you {
+  margin: 0; padding-top: var(--mm-space-4); padding-bottom: var(--mm-space-5); border-top: 1px dashed var(--mm-border);
+  font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted);
+}
+.v2-day-you .v2-day-text { display: grid; justify-items: start; gap: var(--mm-space-2); }
+.v2-day-time { padding: 2px var(--mm-space-2); border-radius: var(--mm-radius-sm); color: var(--mm-text); box-shadow: inset 0 0 0 1px var(--mm-border); }
+.v2-day-none { color: var(--mm-text-dim); }
+.v2-day-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the day before the week is quieter; Friday ends on the live dot */
+.v2-day.is-before .v2-day-name, .v2-day.is-before .v2-day-we { color: var(--mm-text-faint); }
+.v2-day.is-live .v2-day-name { color: var(--mm-text); }
+.v2-day.is-live .v2-day-we { font-weight: 500; }
+.v2-day.is-live .mm-live { margin-right: var(--mm-space-2); vertical-align: middle; }
+.v2-week-note { margin: var(--mm-space-6) 0 0; color: var(--mm-text-faint); }
+
+@media (max-width: 900px) {
+  /* each day becomes a row: the day on the left, we and you on the right */
+  .v2-week-grid { display: block; }
+  .v2-week-rows { display: none; }
+  .v2-week-days { display: block; }
+  .v2-day {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: none; gap: var(--mm-space-2) 0;
+    padding: var(--mm-space-4) 0; border-left: 0; border-bottom: 0; border-top: 1px solid var(--mm-hair);
+  }
+  .v2-day > * { padding-inline: 0; }
+  .v2-day-name { grid-row: span 2; padding: 3px 0 0; }
+  .v2-day-we, .v2-day-you { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 0; border-top: 0; }
+  .v2-day-who { position: static; width: auto; height: auto; overflow: visible; clip-path: none; display: block; color: var(--mm-text-faint); }
+  .v2-day-you .v2-day-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--mm-space-2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the week fills in from left to right, then the minutes stamp on */
+  .is-armed .v2-day { opacity: 0; transform: translateY(12px); }
+  .is-armed .is-in .v2-day {
+    opacity: 1; transform: none;
+    transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out);
+    transition-delay: calc(var(--k, 0) * 110ms);
+  }
+  .is-armed .v2-day-time { opacity: 0; }
+  .is-armed .is-in .v2-day-time { animation: v2-stamp 420ms var(--mm-ease-out) both; animation-delay: calc(var(--k, 0) * 110ms + 700ms); }
+}
+
+/* ---------- guarantees: three promises, and what each costs us ---------- */
+.v2-guard {
+  padding-inline: max(var(--mm-gutter), env(safe-area-inset-left, 0px)) max(var(--mm-gutter), env(safe-area-inset-right, 0px));
+}
+.v2-guard .v2-wide { width: min(var(--mm-content), 100%); }
+.v2-guard-h { margin-top: var(--mm-space-6); max-width: none; }
+.v2-guard-h .mm-dim { display: block; }
+.v2-guard-grid {
+  list-style: none; margin: var(--mm-space-8) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mm-space-6);
+}
+/* a lifted card (its rows are shared, so the dashed lines line up across cards): lighter surface, a light line along the top edge, a shadow */
+.v2-guard-card {
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: var(--mm-space-4); min-width: 0;
+  padding: var(--mm-space-8); border-radius: var(--mm-radius-lg);
+  background: linear-gradient(180deg, var(--mm-c-raise-2), var(--mm-c-raise-1));
+  box-shadow: inset 0 1px 0 rgba(244, 244, 241, .16), inset 0 0 0 1px var(--mm-hair), 0 24px 48px rgba(0, 0, 0, .55);
+}
+.v2-guard-badge {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--mm-border);
+}
+.v2-guard-icon { width: 18px; height: 18px; }
+.v2-guard-icon :is(path, circle, rect) { fill: none; stroke: var(--mm-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.v2-guard-badge { margin-bottom: var(--mm-space-2); }
+/* the promise is the biggest thing in the card */
+.v2-guard-title {
+  margin: 0; font-size: clamp(26px, 2.2vw, 32px); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em;
+  color: var(--mm-text); text-wrap: balance;
+}
+.v2-guard-body { margin: 0; font-size: var(--mm-type-body-lg); line-height: var(--mm-type-body-lg-lh); color: var(--mm-text-muted); text-wrap: pretty; }
+/* one small line: what breaking it costs us */
+.v2-guard-cost {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--mm-space-4); margin: var(--mm-space-2) 0 0;
+  padding-top: var(--mm-space-4); border-top: 1px dashed var(--mm-border); color: var(--mm-text-faint);
+}
+.v2-guard-cost-value { color: var(--mm-text); white-space: nowrap; }
+
+.v2-guard-terms { margin-top: var(--mm-space-6); max-width: 680px; }
+.v2-guard-terms summary {
+  display: inline-flex; align-items: center; gap: var(--mm-space-2); cursor: pointer; list-style: none;
+  color: var(--mm-text-muted); padding: var(--mm-space-2) 0;
+}
+.v2-guard-terms summary::-webkit-details-marker { display: none; }
+.v2-guard-terms summary:hover { color: var(--mm-text); }
+.v2-guard-terms summary svg { width: 14px; height: 14px; transition: transform var(--mm-dur-fast) var(--mm-ease-out); }
+.v2-guard-terms summary path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.v2-guard-terms[open] summary svg { transform: rotate(180deg); }
+.v2-guard-terms ol { margin: var(--mm-space-3) 0 0; padding-left: 1.4em; display: grid; gap: var(--mm-space-2); color: var(--mm-text-muted); }
+.v2-guard-ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mm-space-3) var(--mm-space-6); margin-top: var(--mm-space-8); }
+.v2-guard-ask-note { margin: 0; color: var(--mm-text-faint); }
+
+@media (max-width: 900px) {
+  .v2-guard-grid { grid-template-columns: minmax(0, 1fr); gap: var(--mm-space-4); }
+  .v2-guard-card { padding: var(--mm-space-6); gap: var(--mm-space-3); }
+}
+@media (max-width: 640px) {
+  .v2-guard-cta { width: 100%; }
+  .v2-guard-ask-note { width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* each card rises in, then its shield ticks and the cost line appears */
+  .is-armed .v2-guard-card { opacity: 0; transform: translateY(24px); }
+  .is-armed .v2-guard-card.is-in {
+    opacity: 1; transform: none;
+    transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out);
+    transition-delay: calc(var(--k, 0) * 120ms);
+  }
+  /* then the moving part of its icon draws in: the clock hand, the arrow head, the open shackle */
+  .is-armed .v2-guard-draw { stroke-dasharray: 16; stroke-dashoffset: 16; }
+  .is-armed .is-in .v2-guard-draw { animation: v2-tick 480ms var(--mm-ease-out) both; animation-delay: calc(var(--k, 0) * 120ms + 450ms); }
+  .is-armed .v2-guard-cost-value { opacity: 0; transform: translateY(6px); }
+  .is-armed .is-in .v2-guard-cost-value { animation: v2-print 420ms var(--mm-ease-out) both; animation-delay: calc(var(--k, 0) * 120ms + 600ms); }
+}
+
+/* ---------- price: the two fees side by side, each with what it pays for ---------- */
+.v2-price {
+  padding-inline: max(var(--mm-gutter), env(safe-area-inset-left, 0px)) max(var(--mm-gutter), env(safe-area-inset-right, 0px));
+}
+.v2-price .v2-wide { width: min(var(--mm-content), 100%); }
+.v2-price-h { margin-top: var(--mm-space-6); max-width: none; }
+.v2-price-h .mm-dim { display: block; }
+/* a two-part bill: the setup part tears off along the perforation (stamped
+   paid once), the monthly part stays. Torn is the resting state, so without
+   JavaScript or with reduced motion it simply shows torn. */
+.v2-bill { --z: 7px; display: grid; gap: calc(var(--mm-space-6) + var(--z)); margin-top: var(--mm-space-8); }
+.v2-bill-part {
+  position: relative;
+  background: linear-gradient(180deg, var(--mm-c-raise-2), var(--mm-c-raise-1));
+  box-shadow: inset 0 1px 0 rgba(244, 244, 241, .16), inset 0 0 0 1px var(--mm-hair);
+}
+/* torn edges: a zigzag along the bottom of the setup part and the top of the monthly part */
+.v2-bill-part.is-once {
+  border-radius: var(--mm-radius-lg) var(--mm-radius-lg) 0 0; padding-bottom: var(--z);
+  transform: rotate(-0.7deg) translate(-4px, -6px); transform-origin: 100% 100%;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+}
+.v2-bill-part.is-monthly {
+  border-radius: 0 0 var(--mm-radius-lg) var(--mm-radius-lg); padding-top: var(--z);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+          mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+}
+/* the perforation and scissors show only while the bill is whole */
+.v2-bill-perf { display: none; }
+.v2-bill-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label figure" "note figure" "list list";
+  gap: var(--mm-space-2) var(--mm-space-6); align-items: end; padding: var(--mm-space-8);
+}
+.v2-bill-label { grid-area: label; display: flex; flex-wrap: wrap; align-items: center; gap: var(--mm-space-2) var(--mm-space-5); margin: 0; color: var(--mm-text-muted); }
+.v2-bill-ongoing { display: inline-flex; align-items: center; gap: var(--mm-space-2); color: var(--mm-text-faint); }
+.v2-bill-note { grid-area: note; margin: 0; color: var(--mm-text-muted); text-wrap: pretty; }
+.v2-bill-figure { grid-area: figure; display: flex; align-items: baseline; gap: var(--mm-space-3); margin: 0; color: var(--mm-text); }
+.v2-bill-unit { font-size: var(--mm-type-body-lg); color: var(--mm-text-muted); }
+.v2-bill-list {
+  grid-area: list; list-style: none; margin: var(--mm-space-5) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mm-space-3) var(--mm-space-8); max-width: 760px;
+}
+.v2-bill-list li, .v2-bill-promises li { display: grid; grid-template-columns: 16px 1fr; gap: var(--mm-space-3); align-items: start; }
+.v2-bill-list li { color: var(--mm-text); }
+:is(.v2-bill-list, .v2-bill-promises) svg { width: 16px; height: 16px; margin-top: 0.2em; }
+:is(.v2-bill-list, .v2-bill-promises) path { fill: none; stroke: var(--mm-text-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the rubber stamp on the torn-off part */
+.v2-bill-stamp {
+  position: absolute; right: var(--mm-space-8); bottom: calc(var(--mm-space-8) + var(--z));
+  padding: var(--mm-space-2) var(--mm-space-3); border: 1.5px solid currentColor; border-radius: 4px;
+  color: var(--mm-text-muted); transform: rotate(-8deg); pointer-events: none;
+}
+.v2-bill-out {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--mm-space-2) var(--mm-space-6); align-items: baseline;
+  margin: 0; padding: var(--mm-space-6) var(--mm-space-8); border-top: 1px dashed var(--mm-border); color: var(--mm-text-muted);
+}
+.v2-bill-out .mm-micro { color: var(--mm-text-faint); }
+
+/* whole: the two parts meet at a dashed perforation with scissors at the left */
+.is-armed .v2-bill:not(.is-torn) { gap: 0; }
+.is-armed .v2-bill:not(.is-torn) .v2-bill-part { -webkit-mask: none; mask: none; transform: none; }
+/* while whole, no hairline where the parts meet: only the dashed perforation */
+.is-armed .v2-bill:not(.is-torn) .is-once { box-shadow: inset 0 1px 0 rgba(244, 244, 241, .16), inset 1px 0 0 var(--mm-hair), inset -1px 0 0 var(--mm-hair); }
+.is-armed .v2-bill:not(.is-torn) .is-monthly { box-shadow: inset 1px 0 0 var(--mm-hair), inset -1px 0 0 var(--mm-hair), inset 0 -1px 0 var(--mm-hair); }
+.is-armed .v2-bill:not(.is-torn) .v2-bill-perf {
+  display: block; position: relative; height: 0; border-top: 1px dashed var(--mm-border); margin: 0 var(--mm-space-8);
+}
+.v2-bill-scissors { position: absolute; left: calc(-1 * var(--mm-space-6)); top: -10px; width: 20px; height: 20px; }
+.v2-bill-scissors :is(path, circle) { fill: none; stroke: var(--mm-text-muted); stroke-width: 1.4; stroke-linecap: round; }
+.is-armed .v2-bill:not(.is-torn) .v2-bill-stamp { opacity: 0; }
+
+/* the promises under the bill, in one quiet line */
+.v2-bill-promises {
+  list-style: none; margin: var(--mm-space-5) 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--mm-space-3) var(--mm-space-8); color: var(--mm-text-muted);
+}
+.v2-price-ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mm-space-3) var(--mm-space-6); margin-top: var(--mm-space-8); }
+.v2-price-ask-note { margin: 0; color: var(--mm-text-faint); }
+
+@media (max-width: 900px) {
+  .v2-bill-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "figure" "note" "list"; padding: var(--mm-space-6); }
+  .v2-bill-stamp { right: var(--mm-space-6); bottom: auto; top: var(--mm-space-6); }
+  .v2-bill-part.is-once { transform: rotate(-1deg) translate(-2px, -6px); }
+  .v2-bill-list { grid-template-columns: minmax(0, 1fr); }
+  .v2-bill-out { grid-template-columns: minmax(0, 1fr); padding: var(--mm-space-6); }
+  .is-armed .v2-bill:not(.is-torn) .v2-bill-perf { margin: 0 var(--mm-space-6); }
+  .v2-bill-promises { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .v2-price-cta { width: 100%; }
+  .v2-price-ask-note { width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the bill rises in whole; then the scissors cut along the perforation,
+     the setup part tears away and tilts, and gets stamped paid once */
+  .is-armed .v2-bill { opacity: 0; transform: translateY(24px); }
+  .is-armed .v2-bill.is-in { opacity: 1; transform: none; transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out), gap 700ms var(--mm-ease-out); }
+  .is-armed .v2-bill-part.is-once { transition: transform 700ms cubic-bezier(.3, 1.4, .5, 1); }
+  /* first the scissors run along the perforation */
+  .is-armed .v2-bill.is-cutting .v2-bill-scissors { left: calc(100% + 4px); transition: left 600ms cubic-bezier(.6, 0, .4, 1); }
+  .is-armed .v2-bill.is-torn .v2-bill-stamp { animation: v2-paid 380ms var(--mm-ease-out) both; animation-delay: 650ms; }
+  @keyframes v2-paid { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
 }

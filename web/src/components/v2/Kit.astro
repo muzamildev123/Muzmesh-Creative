@@ -6,17 +6,16 @@ import type { HomeContent } from '@/data/home';
 import { kitV2 as k } from '@/data/home-v2';
 
 interface Props {
-  c: HomeContent;
+  c?: HomeContent;
 }
-const { c } = Astro.props;
+// The booking button lives in the guarantee section that follows, so the
+// visitor sees the promise before the ask.
 const t = k.tiles;
-// Same booking link as the hero.
-const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
-const external = /^https?:/.test(booking);
 ---
 
-<section class="mm-section v2-kit" id="kit" data-kit aria-labelledby="v2-kit-h">
+<section class="mm-section v2-flow v2-kit" id="kit" data-kit aria-labelledby="v2-kit-h">
   <div class="mm-container v2-wide">
+    <i class="v2-thread" aria-hidden="true"></i>
     <div class="mm-split">
       <div>
         <span class="mm-label">{k.eyebrow}</span>
@@ -56,7 +55,7 @@ const external = /^https?:/.test(booking);
         <div class="v2-tile-art mm-dots">
           <div class="v2-art-draft" data-theme="paper">
             <span class="mm-micro">{t.words.draft}</span>
-            <p class="v2-art-draft-h"><span class="mm-dim">Your business, launched</span> in five days.</p>
+            <p class="v2-art-draft-h"><span class="mm-dim">Your business online</span> in 5 days.</p>
             <i class="v2-art-line" aria-hidden="true"></i><i class="v2-art-line is-short" aria-hidden="true"></i>
             <span class="v2-art-approved"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.words.approved}</span>
           </div>
@@ -124,17 +123,6 @@ const external = /^https?:/.test(booking);
       </li>
     </ul>
 
-    <a
-      class="mm-btn is-primary v2-kit-cta"
-      href={booking}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener' : undefined}
-      data-track="cta_click"
-      data-location="kit"
-    >
-      {k.cta}
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
-    </a>
   </div>
 </section>
 
@@ -156,6 +144,6 @@ const external = /^https?:/.test(booking);
       { rootMargin: '0px 0px -12% 0px', threshold: 0.15 },
     );
     io.observe(kit);
-    kit.querySelectorAll('.v2-tile').forEach((t) => io.observe(t));
+    kit.querySelectorAll('.v2-tile, .v2-thread').forEach((t) => io.observe(t));
   }
 </script>

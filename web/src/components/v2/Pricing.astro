@@ -1,0 +1,146 @@
+---
+// v2 homepage price section: a two-part bill. The setup part tears off along
+// the perforation and is stamped paid once; the monthly part stays. Then a
+// strip of the promises. Terms:
+// docs/positioning.md section 3.
+import type { HomeContent } from '@/data/home';
+import { pricingV2 as p } from '@/data/home-v2';
+import { rich } from '@/lib/home';
+
+interface Props {
+  c: HomeContent;
+  t: Record<string, string>;
+}
+const { c, t } = Astro.props;
+// Same booking link as the hero.
+const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
+const external = /^https?:/.test(booking);
+const [once, monthly] = p.plans;
+---
+
+<section class="mm-section v2-flow v2-price" id="pricing" data-price aria-labelledby="v2-price-h">
+  <div class="mm-container v2-wide">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class="mm-split">
+      <div>
+        <span class="mm-label">{p.eyebrow}</span>
+        <h2 class="mm-h2 v2-price-h" id="v2-price-h"><span class="mm-dim">{p.line1}</span> {p.line2}<span class="v2-stop">.</span></h2>
+      </div>
+      <p class="mm-lead">{p.intro}</p>
+    </div>
+
+    <div class="v2-bill" data-bill>
+      {once && (
+        <div class="v2-bill-part is-once" role="group" aria-label={once.label}>
+          <div class="v2-bill-row">
+            <p class="v2-bill-label"><span class="mm-micro">{once.label}</span></p>
+            <p class="v2-bill-figure">
+              <span class="mm-stat" set:html={rich(once.price, t)} />
+              <span class="v2-bill-unit">{once.unit}</span>
+            </p>
+            <p class="v2-bill-note">{once.note}</p>
+            <ul class="v2-bill-list">
+              {once.items.map((item) => (
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span class="mm-micro v2-bill-stamp">{p.stamp}</span>
+        </div>
+      )}
+      <div class="v2-bill-perf" aria-hidden="true">
+        <svg class="v2-bill-scissors" viewBox="0 0 20 20"><circle cx="5" cy="5.5" r="2.5" /><circle cx="5" cy="14.5" r="2.5" /><path d="M7.2 6.8 17 13.5M7.2 13.2 17 6.5" /></svg>
+      </div>
+      {monthly && (
+        <div class="v2-bill-part is-monthly" role="group" aria-label={monthly.label}>
+          <div class="v2-bill-row">
+            <p class="v2-bill-label">
+              <span class="mm-micro">{monthly.label}</span>
+              <span class="mm-micro v2-bill-ongoing"><i class="mm-live" aria-hidden="true"></i>{p.ongoing}</span>
+            </p>
+            <p class="v2-bill-figure">
+              <span class="mm-stat" set:html={rich(monthly.price, t)} />
+              <span class="v2-bill-unit">{monthly.unit}</span>
+            </p>
+            <p class="v2-bill-note">{monthly.note}</p>
+            <ul class="v2-bill-list">
+              {monthly.items.map((item) => (
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="v2-bill-out">
+            <span class="mm-micro">{p.notIncludedLabel}</span>
+            <span>{p.notIncluded}</span>
+          </p>
+        </div>
+      )}
+    </div>
+
+    <ul class="v2-bill-promises" aria-label="Our promise">
+      {p.promises.map((promise) => (
+        <li>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+          {promise}
+        </li>
+      ))}
+    </ul>
+
+    <div class="v2-price-ask">
+      <a
+        class="mm-btn is-primary v2-price-cta"
+        href={booking}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener' : undefined}
+        data-track="cta_click"
+        data-location="pricing"
+      >
+        {p.cta}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+      </a>
+      <p class="mm-small v2-price-ask-note">{p.ctaNote}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The bill rises in. Once the perforation is two thirds up the screen the
+  // scissors cut along it, then the setup part tears off. Without JavaScript or with reduced motion it
+  // shows already torn, so every word is there either way.
+  const price = document.querySelector<HTMLElement>('[data-price]');
+  const bill = price?.querySelector<HTMLElement>('[data-bill]');
+  if (price && bill && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    price.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.2 },
+    );
+    io.observe(price);
+    price.querySelectorAll('.v2-bill, .v2-thread').forEach((el) => io.observe(el));
+    const perf = bill.querySelector('.v2-bill-perf');
+    if (perf) {
+      const tear = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          tear.disconnect();
+          bill.classList.add('is-cutting');
+          setTimeout(() => bill.classList.add('is-torn'), 650);
+        },
+        { rootMargin: '0px 0px -35% 0px' },
+      );
+      tear.observe(perf);
+    }
+  }
+</script>
