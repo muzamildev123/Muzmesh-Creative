@@ -3,19 +3,16 @@
 // with the guarantees and real urgency under it, and the 3-step plan along the
 // bottom (StoryBrand + $100M Offers). The copper light curtain is drawn by
 // src/scripts/v2/curtain.js into #v2-curtain.
-import type { HomeContent } from '@/data/home';
 import { heroV2, receipt as r } from '@/data/home-v2';
 import { rich } from '@/lib/home';
 
 interface Props {
-  c: HomeContent;
+  booking: string;
   t: Record<string, string>;
 }
-const { c, t } = Astro.props;
+const { booking, t } = Astro.props;
 const h = heroV2;
 
-// Until /start exists, the call button goes to the booking link, then the launch brief.
-const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
 const external = /^https?:/.test(booking);
 const nav = [
   { label: 'Work', href: '/work' },

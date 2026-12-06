@@ -1,0 +1,51 @@
+---
+// v2 footer: the dashed thread that runs through every section comes down,
+// turns along the footer's hairline and ends in one orange dot. Then the
+// wordmark rises from behind that line, like a shutter closing the page.
+import { footerV2 as footer } from '@/data/home-v2';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="v2-footer" id="footer" data-footer-reveal>
+  <div class="mm-container">
+    <div class="v2-footer-lead">
+      <i class="v2-footer-thread" aria-hidden="true"></i>
+      <nav class="v2-footer-nav mm-ui" aria-label={footer.navigationLabel}>
+        {[footer.launchLinks, footer.siteLinks].map((links) => (
+          <ul class="v2-footer-links">
+            {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        ))}
+      </nav>
+
+      <div class="v2-footer-stage">
+        <div class="v2-footer-mark" role="img" aria-label={footer.wordmark}></div>
+      </div>
+      <i class="v2-footer-rule" aria-hidden="true"></i>
+    </div>
+
+    <div class="v2-footer-meta mm-small">
+      <p>&copy; {year} {footer.name}</p>
+      <ul class="v2-footer-links">
+        {footer.legalLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Without JavaScript or with reduced motion the footer shows finished.
+  const footer = document.querySelector<HTMLElement>('[data-footer-reveal]');
+
+  if (footer && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      footer.classList.add('is-in');
+      observer.disconnect();
+    }, { threshold: 0.35 });
+
+    footer.classList.add('is-armed');
+    observer.observe(footer);
+  }
+</script>

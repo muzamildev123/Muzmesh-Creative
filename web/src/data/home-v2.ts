@@ -220,6 +220,95 @@ export const pricingV2 = {
   ctaNote: 'Ask us anything about the price.',
 };
 
+export const faqV2 = {
+  eyebrow: 'FAQ',
+  line1: 'What should I know',
+  line2: 'before I book?',
+  items: [
+    {
+      question: 'Do I need to write anything before we start?',
+      answer: 'We write your website copy and first posts. Tell us about your business on the call, fill in a short form, and approve the draft.',
+    },
+    {
+      question: 'When do the five working days start?',
+      answer: 'Once you’ve paid and sent us the short form. If we’re late, your first month is free.',
+    },
+    {
+      question: 'Can I edit the website myself?',
+      answer: 'Yes. You can edit it yourself, and we’ll give you a short video showing you how.',
+    },
+    {
+      question: 'Are the domain and hosting included?',
+      answer: 'You pay for your domain and hosting separately through your own accounts. The accounts stay yours.',
+      open: true,
+    },
+    {
+      question: 'Can I add an online shop or more pages?',
+      answer: 'Yes. We quote those separately from the Launch Kit.',
+    },
+    {
+      question: 'What do I keep if I cancel?',
+      answer: 'Give us 30 days’ notice and keep your website, logo and the words we wrote for you.',
+    },
+  ],
+};
+
+export const finalCtaV2 = {
+  eyebrow: 'Booking',
+  line1: 'Ready to talk?',
+  line2: 'Book a 15-minute call.',
+  intro: 'Tell us about your business, what you have, and when you’d like to launch.',
+  note: 'Nothing to prepare.',
+  calendar: {
+    title: 'Pick a date and time',
+    preview: 'Local preview with sample times',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    times: 'Pick a time',
+    timeZoneLabel: 'Your time zone',
+    details: 'Your details',
+    name: 'Name',
+    email: 'Email address',
+    confirm: 'Confirm preview booking',
+    confirmed: 'Your preview is complete',
+    confirmationNote: 'This was a preview. No calendar invite was sent.',
+    restart: 'Pick another time',
+    direct: 'Open booking on Cal.com',
+    loading: 'Checking available times…',
+    noTimes: 'No times are available this month.',
+    loadError: 'We couldn’t load the available times.',
+    reload: 'Refresh times',
+    book: 'Confirm booking',
+    booking: 'Confirming your call…',
+    missingDetails: 'Enter your name and email address.',
+    bookError: 'This time could not be booked. Refresh the available times or use Cal.com below.',
+    unverified: 'We couldn’t confirm the result. Check your inbox before submitting another booking.',
+    booked: 'Your call is booked',
+    bookedNote: 'Check your email for the calendar invite.',
+    pending: 'Your request is in',
+    pendingNote: 'Check your email for an update on your booking.',
+  },
+};
+
+export const footerV2 = {
+  name: 'MuzMesh Creative',
+  wordmark: 'muzmesh',
+  navigationLabel: 'Footer',
+  launchLinks: [
+    { label: 'What’s included', href: '#kit' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'FAQ', href: '#faq' },
+  ],
+  siteLinks: [
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/contact' },
+  ],
+  legalLinks: [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' },
+  ],
+};
+
 // Proof cards: kept here in code for now, not in Sanity. Add a project only
 // when it is finished, the client has said we can show it, and the result is
 // a real number. The section stays hidden while the list is empty.

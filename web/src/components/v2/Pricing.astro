@@ -3,17 +3,14 @@
 // the perforation and is stamped paid once; the monthly part stays. Then a
 // strip of the promises. Terms:
 // docs/positioning.md section 3.
-import type { HomeContent } from '@/data/home';
 import { pricingV2 as p } from '@/data/home-v2';
 import { rich } from '@/lib/home';
 
 interface Props {
-  c: HomeContent;
+  booking: string;
   t: Record<string, string>;
 }
-const { c, t } = Astro.props;
-// Same booking link as the hero.
-const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
+const { booking, t } = Astro.props;
 const external = /^https?:/.test(booking);
 const [once, monthly] = p.plans;
 ---

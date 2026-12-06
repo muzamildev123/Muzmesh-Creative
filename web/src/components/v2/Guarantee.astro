@@ -1,17 +1,14 @@
 ---
 // v2 homepage guarantee section: three promises, each with what happens if we
 // break it and what that costs us (risk reversal). Terms: docs/positioning.md section 3.
-import type { HomeContent } from '@/data/home';
 import { guaranteeV2 as g } from '@/data/home-v2';
 import { rich } from '@/lib/home';
 
 interface Props {
-  c: HomeContent;
+  booking: string;
   t: Record<string, string>;
 }
-const { c, t } = Astro.props;
-// Same booking link as the hero.
-const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
+const { booking, t } = Astro.props;
 const external = /^https?:/.test(booking);
 ---
 
