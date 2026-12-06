@@ -139,11 +139,14 @@ const nav = [
   <div class="v2-days v2-in" style="--d:5">
     <div class="mm-container">
       <h2 class="mm-label is-quiet v2-days-h">{h.planLabel}</h2>
-      <ol class="v2-days-list is-plan">
+      <ol class="v2-plan">
         {h.plan.map((step, i) => (
-          <li class={i === h.plan.length - 1 ? 'is-live' : undefined}>
-            <span class="mm-micro">{step.label}</span>
-            <span class="v2-day-text">{step.text}</span>
+          <li>
+            <div class="v2-plan-head">
+              <span class="mm-micro v2-plan-num"><span class="v2-sr">Step </span>{step.label}</span>
+              {i < h.plan.length - 1 ? <i class="v2-plan-line" aria-hidden="true" /> : <i class="mm-live" aria-hidden="true" />}
+            </div>
+            <span class="v2-plan-text">{step.text}</span>
           </li>
         ))}
       </ol>

@@ -42,9 +42,9 @@ export const heroV2 = {
   // The plan, from the visitor's side.
   planLabel: 'How it works',
   plan: [
-    { label: 'Step 1', text: 'Book a 15-minute call' },
-    { label: 'Step 2', text: 'We design, write and build it in 5 days' },
-    { label: 'Step 3', text: 'You launch, and we keep it running' },
+    { label: '01', text: 'Book a 15-minute call' },
+    { label: '02', text: 'We design, write and build it in 5\u00a0days' },
+    { label: '03', text: 'You launch, and we keep it running' },
   ],
 };
 
