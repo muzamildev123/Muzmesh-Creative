@@ -36,10 +36,14 @@ img { display: block; max-width: 100%; }
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
     radial-gradient(60% 55% at 28% 46%, rgba(0, 0, 0, .9), rgba(0, 0, 0, .55) 55%, transparent 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, .85), transparent 28%);
+    linear-gradient(180deg, rgba(0, 0, 0, .85), transparent 28%),
+    /* one long eased fade to black at the bottom edge, so the kit starts with no line */
+    linear-gradient(0deg, #000, rgba(0, 0, 0, .96) 40px, rgba(0, 0, 0, .86) 110px, rgba(0, 0, 0, .66) 190px, rgba(0, 0, 0, .4) 270px, rgba(0, 0, 0, .16) 350px, transparent 420px);
 }
 .v2-grain {
   position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  /* fades out with the light, so the hero's black matches the kit's black */
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 300px); mask-image: linear-gradient(to top, transparent, #000 300px);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -156,8 +160,6 @@ img { display: block; max-width: 100%; }
 /* the 3-step plan, along the bottom: numbers joined by a line and arrow */
 .v2-days {
   padding: var(--mm-space-8) 0 var(--mm-space-10);
-  /* a dark fade so the steps stay readable over the brightest light */
-  background: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, .45) 60%, transparent);
 }
 .v2-days-h { margin: 0 0 var(--mm-space-5); }
 .v2-plan {
@@ -337,4 +339,69 @@ img { display: block; max-width: 100%; }
   .v2-tile.is-wide { grid-column: auto; }
   .v2-tile.is-wide .v2-tile-art { aspect-ratio: 4 / 3; height: auto; }
   .v2-kit-cta { width: 100%; }
+}
+
+/* ---------- kit: the hero's light fades out onto the workbench ---------- */
+.v2-kit { position: relative; isolation: isolate; border-top: 0; }
+/* the dotted workbench under the light, fading out down the page */
+.v2-kit::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: 560px; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(244, 244, 241, .1) 1px, transparent 1.2px); background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 180px, transparent); mask-image: linear-gradient(to bottom, transparent, #000 180px, transparent);
+}
+.v2-tile-label { display: inline-flex; align-items: center; gap: var(--mm-space-2); }
+.v2-tick { flex: none; width: 12px; height: 12px; }
+.v2-tick path { fill: none; stroke: var(--mm-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the dots grow in from the top as the section arrives */
+  .v2-kit.is-armed::after { opacity: 0; transform: translateY(-24px); transition: opacity 1.2s var(--mm-ease-out), transform 1.2s var(--mm-ease-out); }
+  .v2-kit.is-armed.is-in::after { opacity: 1; transform: none; }
+
+  /* each tile rises in, one after another */
+  .is-armed .v2-tile { opacity: 0; transform: translateY(24px); }
+  .is-armed .v2-tile.is-in {
+    opacity: 1; transform: none;
+    transition: opacity var(--mm-dur-slow) var(--mm-ease-out), transform var(--mm-dur-slow) var(--mm-ease-out);
+    transition-delay: calc(var(--k, 0) % 3 * 90ms);
+  }
+  /* the label prints its tick, like a receipt line */
+  .is-armed .v2-tick path { stroke-dasharray: 16; stroke-dashoffset: 16; }
+  .is-armed .is-in .v2-tick path { animation: v2-tick 360ms var(--mm-ease-out) both; animation-delay: calc(var(--k, 0) % 3 * 90ms + 450ms); }
+
+  /* then one small moment per tile */
+  .is-armed .v2-art-swatches i { transform: scale(0); }
+  .is-armed .is-in .v2-art-swatches i { animation: v2-pop 360ms var(--mm-ease-out) both; }
+  .is-armed .is-in .v2-art-swatches i:nth-child(1) { animation-delay: 500ms; }
+  .is-armed .is-in .v2-art-swatches i:nth-child(2) { animation-delay: 580ms; }
+  .is-armed .is-in .v2-art-swatches i:nth-child(3) { animation-delay: 660ms; }
+  .is-armed .is-in .v2-art-swatches i:nth-child(4) { animation-delay: 740ms; }
+  @keyframes v2-pop { from { transform: scale(0); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+
+  .is-armed .v2-art-site { transform: translateY(40px); }
+  .is-armed .is-in .v2-art-site { transform: none; transition: transform 900ms var(--mm-ease-out) 250ms; }
+
+  .is-armed .v2-art-approved { opacity: 0; transform: scale(1.3); }
+  .is-armed .is-in .v2-art-approved { animation: v2-stamp 420ms var(--mm-ease-out) both; animation-delay: 750ms; }
+  @keyframes v2-stamp { from { opacity: 0; transform: scale(1.3); } to { opacity: 1; transform: none; } }
+
+  .is-armed .v2-art-post { transform: translateY(30px) rotate(-9deg); }
+  .is-armed .is-in .v2-art-post { transform: rotate(-2deg); transition: transform 800ms var(--mm-ease-out) 300ms; }
+
+  .is-armed .v2-art-video { opacity: 0; transform: scale(.96); }
+  .is-armed .is-in .v2-art-video { opacity: 1; transform: none; transition: opacity 800ms var(--mm-ease-out) 350ms, transform 800ms var(--mm-ease-out) 350ms; }
+
+  .is-armed .v2-art-alert { opacity: 0; transform: translateX(28px); }
+  .is-armed .is-in .v2-art-alert { opacity: 1; transform: none; transition: opacity 600ms var(--mm-ease-out) 400ms, transform 600ms var(--mm-ease-out) 400ms; }
+
+  /* the FREE tags stamp on last */
+  .is-armed .v2-free { opacity: 0; }
+  .is-armed .is-in .v2-free { animation: v2-stamp 420ms var(--mm-ease-out) both; animation-delay: 1000ms; }
+
+  /* the bonus lines print in order */
+  .is-armed .v2-bonus-list li { opacity: 0; }
+  .is-armed .v2-bonus.is-in .v2-bonus-list li { animation: v2-print 320ms var(--mm-ease-out) both; }
+  .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(1) { animation-delay: 400ms; }
+  .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(2) { animation-delay: 540ms; }
+  .is-armed .v2-bonus.is-in .v2-bonus-list li:nth-child(3) { animation-delay: 680ms; }
 }
