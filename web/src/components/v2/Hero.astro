@@ -3,7 +3,7 @@
 // and the five days along the bottom. The copper light curtain is drawn by
 // src/scripts/v2/curtain.js into #v2-curtain.
 import type { HomeContent } from '@/data/home';
-import { heroV2 } from '@/data/home-v2';
+import { heroV2, brandSheet as k } from '@/data/home-v2';
 import { rich } from '@/lib/home';
 
 interface Props {
@@ -45,7 +45,8 @@ const nav = [
   </header>
 
   <div class="v2-hero-main">
-    <div class="mm-container">
+    <div class="mm-container v2-hero-grid">
+      <div class="v2-hero-copy">
       <span class="mm-label v2-in" style="--d:0">{h.eyebrow}</span>
       <h1 class="mm-display v2-hero-h v2-in" id="v2-hero-h" style="--d:1">
         <span class="mm-dim">{h.line1}</span> {h.line2}<span class="v2-stop">.</span>
@@ -66,6 +67,51 @@ const nav = [
         <a class="mm-btn is-ghost" href={h.secondaryHref} data-track="cta_click" data-location="hero-work">{h.secondary}</a>
       </div>
       {h.proof && <p class="mm-small v2-hero-proof v2-in" style="--d:4" set:html={rich(h.proof, t)} />}
+      </div>
+
+      <!-- The brand sheet: our own kit, as a launch pass on paper. -->
+      <figure class="v2-sheet-wrap v2-in" style="--d:3" aria-label="Example brand kit: the MuzMesh brand">
+        <div class="v2-sheet" data-theme="paper">
+          <div class="v2-sheet-strip">
+            <span class="mm-micro">{k.title}</span>
+            <span class="mm-micro">{k.day}</span>
+          </div>
+          <div class="v2-sheet-body">
+            <div class="v2-sheet-row">
+              <span class="mm-micro">Logo</span>
+              <img class="v2-sheet-logo" src="/brand/muzmesh-wordmark.svg" alt={k.owner} width="190" height="32" />
+            </div>
+            <div class="v2-sheet-row">
+              <span class="mm-micro">Colour</span>
+              <ul class="v2-swatches">
+                {k.colours.map((s, i) => (
+                  <li style={`--sw: var(${s.token}); --i:${i}`}>
+                    <i aria-hidden="true" />
+                    <span class="v2-sw-name">{s.name}</span>
+                    <span class="mm-data">{s.hex}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="v2-sheet-row">
+              <span class="mm-micro">Type</span>
+              <ul class="v2-type">
+                {k.type.map((f) => (
+                  <li>
+                    {f.mono ? <span class="mm-label v2-type-label" aria-hidden="true">{f.sample}</span> : <span class="v2-type-sample" aria-hidden="true">{f.sample}</span>}
+                    <span class="v2-type-name">{f.name}</span>
+                    <span class="v2-type-use">{f.use}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div class="v2-sheet-foot">
+            <span class="mm-micro">{k.from} <span aria-hidden="true">→</span><span class="v2-sr">to</span> {k.to}</span>
+            <span class="v2-sheet-price"><b class="mm-num">{t.setup}</b><span class="mm-micro">{k.days}</span></span>
+          </div>
+        </div>
+      </figure>
     </div>
   </div>
 

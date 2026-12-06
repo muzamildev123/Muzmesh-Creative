@@ -21,3 +21,24 @@ export const heroV2 = {
   proof: '',
   daysLabel: 'The five days',
 };
+
+// The brand sheet beside the hero: our own kit (Brand v2), shown as the kind of
+// kit a founder gets on day 1. Every value here is our real brand, not a sample.
+export const brandSheet = {
+  title: 'Brand kit',
+  day: 'Day 1',
+  owner: 'muzmesh',
+  colours: [
+    { name: 'Black', hex: '#000000', token: '--mm-c-black' },
+    { name: 'Bone', hex: '#F4F4F1', token: '--mm-c-bone' },
+    { name: 'Signal', hex: '#F2580F', token: '--mm-c-signal' },
+    { name: 'Ash', hex: '#77777C', token: '--mm-c-ash' },
+  ],
+  type: [
+    { sample: 'Aa', name: 'Inter Tight', use: 'Headlines and text', mono: false },
+    { sample: 'Live in 5 days', name: 'JetBrains Mono', use: 'Labels and data', mono: true },
+  ],
+  from: 'Idea',
+  to: 'Live',
+  days: '5 days',
+};
