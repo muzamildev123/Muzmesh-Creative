@@ -7,12 +7,19 @@
 // The five days come from the FAQ answer "Is it really 5 days?", so they are
 // edited in one place.
 
+// Audience: all businesses (decided 6 Dec 2026). One offer, the Launch Kit.
+export const seoV2 = {
+  title: 'MuzMesh Creative · Your business, launched in five days',
+  description:
+    'The Launch Kit: logo, brand, website and launch assets for your business, designed by people and live in five business days. {setup} to set up, {monthly} a month.',
+};
+
 export const heroV2 = {
-  eyebrow: 'AI Starter Kit · live in 5 days',
-  line1: 'Launch your AI startup',
+  eyebrow: 'Launch Kit · live in 5 days',
+  line1: 'Your business, launched',
   line2: 'in five days',
   // The non-breaking spaces keep "$200 a month" and "to set up" together on phones.
-  lead: 'Logo, brand, landing page and launch kit, designed by people. {setup} to set up, {monthly} a month.',
+  lead: 'Logo, brand, website and launch kit, designed by people. {setup} to set up, {monthly} a month.',
   primary: 'Book my launch call',
   secondary: 'See our work',
   secondaryHref: '/work',
