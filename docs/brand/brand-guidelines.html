@@ -1580,7 +1580,7 @@ Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 
 1. Background is pure black `#000000` (Launch theme). Documents, proposals and invoices use the light Paper theme `#F3F0E8`.
 2. Text on black is bone `#F4F4F1`, never pure white. Text on paper is ink `#1D1D1F`.
-3. There is exactly one accent colour: signal orange `#F2580F`. Use it for the one primary button per view, the small square before a label, a live dot, a focus ring or a single full stop. Never as a large background, never on body text, never as a gradient on text.
+3. There is exactly one accent colour: signal orange `#F2580F`. Use it for the one primary button per view, the small square before a label, a live dot, a focus ring or a single full stop. Never as a large background (the one approved exception is the orange sign-off footer in section 7), never on body text, never as a gradient on text.
 4. Text and icons on an orange fill are always `#0E0E10` (dark), never white.
 5. One typeface for all text: **Inter Tight** (400, 500, 600, 700). **JetBrains Mono** (400, 500) only for UPPERCASE labels, data, numbers in tables and timestamps. No other fonts.
 6. Headlines are two-tone: the setup in a dim grey, the payoff in full bone. Example: Every AI startup looks the same. Yours won’t.
@@ -1796,6 +1796,9 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Copper light curtain:** soft vertical copper streaks rising from the bottom. Hero sections and campaign covers only, never on every section.
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
+- **Orange sign-off footer** (approved Dec 2026): the one place a large orange area is allowed, at the very end of a website. The page's dashed thread comes down, turns along the line under the giant wordmark and ends in a small orange dot. The wordmark rises from behind that line, then the dot floods the whole footer signal orange `#F2580F`, growing as a circle from the dot. On the orange, all text, lines and the wordmark are `#0E0E10` (use `muzmesh-wordmark.svg`, never the bone file); lines at 55% opacity. With reduced motion or no JavaScript the footer is simply orange. One per page, websites only: never on social posts, decks, documents or any other section. Reference: the v2 homepage footer (`web/src/components/v2/Footer.astro`).
+
+New variations like this start as clearly labelled experiments. Once approved they are added to this list, and then they are part of the brand.
 
 ## 8. Imagery
 
