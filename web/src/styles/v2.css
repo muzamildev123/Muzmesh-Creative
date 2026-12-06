@@ -71,9 +71,8 @@ img { display: block; max-width: 100%; }
 .v2-hero-lead { margin-top: var(--mm-space-6); }
 .v2-hero-ctas { margin-top: var(--mm-space-8); display: flex; flex-wrap: wrap; gap: var(--mm-space-3); }
 .v2-hero-proof { margin: var(--mm-space-5) 0 0; }
-.v2-hero-note { margin: var(--mm-space-3) 0 0; color: var(--mm-text-faint); }
-.v2-urgency { margin: var(--mm-space-3) 0 0; display: flex; align-items: center; gap: var(--mm-space-2); color: var(--mm-text-muted); }
-.v2-urgency .mm-live { flex: none; }
+.v2-urgency { margin: var(--mm-space-3) 0 0; display: flex; align-items: flex-start; gap: var(--mm-space-2); color: var(--mm-text-muted); }
+.v2-urgency .mm-live { flex: none; margin-top: calc((var(--mm-type-small-lh) * 1em - 6px) / 2); }
 /* the guarantees, right under the buttons */
 .v2-promises { list-style: none; margin: var(--mm-space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--mm-space-2) var(--mm-space-5); font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh); color: var(--mm-text-muted); }
 .v2-promises li { display: flex; align-items: center; gap: var(--mm-space-2); }
@@ -121,6 +120,14 @@ img { display: block; max-width: 100%; }
 .v2-rcpt-group { margin: 0; padding: var(--mm-space-3) 0 var(--mm-space-1); border-top: 1px dashed var(--mm-border); color: var(--mm-text-faint); }
 .v2-rcpt-items { list-style: none; margin: 0; padding: 0 0 var(--mm-space-2); }
 .v2-rcpt-items.is-bonus { border-bottom: 1px dashed var(--mm-border); }
+/* phones only: the bonuses as one line */
+.v2-rcpt-bonus-sum {
+  display: none; justify-content: space-between; align-items: center; gap: var(--mm-space-4);
+  margin: 0; padding: var(--mm-space-3) 0; border-top: 1px dashed var(--mm-border);
+  font-size: var(--mm-type-small); line-height: var(--mm-type-small-lh);
+}
+.v2-rcpt-bonus-sum svg { flex: none; width: 16px; height: 16px; }
+.v2-rcpt-bonus-sum path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .v2-rcpt-free { flex: none; padding: 2px var(--mm-space-2); border: 1px solid var(--mm-text); border-radius: var(--mm-radius-sm); }
 .v2-rcpt-items li {
   display: flex; justify-content: space-between; align-items: center; gap: var(--mm-space-4);
@@ -193,6 +200,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 640px) {
   .v2-hero-main { padding-block: var(--mm-space-10) var(--mm-space-9); }
   .v2-hero-ctas .mm-btn { flex: 1 1 100%; }
+  .v2-rcpt-bonus-h, .v2-rcpt-items.is-bonus { display: none; }
+  .v2-rcpt-bonus-sum { display: flex; }
   .v2-days-list, .v2-days-list.is-plan { grid-template-columns: 1fr; border-top: 0; }
   .v2-days-list li {
     grid-template-columns: 64px 1fr; align-items: baseline;

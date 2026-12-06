@@ -21,21 +21,21 @@ export const seoV2 = {
 // we are the guide with a plan (three steps), and one call to action.
 // Hormozi: the guarantees and real urgency sit right next to the button.
 export const heroV2 = {
-  eyebrow: '5-Day Launch Kit · founding price',
+  eyebrow: '5-Day Launch Kit',
   line1: 'Your business, launched',
   line2: 'in five days',
-  // The problem, then the guide. Non-breaking spaces keep short phrases together.
-  lead: 'No time to build a website, write the words and post every week? Give us one call. Your logo, brand, website and first posts, designed by people, go live in five\u00a0days. {setup}\u00a0to\u00a0set\u00a0up, {monthly}\u00a0a\u00a0month.',
+  // The problem, then the guide; the receipt lists the parts. Non-breaking
+  // spaces keep short phrases together.
+  lead: 'No time to build a website, write the words and post? Give us one call and we do the rest, designed by people. {setup}\u00a0to\u00a0set\u00a0up, {monthly}\u00a0a\u00a0month.',
   // One call to action, the same label in the nav and the hero.
   primary: 'Book my launch call',
-  primaryNote: '15-minute call, no prep needed.',
   secondary: 'What’s in the kit',
   secondaryHref: '#kit',
   // The guarantees under the buttons. Terms: docs/positioning.md section 3.
   promises: ['Live in 5 days or your first month is free', 'Cancel any time, keep everything'],
   // Real urgency only: true numbers, set here by hand. No dates until we set
   // launch weeks.
-  urgency: '6 launches a month · founding price for our first 10',
+  urgency: '15-minute call, no prep needed · 6 launches a month · founding price for our first 10',
   // One true proof line under the buttons: a launched client and a real result.
   // Leave empty until we have one. Never invent it.
   proof: '',
@@ -76,7 +76,9 @@ export const receipt = {
   ready: '5 days',
   guaranteeLabel: 'Guarantee',
   guarantee: 'Live in 5 days, or your first month is free.',
-  note: 'Founding price for our first 10 launches. Monthly starts after launch; cancel any time.',
+  note: 'Monthly starts after launch; cancel any time.',
+  // On phones the bonuses fold into this one line to keep the receipt short.
+  bonusSummary: '3 launch bonuses, social media kit free',
 };
 
 // Proof cards: kept here in code for now, not in Sanity. Add a project only

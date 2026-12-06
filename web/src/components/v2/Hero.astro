@@ -73,7 +73,6 @@ const nav = [
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9.5M3.5 8 8 12.5 12.5 8" /></svg>
         </a>
       </div>
-      <p class="mm-small v2-hero-note v2-in" style="--d:4">{h.primaryNote}</p>
       <ul class="v2-promises v2-in" style="--d:4" aria-label="Our guarantees">
         {h.promises.map((p) => (
           <li>
@@ -104,7 +103,11 @@ const nav = [
                 </li>
               ))}
             </ul>
-            <p class="mm-micro v2-rcpt-group">{r.bonusLabel}</p>
+            <p class="mm-micro v2-rcpt-group v2-rcpt-bonus-h">{r.bonusLabel}</p>
+            <p class="v2-rcpt-bonus-sum">
+              <span>{r.bonusSummary}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>
+            </p>
             <ul class="v2-rcpt-items is-bonus">
               {r.bonuses.map((b, i) => (
                 <li style={`--i:${r.items.length + i}`}>
