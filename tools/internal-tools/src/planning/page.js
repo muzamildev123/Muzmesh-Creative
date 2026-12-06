@@ -3,7 +3,7 @@ import '@fontsource-variable/jetbrains-mono'
 import './planning.css'
 import { demo, supabase } from '../workspace'
 import { readPlanning, changePlanning, demoPeople } from './storage'
-import { hasPlanningEditAccess, planningEditor, startPlanningEditing } from './access'
+import { hasPlanningEditAccess, planningEditor } from './access'
 
 /* UI from the MuzMesh Goals & Tasks reference. The workspace owns its storage. */
 let TEAM = demo ? demoPeople : {};
@@ -767,7 +767,7 @@ function render() {
 const lockedControls = new Set();
 function lockEditingControls() {
   const wrap = $('.wrap');
-  const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter, #openPlanningAccess';
+  const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter';
   for (const control of wrap.querySelectorAll('button, select, input')) {
     if (!control.disabled && !control.matches(viewControls)) {
       lockedControls.add(control);
@@ -1523,51 +1523,10 @@ $('#gForm').addEventListener('submit', async (e) => {
   finally { $('#gSave').disabled = false; $('#gNote').textContent = 'Saves in this workspace.'; }
 });
 
-/* ---------- team access ---------- */
+/* ---------- team mode exit ---------- */
 function configurePlanningAccess() {
-  const open = $('#openPlanningAccess');
   const lock = $('#lockPlanningAccess');
-  const dialog = $('#planningAccessDialog');
-  const form = $('#planningAccessForm');
-  const code = $('#planningAccessCode');
-  const error = $('#planningAccessError');
-  const cancel = $('#cancelPlanningAccess');
-  const submit = form.querySelector('[type=submit]');
-  open.hidden = teamMode;
   lock.hidden = !teamMode;
-
-  function reloadBoard() {
-    const url = new URL(location.href);
-    url.searchParams.set('view', state.view);
-    location.replace(url);
-  }
-
-  open.onclick = () => {
-    form.reset();
-    error.hidden = true;
-    dialog.showModal();
-  };
-  cancel.onclick = () => dialog.close();
-  dialog.addEventListener('cancel', (event) => { if (submit.disabled) event.preventDefault(); });
-  dialog.addEventListener('close', () => form.reset());
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    error.hidden = true;
-    submit.disabled = cancel.disabled = code.disabled = true;
-    try {
-      await startPlanningEditing(code.value.trim());
-      reloadBoard();
-    } catch (failure) {
-      error.textContent = failure.status === 429
-        ? 'Too many attempts. Try again in a minute.'
-        : 'Could not open team access. Check the team edit code and try again.';
-      error.hidden = false;
-      submit.disabled = cancel.disabled = code.disabled = false;
-      code.value = '';
-      code.focus();
-    }
-  };
   lock.onclick = async () => {
     lock.disabled = true;
     const { error } = await planningEditor.auth.signOut({ scope: 'local' });
@@ -1577,7 +1536,11 @@ function configurePlanningAccess() {
     }
   };
   planningEditor.auth.onAuthStateChange((event) => {
-    if (teamMode && event === 'SIGNED_OUT') reloadBoard();
+    if (teamMode && event === 'SIGNED_OUT') {
+      const url = new URL(location.href);
+      url.searchParams.set('view', state.view);
+      location.replace(url);
+    }
   });
 }
 
