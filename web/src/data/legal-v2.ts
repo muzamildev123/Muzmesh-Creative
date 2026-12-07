@@ -1,11 +1,8 @@
 // Privacy policy and terms, v2 design: each clause has a plain "in short"
 // line next to the full text, and a few quick answers sit at the top.
 //
-// DRAFT. Written from what the website already promises and the tools it
-// actually uses (Supabase for enquiries, Cal.com for bookings, Vercel for
-// hosting and visit stats). It has not been reviewed by a lawyer. Keep
-// `draft: true` (shows the notice and keeps the page out of search) until
-// it has been. Prices use the {setup} and {monthly} tokens.
+// Published at the user’s request on 7 December 2026.
+// Prices use the {setup} and {monthly} tokens.
 
 export type LegalSection = { id: string; title: string; short: string; body: string[] };
 export type LegalDoc = {
@@ -47,7 +44,7 @@ export const privacyV2: LegalDoc = {
   line2: 'kept simple',
   intro: 'What we collect, why, and what you can ask us to do with it. Each part starts with a short version.',
   updated: '2026-12-07',
-  draft: true,
+  draft: false,
   answers: [
     { question: 'Do you sell my data?', answer: 'Never' },
     { question: 'What do you keep?', answer: 'What you send us' },
@@ -137,7 +134,7 @@ export const termsV2: LegalDoc = {
   line2: 'in plain words',
   intro: 'What you get, what it costs, and what stays yours. Each part starts with a short version.',
   updated: '2026-12-07',
-  draft: true,
+  draft: false,
   answers: [
     { question: 'Who owns my website?', answer: 'You do' },
     { question: 'Minimum contract?', answer: 'None' },
