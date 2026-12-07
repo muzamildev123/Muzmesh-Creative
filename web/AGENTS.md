@@ -68,4 +68,3 @@ them in the lab instead of replacing the section:
   lab links work too) or `BASE=<preview url>` to check a PR preview.
   First run: `npx playwright install chromium`.
 - Look at the screenshots, not just the PASS line.
-
