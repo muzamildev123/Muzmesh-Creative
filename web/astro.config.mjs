@@ -13,8 +13,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    // Placeholder legal pages are noindex until real text exists.
-    sitemap({ filter: (page) => !/\/(privacy|terms)$/.test(page) }),
+    // Placeholder legal pages are noindex. Lab pages exist only on previews.
+    sitemap({ filter: (page) => !/\/(privacy|terms)$/.test(page) && !/\/lab(\/|$)/.test(page) }),
   ],
   vite: {
     plugins: [tailwindcss()],

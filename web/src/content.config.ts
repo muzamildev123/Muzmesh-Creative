@@ -11,22 +11,6 @@ const legacy = (folder: string) => glob({ pattern: '*.md', base: `../studio/scri
 const placeholder = z.boolean().default(false);
 
 // Blog posts and projects (case studies) are edited in Sanity Studio (../studio).
-const blog = defineCollection({
-  loader: withFallback(sanityLoader(`*[_type == "post" && defined(slug.current)]{
-    "slug": slug.current, title, description, "author": author->name,
-    "image": coverImage.asset->url, pubDate, updatedDate, body, placeholder
-  }`), legacy('blog')),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    author: z.string(),
-    image: z.string().optional(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    placeholder,
-  }),
-});
-
 const work = defineCollection({
   loader: withFallback(sanityLoader(`*[_type == "caseStudy" && defined(slug.current)]{
     "slug": slug.current, title, client, description, industry, pillars, stack,
@@ -64,4 +48,4 @@ const industries = defineCollection({
   }),
 });
 
-export const collections = { blog, work, industries };
+export const collections = { work, industries };

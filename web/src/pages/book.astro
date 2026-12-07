@@ -1,45 +1,18 @@
 ---
-import BookingCalendar from '@/components/BookingCalendar.astro';
-import Tracking from '@/components/Tracking.astro';
-import '@/styles/brand/tokens.css';
-import '@/styles/brand/brand.css';
+import V2Layout from '@/layouts/V2Layout.astro';
+import PageNav from '@/components/v2/PageNav.astro';
+import BookingCalendar from '@/components/v2/BookingCalendar.astro';
+import Footer from '@/components/v2/Footer.astro';
 const event = { username: 'muzmesh-creative', eventTypeSlug: '15min' };
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Book a 15-minute call | MuzMesh Creative</title>
-    <meta name="description" content="Choose a time to talk with MuzMesh." />
-    <link rel="canonical" href="https://muzmeshcreative.com/book" />
-    <link rel="icon" type="image/svg+xml" href="/brand/muzmesh-favicon.svg" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <Tracking />
-  </head>
-  <body class="mm">
-    <header class="mm-frame booking-nav">
-      <a href="/" aria-label="MuzMesh home">
-        <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
-      </a>
-    </header>
-    <main class="mm-section">
-      <div class="mm-container">
-        <span class="mm-label">Booking</span>
-        <h1 class="mm-h2"><span class="mm-dim">Book a</span> 15-minute call.</h1>
-        <BookingCalendar calEvent={event} booking="https://cal.com/muzmesh-creative/15min" />
-      </div>
-    </main>
-  </body>
-</html>
-<style>
-  :global(*),
-  :global(*::before),
-  :global(*::after) { box-sizing: border-box; }
-  :global(body) { margin: 0; }
-  .booking-nav {
-    display: flex;
-    align-items: center;
-    min-height: var(--mm-nav-h);
-  }
-</style>
+<V2Layout title="Book a 15-minute call | MuzMesh Creative" description="Choose a time to talk with MuzMesh.">
+  <PageNav booking="#book" location="booking-nav" />
+  <main class="mm-section" id="book">
+    <div class="mm-container">
+      <span class="mm-label">Booking</span>
+      <h1 class="mm-h2"><span class="mm-dim">Book a</span> 15-minute call.</h1>
+      <BookingCalendar calEvent={event} booking="https://cal.com/muzmesh-creative/15min" />
+    </div>
+  </main>
+  <Footer home="/" />
+</V2Layout>
