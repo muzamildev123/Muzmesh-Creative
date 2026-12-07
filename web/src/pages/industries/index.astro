@@ -8,7 +8,7 @@ import CallToAction from '@/components/CallToAction.astro';
 const industries = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Industries" description="The industries MuzMesh Creative knows best, and what we build for each of them.">
+<BaseLayout title="Industries we work with" schemaType="CollectionPage" description="The industries MuzMesh Creative knows best, and what we build for each of them.">
   <PageHeader title="Industries we know" intro="We focus on a few industries so we can do better work for each one." />
   <Section>
     <div class="grid gap-6 md:grid-cols-2">

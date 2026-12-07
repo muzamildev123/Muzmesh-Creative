@@ -1,12 +1,18 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import Placeholder from '@/components/Placeholder.astro';
+// v2 legal page. Copy in src/data/legal-v2.ts; hidden from search while it is a draft.
+import V2Layout from '@/layouts/V2Layout.astro';
+import Legal from '@/components/v2/Legal.astro';
+import Footer from '@/components/v2/Footer.astro';
+import { privacyV2 as doc } from '@/data/legal-v2';
+import { bookingFor } from '@/lib/booking';
+import { getHome, tokens, plain } from '@/lib/home';
+
+const c = await getHome();
+const t = tokens(c);
+const { booking } = bookingFor(c.brief.bookingUrl);
 ---
 
-<BaseLayout title="Privacy Policy" description="Privacy Policy for MuzMesh Creative." noindex>
-  <PageHeader title="Privacy Policy" />
-  <div class="mx-auto max-w-3xl px-4 py-12">
-    <Placeholder note="Real Privacy Policy text needed. Do not launch with this page empty." />
-  </div>
-</BaseLayout>
+<V2Layout title={`${doc.seoTitle} | MuzMesh Creative`} description={plain(doc.description, t)} noindex={doc.draft}>
+  <Legal doc={doc} t={t} booking={booking} />
+  <Footer home="/" />
+</V2Layout>

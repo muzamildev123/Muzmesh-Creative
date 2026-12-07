@@ -12,7 +12,7 @@ export const getStaticPaths = (() => pillars.map((p) => ({ params: { pillar: p.s
 const { pillar } = Astro.props;
 ---
 
-<BaseLayout title={pillar.name} description={pillar.summary}>
+<BaseLayout title={`${pillar.name}: what’s included`} description={pillar.summary}>
   <PageHeader title={pillar.name} intro={pillar.summary} />
   <Section heading="What's included">
     <ul class="grid gap-4 md:grid-cols-2">

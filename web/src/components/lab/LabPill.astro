@@ -1,0 +1,199 @@
+---
+// The lab switcher: a small bar, bottom left, listing each section on the page
+// that has versions, its style dials and its named combos. Picking one swaps
+// it in place and records it in the URL (?v=blog-feature:a and
+// ?s=blog-feature.image:natural), so a link opens on that exact mix. In the
+// lab's side-by-side frames it only applies the URL, with no bar. Each colour has a
+// fallback because the older layouts don't load the v2 tokens. Rendered only when the
+// lab is on (dev and PR previews), so none of this reaches production.
+---
+
+<style is:inline set:html={`
+.lab-pill{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;display:grid;gap:6px;max-width:calc(100vw - 32px);padding:10px 12px;border:1px solid var(--mm-border,rgba(244,244,241,.3));border-radius:var(--mm-radius-md,12px);background:color-mix(in srgb,var(--mm-surface,#0E0E10) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.6);font-family:var(--mm-font-mono,"JetBrains Mono",ui-monospace,monospace);font-size:var(--mm-type-micro,10.5px);letter-spacing:var(--mm-type-micro-ls,.12em);text-transform:uppercase;color:var(--mm-text-faint,rgba(244,244,241,.56))}
+.lab-pill[data-closed] .lab-row,.lab-pill[data-closed] .lab-head>span{display:none}
+.lab-pill[data-closed]{padding:0;border-radius:50%;opacity:.55;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:opacity .2s}
+.lab-pill[data-closed]:hover,.lab-pill[data-closed]:focus-within{opacity:1}
+.lab-pill[data-closed] .lab-head button{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;color:var(--mm-text,#F4F4F1)}
+.lab-head svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.lab-pill{bottom:max(64px,env(safe-area-inset-bottom,0px))}}
+.lab-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lab-head b{font-weight:500;color:var(--mm-text,#F4F4F1)}
+.lab-head button,.lab-row button{font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;border-radius:var(--mm-radius-sm,9px)}
+.lab-head button{padding:2px 4px;border:0;background:none;color:var(--mm-text-faint,rgba(244,244,241,.56))}
+.lab-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lab-row span{margin-right:4px;max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-row button{min-width:28px;height:28px;padding:0 8px;border:1px solid var(--mm-hair,rgba(244,244,241,.16));background:none;color:var(--mm-text-muted,rgba(244,244,241,.74))}
+.lab-row button:hover{border-color:var(--mm-border,rgba(244,244,241,.3));color:var(--mm-text,#F4F4F1)}
+.lab-row button[aria-pressed=true]{background:var(--mm-text,#F4F4F1);border-color:var(--mm-text,#F4F4F1);color:var(--mm-bg,#000)}
+.lab-row a{margin-left:4px;color:var(--mm-text-muted,rgba(244,244,241,.74));text-decoration:underline;text-underline-offset:3px}
+.lab-row.is-dial{padding-left:12px}
+.lab-row[hidden]{display:none}
+.lab-pill:not([data-style-open]) .lab-row:is(.is-dial,.is-combos){display:none}
+.lab-row.is-dial span,.lab-row.is-combos span{min-width:8ch}
+.lab-row.is-combos{padding-top:6px;border-top:1px dashed var(--mm-hair,rgba(244,244,241,.16))}
+.lab-row .lab-copy{border-style:dashed}
+.lab-head button:focus-visible,.lab-row :focus-visible{outline:2px solid var(--mm-focus,#F4F4F1);outline-offset:2px}
+`} />
+
+<script is:inline>
+(() => {
+  const all = [...document.querySelectorAll('[data-lab]')];
+  if (!all.length) return;
+  const url = new URL(location.href);
+  const parse = (name) => Object.fromEntries((url.searchParams.get(name) || '').split(',').filter(Boolean).map((s) => s.split(':')));
+  const picks = parse('v');
+  const settings = parse('s'); // "blog-feature.image" -> "natural"
+  const json = (el, key) => { try { return JSON.parse(el.dataset[key] || '[]'); } catch { return []; } };
+
+  // Dials apply everywhere, frames included: the first option is the default.
+  const setDial = (g, dial, value) => {
+    const opt = dial.options.find((o) => o.key === value) || dial.options[0];
+    g.setAttribute(`data-s-${dial.key}`, opt.key);
+    return opt.key;
+  };
+  all.forEach((g) => json(g, 'labDials').forEach((d) => setDial(g, d, settings[`${g.dataset.lab}.${d.key}`])));
+
+  const groups = all.filter((g) => !g.hasAttribute('data-lab-frame'));
+  if (!groups.length) return;
+
+  const pill = document.createElement('div');
+  pill.className = 'lab-pill';
+  pill.setAttribute('role', 'region');
+  pill.setAttribute('aria-label', 'Lab: page versions');
+  try { if (sessionStorage.getItem('lab-style-open') === '1') pill.setAttribute('data-style-open', ''); } catch {}
+  // Open the dials straight away when the link already sets some.
+  if (/[?&]s=/.test(location.search)) pill.setAttribute('data-style-open', '');
+  const head = document.createElement('div');
+  head.className = 'lab-head';
+  head.innerHTML = '<span><b>Lab</b> · not on the live site</span>';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  head.append(toggle);
+  pill.append(head);
+  const setOpen = (open) => {
+    pill.toggleAttribute('data-closed', !open);
+    // Hidden, the bar shrinks to a small faint flask icon in the corner.
+    if (open) toggle.textContent = 'Hide';
+    else toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3M7.2 15h9.6"/></svg>';
+    toggle.setAttribute('aria-label', open ? 'Hide the lab bar' : 'Show the lab bar');
+    toggle.title = open ? '' : 'Lab: page versions';
+    toggle.setAttribute('aria-expanded', String(open));
+    try { sessionStorage.setItem('lab-closed', open ? '' : '1'); } catch {}
+  };
+  toggle.addEventListener('click', () => setOpen(pill.hasAttribute('data-closed')));
+
+  const applies = (d, version) => !d.versions || d.versions.includes(version);
+  const state = (g) => {
+    const dials = {};
+    // Only the dials that change the version showing count; the rest are left out of links and combos.
+    json(g, 'labDials').forEach((d) => { const v = g.getAttribute(`data-s-${d.key}`); if (v && v !== d.options[0].key && applies(d, g.dataset.labOn)) dials[d.key] = v; });
+    return { version: g.dataset.labOn, dials };
+  };
+  const query = () => {
+    const v = groups.filter((g) => g.dataset.labOn !== g.dataset.labDefault).map((g) => `${g.dataset.lab}:${g.dataset.labOn}`).join(',');
+    const s = groups.flatMap((g) => Object.entries(state(g).dials).map(([k, x]) => `${g.dataset.lab}.${k}:${x}`)).join(',');
+    url.searchParams.delete('v');
+    url.searchParams.delete('s');
+    const rest = url.searchParams.toString();
+    return [v && `v=${v}`, s && `s=${s}`, rest].filter(Boolean).join('&');
+  };
+  const save = () => {
+    const q = query();
+    history.replaceState(history.state, '', url.pathname + (q ? `?${q}` : '') + url.hash);
+  };
+  const button = (row, text, title, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    if (title) b.title = title;
+    b.addEventListener('click', onClick);
+    row.append(b);
+    return b;
+  };
+  const rowOf = (cls, name) => {
+    const row = document.createElement('div');
+    row.className = 'lab-row' + (cls ? ' ' + cls : '');
+    const label = document.createElement('span');
+    label.textContent = name;
+    row.append(label);
+    pill.append(row);
+    return row;
+  };
+
+  groups.forEach((g) => {
+    const versions = json(g, 'labVersions');
+    const dials = json(g, 'labDials');
+    const combos = json(g, 'labCombos');
+    const refresh = [];
+
+    const row = rowOf('', g.dataset.labTitle || g.dataset.lab);
+    const vButtons = versions.map((v) => button(row, v.key.toUpperCase(), v.label + (v.key === g.dataset.labDefault ? ' (default)' : ''), () => { show(v.key); sync(); }));
+    // Dials and combos fold away behind "Style" so the bar stays one line.
+    if (dials.length || combos.length) {
+      const style = button(row, 'Style', 'Show the style dials and combos', () => {
+        const open = !pill.hasAttribute('data-style-open');
+        pill.toggleAttribute('data-style-open', open);
+        try { sessionStorage.setItem('lab-style-open', open ? '1' : ''); } catch {}
+        refresh.forEach((f) => f());
+      });
+      refresh.push(() => style.setAttribute('aria-expanded', String(pill.hasAttribute('data-style-open'))));
+    }
+    const all = document.createElement('a');
+    all.href = `/lab/${g.dataset.lab}`;
+    all.textContent = 'Compare';
+    row.append(all);
+    const show = (key) => {
+      if (!versions.some((v) => v.key === key)) key = g.dataset.labDefault;
+      g.dataset.labOn = key;
+      g.querySelectorAll(':scope > [data-lab-version]').forEach((el) => { el.hidden = el.dataset.labVersion !== key; });
+    };
+    refresh.push(() => vButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(versions[i].key === g.dataset.labOn))));
+
+    dials.forEach((d) => {
+      const r = rowOf('is-dial', d.label);
+      const bs = d.options.map((o, i) => button(r, o.label, i === 0 ? 'Default (live)' : '', () => { setDial(g, d, o.key); sync(); }));
+      refresh.push(() => {
+        // A dial that doesn't change this version is hidden, not shown dead.
+        r.hidden = !applies(d, g.dataset.labOn);
+        bs.forEach((b, i) => b.setAttribute('aria-pressed', String(d.options[i].key === g.getAttribute(`data-s-${d.key}`))));
+      });
+    });
+
+    if (combos.length || dials.length) {
+      const r = rowOf('is-combos', 'Combos');
+      const cs = combos.map((c) => button(r, c.name, c.note || '', () => {
+        show(c.version);
+        dials.forEach((d) => setDial(g, d, c.dials[d.key]));
+        sync();
+      }));
+      refresh.push(() => {
+        const now = state(g);
+        cs.forEach((b, i) => {
+          const c = combos[i];
+          const same = c.version === now.version && dials.filter((d) => applies(d, now.version)).every((d) => (c.dials[d.key] || d.options[0].key) === (g.getAttribute(`data-s-${d.key}`)));
+          b.setAttribute('aria-pressed', String(same));
+        });
+      });
+      // Copies the current mix as a link plus a line to paste into combos.ts.
+      const copy = button(r, 'Copy mix', 'Copy a link and a combo entry for this mix', async () => {
+        const now = state(g);
+        const entry = `{ name: 'Name me', version: '${now.version}', dials: ${JSON.stringify(now.dials).replace(/"/g, "'")} },`;
+        const text = `${location.origin}${url.pathname}?${query()}\n${entry}`;
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+        catch { copy.textContent = 'Copy failed'; }
+        setTimeout(() => { copy.textContent = 'Copy mix'; }, 1600);
+      });
+      copy.classList.add('lab-copy');
+    }
+
+    const sync = () => { refresh.forEach((f) => f()); save(); };
+    show(picks[g.dataset.lab] || g.dataset.labDefault);
+    refresh.forEach((f) => f());
+  });
+
+  document.body.append(pill);
+  let closed = false;
+  try { closed = sessionStorage.getItem('lab-closed') === '1'; } catch {}
+  setOpen(!closed);
+})();
+</script>

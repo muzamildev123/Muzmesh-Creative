@@ -1,0 +1,66 @@
+---
+// v2 homepage proof cards: up to three real, approved projects from the list
+// in src/data/home-v2.ts (not Sanity, for now). With an empty list the section
+// renders nothing, so no unverified work can go live.
+import { proofProjects, proofV2 as p } from '@/data/home-v2';
+
+const projects = proofProjects.slice(0, p.max);
+const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : '');
+---
+
+{projects.length > 0 && (
+  <section class="mm-section v2-proof" id="work" aria-labelledby="v2-proof-h">
+    <div class="mm-container v2-wide">
+      <div class="mm-split">
+        <div>
+          <span class="mm-label">{p.eyebrow}</span>
+          <h2 class="mm-h2 v2-proof-h" id="v2-proof-h"><span class="mm-dim">{p.line1}</span> {p.line2}</h2>
+        </div>
+        <p class="mm-lead">{p.intro}</p>
+      </div>
+
+      <ul class="v2-proof-grid">
+        {projects.map((w) => {
+          const external = /^https?:/.test(w.href);
+          return (
+            <li class="v2-card">
+              <a
+                class="v2-card-link"
+                href={w.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener' : undefined}
+              >
+                <div class="mm-window v2-card-window">
+                  <div class="mm-window-bar">
+                    <i /><i /><i />
+                    {w.liveUrl && <span class="mm-data v2-card-url">{host(w.liveUrl)}</span>}
+                  </div>
+                  {w.image ? (
+                    <img
+                      src={w.image}
+                      alt={w.imageAlt ?? `${w.client} website`}
+                      width="880"
+                      height="550"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="v2-card-blank mm-dots" aria-hidden="true" />
+                  )}
+                </div>
+                <span class="mm-micro v2-card-industry">{w.industry}</span>
+                <h3 class="mm-h4 v2-card-client">{w.client}</h3>
+                <p class="v2-card-result">
+                  <span class="mm-stat">{w.result.value}</span>
+                  <span class="v2-card-label">{w.result.label}</span>
+                </p>
+                <span class="mm-link v2-card-more">{p.cardLink}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+    </div>
+  </section>
+)}

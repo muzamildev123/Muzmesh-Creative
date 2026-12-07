@@ -1,45 +1,12 @@
 ---
-import '@/styles/booking-calendar.css';
+import { finalCtaV2 } from '@/data/home-v2';
 
 interface Props {
   calEvent?: Record<string, string>;
   booking?: string;
 }
 const { calEvent, booking } = Astro.props;
-const copy = {
-    title: 'Pick a date and time',
-    preview: 'Local preview with sample times',
-    previousMonth: 'Previous month',
-    nextMonth: 'Next month',
-    times: 'Pick a time',
-    night: 'Night',
-    morning: 'Morning',
-    afternoon: 'Afternoon',
-    evening: 'Evening',
-    timeZoneLabel: 'Your time zone',
-    details: 'Your details',
-    name: 'Name',
-    email: 'Email address',
-    confirm: 'Confirm preview booking',
-    confirmed: 'Your preview is complete',
-    confirmationNote: 'This was a preview. No calendar invite was sent.',
-    restart: 'Pick another time',
-    direct: 'Open booking on Cal.com',
-    loading: 'Checking available times…',
-    noTimes: 'No times are available this month.',
-    loadError: 'We couldn’t load the available times.',
-    reload: 'Refresh times',
-    book: 'Confirm booking',
-    booking: 'Confirming your call…',
-    missingDetails: 'Enter your name and email address.',
-    timeTaken: 'That time is no longer available. Please pick another.',
-    bookError: 'We couldn’t book that time. Try again or book on Cal.com below.',
-    unverified: 'We couldn’t confirm the result. Check your inbox before submitting another booking.',
-    booked: 'Your call is booked',
-    bookedNote: 'Check your email for the calendar invite.',
-    pending: 'Your request is in',
-    pendingNote: 'Check your email for an update on your booking.',
-};
+const copy = finalCtaV2.calendar;
 const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 ---
 
@@ -101,42 +68,9 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 <script>
   import { leadAttribution } from '@/lib/attribution';
-  import '@/styles/booking-calendar.css';
+  import { finalCtaV2 } from '@/data/home-v2';
 
-  const copy = {
-    title: 'Pick a date and time',
-    preview: 'Local preview with sample times',
-    previousMonth: 'Previous month',
-    nextMonth: 'Next month',
-    times: 'Pick a time',
-    night: 'Night',
-    morning: 'Morning',
-    afternoon: 'Afternoon',
-    evening: 'Evening',
-    timeZoneLabel: 'Your time zone',
-    details: 'Your details',
-    name: 'Name',
-    email: 'Email address',
-    confirm: 'Confirm preview booking',
-    confirmed: 'Your preview is complete',
-    confirmationNote: 'This was a preview. No calendar invite was sent.',
-    restart: 'Pick another time',
-    direct: 'Open booking on Cal.com',
-    loading: 'Checking available times…',
-    noTimes: 'No times are available this month.',
-    loadError: 'We couldn’t load the available times.',
-    reload: 'Refresh times',
-    book: 'Confirm booking',
-    booking: 'Confirming your call…',
-    missingDetails: 'Enter your name and email address.',
-    timeTaken: 'That time is no longer available. Please pick another.',
-    bookError: 'We couldn’t book that time. Try again or book on Cal.com below.',
-    unverified: 'We couldn’t confirm the result. Check your inbox before submitting another booking.',
-    booked: 'Your call is booked',
-    bookedNote: 'Check your email for the calendar invite.',
-    pending: 'Your request is in',
-    pendingNote: 'Check your email for an update on your booking.',
-};
+  const copy = finalCtaV2.calendar;
   const calApi = 'https://api.cal.com/v2';
   const calendar = document.querySelector<HTMLElement>('[data-booking-calendar]');
   if (calendar) {
