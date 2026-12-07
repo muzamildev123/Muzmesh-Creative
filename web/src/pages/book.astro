@@ -1,16 +1,41 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
 import BookingCalendar from '@/components/BookingCalendar.astro';
+import Tracking from '@/components/Tracking.astro';
 import '@/styles/brand/tokens.css';
 import '@/styles/brand/brand.css';
 const event = { username: 'muzmesh-creative', eventTypeSlug: '15min' };
 ---
-<BaseLayout title="Book a 15-minute call" description="Choose a time to talk with MuzMesh.">
-  <section class="mm mm-section">
-    <div class="mm-container">
-      <span class="mm-label">Booking</span>
-      <h1 class="mm-h2"><span class="mm-dim">Book a</span> 15-minute call.</h1>
-      <BookingCalendar calEvent={event} booking="https://cal.com/muzmesh-creative/15min" />
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a 15-minute call | MuzMesh Creative</title>
+    <meta name="description" content="Choose a time to talk with MuzMesh." />
+    <link rel="canonical" href="https://muzmeshcreative.com/book" />
+    <link rel="icon" type="image/svg+xml" href="/brand/muzmesh-favicon.svg" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <Tracking />
+  </head>
+  <body class="mm">
+    <header class="mm-frame booking-nav">
+      <a href="/" aria-label="MuzMesh home">
+        <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
+      </a>
+    </header>
+    <main class="mm-section">
+      <div class="mm-container">
+        <span class="mm-label">Booking</span>
+        <h1 class="mm-h2"><span class="mm-dim">Book a</span> 15-minute call.</h1>
+        <BookingCalendar calEvent={event} booking="https://cal.com/muzmesh-creative/15min" />
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  .booking-nav {
+    display: flex;
+    align-items: center;
+    min-height: var(--mm-nav-h);
+  }
+</style>
