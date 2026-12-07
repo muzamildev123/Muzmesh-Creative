@@ -17,7 +17,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? (e.name === 'studio' ? [] : walk(join(dir, e.name))) : e.name.endsWith('.html') ? [join(dir, e.name)] : []);
 for (const file of walk(dist)) {
   const html = readFileSync(file, 'utf8');
-  if (/data-lab[\s=>-]|class="lab-pill|lab-section/.test(html)) problems.push(file.replace(dist, 'dist/'));
+  if (/data-lab[\s=>-]|class="lab-pill|lab-section|data-s-[a-z]+=/.test(html)) problems.push(file.replace(dist, 'dist/'));
 }
 
 if (problems.length) {

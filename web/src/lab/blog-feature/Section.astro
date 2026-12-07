@@ -7,15 +7,18 @@ import type { Post } from '@/lib/blog';
 import A from './A.astro';
 import B from './B.astro';
 import C from './C.astro';
+import D from './D.astro';
 import { versions, labDefault } from './versions';
+import { dials, combos, dialCss } from './dials';
 
 
 interface Props { post: Post; only?: string }
 const { post, only } = Astro.props;
 ---
 
-<LabSection id="blog-feature" title="Blog feature" versions={versions} default={labDefault} only={only}>
+<LabSection id="blog-feature" title="Blog feature" versions={versions} default={labDefault} dials={dials} combos={combos} dialCss={dialCss} only={only}>
   <A slot="a" post={post} />
   <B slot="b" post={post} />
   <C slot="c" post={post} />
+  <D slot="d" post={post} />
 </LabSection>

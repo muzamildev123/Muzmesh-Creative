@@ -1,37 +1,55 @@
 ---
 // Wraps the versions of one section. Each version is a named slot (a, b, c…).
-// Production: renders only the default version, with no wrapper.
-// Lab on: renders every version, the default showing, so the switcher pill
-// (LabPill.astro) can swap them in place. `only` renders one version alone
-// (used by the lab pages).
-import { LAB, type LabVersion } from '@/lib/lab';
+// Production: renders only the default version, with no wrapper, and none of
+// the dial styles, so the live page is exactly the defaults.
+// Lab on: renders every version, the default showing, inside a wrapper that
+// carries the dial settings (data-s-<dial>), so the switcher pill
+// (LabPill.astro) can swap versions and dials in place. `only` renders one
+// version alone (the lab pages), still inside the wrapper so dials apply.
+import { LAB, type LabVersion, type LabDial, type LabCombo } from '@/lib/lab';
 
 interface Props {
   id: string;
   title: string;
   versions: LabVersion[];
   default: string;
+  dials?: LabDial[];
+  combos?: LabCombo[];
+  /** CSS for the non-default dial options; loaded only while the lab is on */
+  dialCss?: string;
   only?: string;
 }
-const { id, title, versions, default: fallback, only } = Astro.props;
+const { id, title, versions, default: fallback, dials = [], combos = [], dialCss = '', only } = Astro.props;
 
 const pick = only ?? fallback;
 const html = LAB && !only
   ? await Promise.all(versions.map(async (v) => ({ ...v, html: await Astro.slots.render(v.key) })))
   : [];
 const single = !LAB || only ? await Astro.slots.render(pick) : '';
+const data = {
+  'data-lab': id,
+  'data-lab-title': title,
+  'data-lab-default': fallback,
+  'data-lab-versions': JSON.stringify(versions.map(({ key, label }) => ({ key, label }))),
+  'data-lab-dials': JSON.stringify(dials),
+  'data-lab-combos': JSON.stringify(combos),
+};
 ---
 
-{LAB && !only ? (
-  <div class="lab-section" data-lab={id} data-lab-title={title} data-lab-default={fallback} data-lab-versions={JSON.stringify(versions.map(({ key, label }) => ({ key, label })))}>
+{!LAB ? (
+  <Fragment set:html={single} />
+) : only ? (
+  <div class="lab-section" {...data} data-lab-frame>
+    <Fragment set:html={single} />
+  </div>
+) : (
+  <div class="lab-section" {...data}>
     {html.map((v) => (
       <div class="lab-version" data-lab-version={v.key} hidden={v.key !== fallback}>
         <Fragment set:html={v.html} />
       </div>
     ))}
   </div>
-) : (
-  <Fragment set:html={single} />
 )}
 
-{LAB && !only && <style is:inline set:html={`.lab-section,.lab-version{display:contents}.lab-version[hidden]{display:none}`} />}
+{LAB && <style is:inline set:html={`.lab-section,.lab-version{display:contents}.lab-version[hidden]{display:none}` + dialCss} />}
