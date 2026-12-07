@@ -13,7 +13,8 @@ const { c, t } = Astro.props;
 const b = c.brief;
 const promise = rich(b.promise, { ...t, startup: '<b class="lc-nm">your startup</b>' });
 const fromEnv = import.meta.env.PUBLIC_BOOKING_URL;
-const booking = b.bookingUrl || fromEnv || `mailto:${c.footer.email}?subject=${encodeURIComponent('Our launch call')}`;
+const destination = b.bookingUrl || fromEnv;
+const booking = !destination || destination.replace(/\/$/, '') === 'https://cal.com/muzmesh-creative/15min' ? '/book' : destination;
 const firstName = c.faq.answeredBy.split(',')[0].trim() || site.name;
 ---
 
@@ -46,7 +47,7 @@ const firstName = c.faq.answeredBy.split(',')[0].trim() || site.name;
     <h3 class="lc-dh">Thanks, <span id="lc-first">there</span>. <span class="lc-nm">Your startup</span> is on our list.</h3>
     <p class="lc-dp" set:html={rich(b.thanks, t)} />
     <div class="lc-who"><span class="fq-av" aria-hidden="true">{firstName.charAt(0)}</span><span><b>{c.faq.answeredBy}</b>{b.reader}</span>
-      <a class="cta" href={booking} rel={/^https?:/.test(booking) ? 'noopener' : undefined} target={/^https?:/.test(booking) ? '_blank' : undefined}>Pick a time <Arrow /></a></div>
+      <a data-track="cta_click" data-location="launch-brief-booking" class="cta" href={booking} rel={/^https?:/.test(booking) ? 'noopener' : undefined} target={/^https?:/.test(booking) ? '_blank' : undefined}>Pick a time <Arrow /></a></div>
     <button type="button" class="lc-edit" id="lc-edit">Change my answers</button>
   </div>
 </div>

@@ -1,3 +1,4 @@
+import { cleanAttribution } from '../_shared/attribution.ts';
 const origins = new Set(['https://muzmeshcreative.com', 'https://www.muzmeshcreative.com']);
 const limits = {
   name: 150,
@@ -59,6 +60,9 @@ Deno.serve(async (request) => {
   if (!fields.name || !fields.company || !fields.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return reply(400);
   if (source === '/contact' && (!fields.industry || !fields.budget || !fields.timeline)) return reply(400);
 
+  const attribution = cleanAttribution(data.attribution);
+  const form = ['contact', 'launch-brief'].includes(data.form) ? data.form : null;
+
   const url = Deno.env.get('SUPABASE_URL');
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) return reply(503);
@@ -72,7 +76,7 @@ Deno.serve(async (request) => {
         'Content-Type': 'application/json',
         'Prefer': 'return=minimal,resolution=ignore-duplicates',
       },
-      body: JSON.stringify({ id, source, needs, ...fields }),
+      body: JSON.stringify({ id, source, needs, ...fields, attribution, form }),
       signal: AbortSignal.timeout(8000),
     });
     if (write.ok) return reply(204);
