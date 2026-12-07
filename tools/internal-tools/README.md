@@ -67,3 +67,12 @@ To restore prospect details from the verified Notion backup, run `python3 script
 Open `/website-submissions/` from the Tools Hub. Workspace members sign in with a link sent to their existing Supabase Auth email. The page reads the original Contact and Launch Brief submissions from `public.website_leads` through a read-only row-level policy. Preview builds use fictional records.
 
 After review, apply `20261203000200_workspace_read_website_leads.sql` after the original website-leads migration. Add `https://muzmesh-creative-tools.netlify.app/website-submissions/` as an exact Supabase Auth redirect URL alongside the existing entries. Verify that a workspace member can receive and open a sign-in link, and that a signed-out visitor or nonmember cannot read submissions.
+
+
+### Campaign attribution and qualification
+
+Apply `20261207000100_lead_attribution.sql` before deploying the updated lead function, website and inbox. Deploy `website-leads` with its existing public intake settings. For the embedded calendar, deploy `website-bookings` with JWT verification disabled and set the server-side `CAL_WEBHOOK_SECRET`. Configure the Cal.com event type to send signed `BOOKING_CREATED` notifications to that function using the same secret and the default payload. A confirmed provider notification creates the booking lead. Pending bookings enter the inbox when confirmed.
+
+The website remembers the first and latest campaign or external referral on the same browser and origin for 30 days after the last visit. CTA placement lasts for the tab session. Direct returns preserve the latest campaign. The attribution collector honors Do Not Track and Global Privacy Control. The contact and launch brief forms send attribution with the existing retry-safe submission ID. The GA4 events are `cta_click` and `generate_lead` for accepted form submissions. Campaign qualification is recorded privately in PostgreSQL.
+
+In Website Submissions, open a lead, review its details and select **Mark qualified** when your team considers it a fit. The database records the member and the first qualification time. Query `public.website_campaign_leads` as a workspace member for lead and qualified-lead counts by first source and campaign. Counts represent submissions and bookings, so one person can have multiple records.

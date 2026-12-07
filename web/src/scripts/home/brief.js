@@ -1,3 +1,4 @@
+import { leadAttribution, analyticsEvent } from '@/lib/attribution';
 import { leadEndpoint } from '@/lib/lead-endpoint';
 
 /* ---------- Final CTA: the launch brief ---------- */
@@ -64,7 +65,7 @@ import { leadEndpoint } from '@/lib/lead-endpoint';
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          request_id: requestId, company_url: data.get('company_url'),
+          attribution: leadAttribution(), form: 'launch-brief', request_id: requestId, company_url: data.get('company_url'),
           name: data.get('name'), email: data.get('email'), company: data.get('startup'),
           building: data.get('building'), timeline: data.get('launch'), website: data.get('site'),
           needs: chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent.trim()),
@@ -72,6 +73,7 @@ import { leadEndpoint } from '@/lib/lead-endpoint';
         }),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      analyticsEvent('generate_lead', { form: 'launch-brief' });
       requestId = undefined;
       done();
     } catch {

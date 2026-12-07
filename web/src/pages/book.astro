@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BookingCalendar from '@/components/BookingCalendar.astro';
+import '@/styles/brand/tokens.css';
+import '@/styles/brand/brand.css';
+const event = { username: 'muzmesh-creative', eventTypeSlug: '15min' };
+---
+<BaseLayout title="Book a 15-minute call" description="Choose a time to talk with MuzMesh.">
+  <section class="mm mm-section">
+    <div class="mm-container">
+      <span class="mm-label">Booking</span>
+      <h1 class="mm-h2"><span class="mm-dim">Book a</span> 15-minute call.</h1>
+      <BookingCalendar calEvent={event} booking="https://cal.com/muzmesh-creative/15min" />
+    </div>
+  </section>
+</BaseLayout>

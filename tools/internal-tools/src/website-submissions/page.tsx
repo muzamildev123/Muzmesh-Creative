@@ -13,7 +13,25 @@ const timestamp = new Intl.DateTimeFormat('en-GB', {
 })
 
 function SubmissionRow({ entry }: { entry: Submission }) {
+  const [qualified, setQualified] = useState(entry.qualified_at)
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
+  async function qualify() {
+    setSaving(true)
+    setFailed(false)
+    try {
+      if (demo) setQualified(new Date().toISOString())
+      else {
+        const { data, error } = await memberClient!.rpc('qualify_website_lead', { lead_id: entry.id })
+        if (error) throw error
+        setQualified(data)
+      }
+    } catch { setFailed(true) } finally { setSaving(false) }
+  }
   const fields = [
+    ...(['first', 'latest'] as const).flatMap(touch =>
+      Object.entries(entry.attribution?.[touch] ?? {}).map(([key, value]) => [touch + ' ' + key, value])),
+    ['CTA placement', entry.attribution?.placement],
     ['Email', entry.email],
     ['Website', entry.website],
     ['Industry', entry.industry],
@@ -26,8 +44,8 @@ function SubmissionRow({ entry }: { entry: Submission }) {
   return <details className="submission">
     <summary>
       <div className="submission-identity">
-        <span className="mm-micro">{entry.source === '/contact' ? 'Contact form' : 'Launch brief'}</span>
-        <span className="mm-h4">{entry.company}</span>
+        <span className="mm-micro">{entry.form === 'booking' ? 'Booked call' : (entry.form === 'contact' || entry.source === '/contact') ? 'Contact form' : 'Launch brief'}</span>
+        <span className="mm-h4">{entry.company || entry.name}</span>
         <span className="mm-small muted">{entry.name}</span>
       </div>
       <time className="mm-data muted" dateTime={entry.created_at}>{timestamp.format(new Date(entry.created_at))}</time>
@@ -37,6 +55,9 @@ function SubmissionRow({ entry }: { entry: Submission }) {
         <div key={label}><dt className="mm-micro">{label}</dt><dd>{value}</dd></div>
       )}
     </dl>
+    {qualified ? <p role="status">Qualified · {timestamp.format(new Date(qualified))}</p>
+      : <button type="button" className="mm-btn is-ghost is-sm" disabled={saving} onClick={qualify}>Mark qualified</button>}
+    {failed && <p role="alert">Couldn’t save qualification. Try again.</p>}
   </details>
 }
 
