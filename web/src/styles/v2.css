@@ -1206,4 +1206,3 @@ img { display: block; max-width: 100%; }
   .v2-contact-line-form { border-left: 0; border-top: 1px solid var(--mm-hair); }
   .v2-contact-form { grid-template-columns: minmax(0, 1fr); }
 }
-
