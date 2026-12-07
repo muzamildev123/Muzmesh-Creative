@@ -14,7 +14,8 @@ const placeholder = z.boolean().default(false);
 const blog = defineCollection({
   loader: withFallback(sanityLoader(`*[_type == "post" && defined(slug.current)]{
     "slug": slug.current, title, description, "author": author->name,
-    "image": coverImage.asset->url, pubDate, updatedDate, body, placeholder
+    "image": coverImage.asset->url, pubDate, updatedDate, body, placeholder,
+    topic, "short": shortAnswer
   }`), legacy('blog')),
   schema: z.object({
     title: z.string(),
@@ -24,6 +25,10 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     placeholder,
+    // Blog v2: the topic chip and the short answer (src/data/blog-v2.ts fills
+    // these in for older posts that don't have them yet).
+    topic: z.enum(['cost', 'ai-search', 'platforms']).nullish(),
+    short: z.string().nullish(),
   }),
 });
 

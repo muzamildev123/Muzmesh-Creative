@@ -1,0 +1,29 @@
+---
+// v2 nav for pages other than the homepage (legal, contact): the wordmark,
+// links back to the homepage sections and one booking button.
+import { heroV2 } from '@/data/home-v2';
+
+interface Props { booking: string; location: string }
+const { booking, location } = Astro.props;
+const external = /^https?:/.test(booking);
+---
+
+<header class="v2-nav v2-page-nav">
+  <div class="v2-nav-in">
+    <a class="v2-logo" href="/" aria-label="muzmesh home">
+      <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
+    </a>
+    <nav class="v2-links" aria-label="Main">
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <a
+      class="mm-btn is-solid is-sm"
+      href={booking}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener' : undefined}
+      data-track="cta_click"
+      data-location={location}
+    >{heroV2.primary}</a>
+  </div>
+</header>

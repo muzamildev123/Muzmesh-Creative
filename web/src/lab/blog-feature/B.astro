@@ -1,0 +1,16 @@
+---
+// B · Duotone cover: the post's photo in black and bone, developing into
+// colour on hover. Styles: the "blog covers" experiment block in v2.css.
+import BlogCover from '@/components/v2/BlogCover.astro';
+import { coverFor } from '@/lib/blog-covers';
+import type { Post } from '@/lib/blog';
+import Copy from './Copy.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+<a class:list={['v2-blog-feature', { 'has-cover': coverFor(post.slug) }]} href={`/blog/${post.slug}`} data-feature>
+  <Copy post={post} />
+  <BlogCover slug={post.slug} class="v2-blog-feature-cover" widths={[400, 640, 900]} sizes="(max-width: 767px) calc(100vw - 32px), 380px" eager />
+</a>

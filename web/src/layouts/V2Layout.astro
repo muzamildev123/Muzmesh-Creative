@@ -3,14 +3,22 @@
 // Inter Tight and JetBrains Mono, tokens and components in styles/v2.css.
 import '@/styles/v2.css';
 import Tracking from '@/components/Tracking.astro';
+import LabPill from '@/components/lab/LabPill.astro';
+import { LAB } from '@/lib/lab';
+import { seoTitle, seoDescription, pageGraph, jsonLd } from '@/lib/seo';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** schema.org type of this page, e.g. AboutPage, CollectionPage */
+  schemaType?: string;
+  /** Extra schema.org nodes for this page (FAQ, offer, article). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description: rawDescription, noindex = false, schemaType, schema = [] } = Astro.props;
+const description = seoDescription(rawDescription);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
 ---
@@ -40,13 +48,15 @@ const ogImage = new URL('/og-image.png', Astro.site);
     <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
+    <!-- Fonts load without blocking the first paint; the size-matched fallback keeps text from jumping. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <script type="application/ld+json" set:html={jsonLd(pageGraph({ url: canonical, title: title, description, type: schemaType, extra: schema }))} />
     <Tracking />
   </head>
   <body class="mm">
     <slot />
+    {LAB && <LabPill />}
   </body>
 </html>

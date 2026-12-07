@@ -7,6 +7,10 @@
 // it is done the real footer turns orange underneath and the copy is removed.
 import { footerV2 as footer } from '@/data/home-v2';
 
+// On other pages the homepage section links (#pricing) point back to it.
+interface Props { home?: string }
+const { home = '' } = Astro.props;
+const to = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
 const year = new Date().getFullYear();
 ---
 
@@ -15,12 +19,13 @@ const year = new Date().getFullYear();
     const body = (
       <div class="mm-container">
         <div class="v2-footer-lead">
-          {!copy && <i class="v2-footer-tail" aria-hidden="true"></i>}
+          {/* the thread's last stretch only exists on the homepage, where the thread runs */}
+          {!copy && !home && <i class="v2-footer-tail" aria-hidden="true"></i>}
           <i class="v2-footer-thread" aria-hidden="true"></i>
           <nav class="v2-footer-nav mm-ui" aria-label={copy ? undefined : footer.navigationLabel}>
             {[footer.launchLinks, footer.siteLinks].map((links) => (
               <ul class="v2-footer-links">
-                {links.map(({ label, href }) => <li><a href={href} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
+                {links.map(({ label, href }) => <li><a href={to(href)} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
               </ul>
             ))}
           </nav>
@@ -34,7 +39,7 @@ const year = new Date().getFullYear();
         <div class="v2-footer-meta mm-small">
           <p>&copy; {year} {footer.name}</p>
           <ul class="v2-footer-links">
-            {footer.legalLinks.map(({ label, href }) => <li><a href={href} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
+            {footer.legalLinks.map(({ label, href }) => <li><a href={to(href)} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
           </ul>
         </div>
       </div>

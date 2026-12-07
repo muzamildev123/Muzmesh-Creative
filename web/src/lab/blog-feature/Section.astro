@@ -1,0 +1,21 @@
+---
+// Lab: the blog's featured-post card. Default B (duotone cover).
+// To pick a winner: render only that version here (or inline it on the blog
+// page), delete the others, and record it in BRAND.md if it changes the brand.
+import LabSection from '@/components/lab/LabSection.astro';
+import type { Post } from '@/lib/blog';
+import A from './A.astro';
+import B from './B.astro';
+import C from './C.astro';
+import { versions, labDefault } from './versions';
+
+
+interface Props { post: Post; only?: string }
+const { post, only } = Astro.props;
+---
+
+<LabSection id="blog-feature" title="Blog feature" versions={versions} default={labDefault} only={only}>
+  <A slot="a" post={post} />
+  <B slot="b" post={post} />
+  <C slot="c" post={post} />
+</LabSection>

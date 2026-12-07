@@ -119,7 +119,21 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       form.hidden = true;
       selectedTime = undefined;
       slots.replaceChildren();
+      // Times are grouped by part of the day, and the list opens at the
+      // morning, so a day that starts with late-night slots doesn't look broken.
+      let group = '';
+      let morning: HTMLElement | undefined;
       for (const time of times) {
+        const hour = time.getHours();
+        const part = hour < 6 ? copy.night : hour < 12 ? copy.morning : hour < 17 ? copy.afternoon : copy.evening;
+        if (part !== group) {
+          group = part;
+          const label = document.createElement('span');
+          label.className = 'mm-micro v2-booking-part';
+          label.textContent = part;
+          slots.append(label);
+          if (hour >= 6 && !morning) morning = label;
+        }
         const slot = document.createElement('button');
         slot.type = 'button';
         slot.className = 'mm-btn is-ghost';
@@ -138,7 +152,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         });
         slots.append(slot);
       }
-      slots.scrollTop = 0;
+      slots.scrollTop = morning && morning !== slots.firstElementChild ? morning.offsetTop : 0;
     }
 
     const bookedTimes = new Set<number>();

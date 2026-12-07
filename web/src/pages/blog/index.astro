@@ -1,30 +1,112 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import Section from '@/components/Section.astro';
+// v2 blog index: the latest post up top with its short answer, then one row per
+// post, filtered by topic chips. Copy in src/data/blog-v2.ts.
+import V2Layout from '@/layouts/V2Layout.astro';
+import PageNav from '@/components/v2/PageNav.astro';
+import Footer from '@/components/v2/Footer.astro';
+import BlogClose from '@/components/v2/BlogClose.astro';
+import BlogCover from '@/components/v2/BlogCover.astro';
+import BlogFeature from '@/lab/blog-feature/Section.astro';
+import { blogV2 as b, topics } from '@/data/blog-v2';
+import { getPosts } from '@/lib/blog';
+import { getHome } from '@/lib/home';
+import { bookingFor } from '@/lib/booking';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+const home = await getHome();
+const { booking, calEvent, external } = bookingFor(home.brief.bookingUrl);
+// The contact page holds the calendar, so send people there when it shows one.
+const bookHref = calEvent || (import.meta.env.DEV && !external) ? '/contact' : booking;
+
+const posts = await getPosts();
+const [latest] = posts;
+const counts = Object.fromEntries(topics.map((t) => [t.id, posts.filter((p) => p.topic === t.id).length]));
+const shown = topics.filter((t) => counts[t.id] > 0);
 ---
 
-<BaseLayout title="Blog" description="Practical articles on websites, SEO, AI search and automation for small businesses.">
-  <PageHeader title="Blog" intro="Practical articles on websites, SEO, AI search and automation." />
-  <Section>
-    <ul class="divide-y divide-line">
-      {
-        posts.map((p) => (
-          <li class="py-6">
-            <a href={`/blog/${p.id}`} class="group">
-              <h2 class="text-xl font-bold group-hover:text-brand">{p.data.title}</h2>
-              <p class="mt-1 text-muted">{p.data.description}</p>
-              <p class="mt-2 text-sm text-muted">
-                {p.data.author} · {fmt.format(p.data.pubDate)}
-              </p>
+<V2Layout title={`${b.seoTitle} | MuzMesh Creative`} description={b.description} schemaType="CollectionPage">
+  <PageNav booking={bookHref} location="blog-nav" />
+
+  <main class="v2-blog">
+    <section class="mm-container v2-blog-head" aria-labelledby="v2-blog-h">
+      <span class="mm-label">{b.eyebrow}</span>
+      <h1 class="mm-display v2-blog-h" id="v2-blog-h">
+        <span class="mm-dim">{b.line1}</span> {b.line2}<span class="v2-stop">.</span>
+      </h1>
+      <p class="mm-lead v2-blog-intro">{b.intro}</p>
+    </section>
+
+    <div class="mm-container v2-blog-body" data-blog>
+      <div class="v2-blog-chips" role="group" aria-label={b.filterLabel} hidden data-chips>
+        <button type="button" class="mm-chip" aria-pressed="true" data-topic="">
+          {b.all} <span class="v2-blog-count">{posts.length}</span>
+        </button>
+        {shown.map((t) => (
+          <button type="button" class="mm-chip" aria-pressed="false" data-topic={t.id}>
+            {t.label} <span class="v2-blog-count">{counts[t.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      {latest && <BlogFeature post={latest} />}
+
+      <h2 class="v2-sr">{b.listLabel}</h2>
+      <ol class="v2-blog-list" data-list>
+        {posts.map((p, i) => (
+          <li data-topic={p.topic ?? ''} data-latest={i === 0 ? '' : undefined}>
+            <a class="v2-blog-row" href={`/blog/${p.slug}`}>
+              <span class="v2-blog-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <BlogCover slug={p.slug} class="v2-blog-thumb" widths={[96, 192]} sizes="64px" />
+              <span class="v2-blog-row-main">
+                <span class="mm-h4 v2-blog-row-h">{p.title}</span>
+                {p.short && <span class="mm-small v2-blog-row-short">{p.short}</span>}
+              </span>
+              <span class="mm-micro v2-blog-row-topic">{p.topicLabel}</span>
+              <span class="mm-micro v2-blog-row-min">{p.minutes}&nbsp;{b.minutes}</span>
+              <svg class="v2-blog-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
             </a>
           </li>
-        ))
-      }
-    </ul>
-  </Section>
-</BaseLayout>
+        ))}
+      </ol>
+      <p class="mm-body-lg v2-blog-empty" hidden data-empty>{b.empty}</p>
+    </div>
+
+    <BlogClose booking={bookHref} external={/^https?:/.test(bookHref)} />
+  </main>
+
+  <Footer home="/" />
+</V2Layout>
+
+<script>
+  // Topic chips: show only that topic's posts. Without JavaScript every post
+  // shows and the chips stay hidden. On "All" the latest post sits in the
+  // feature above, so its row is hidden.
+  const root = document.querySelector<HTMLElement>('[data-blog]');
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-chips] [data-topic]')];
+  if (root && chips.length) {
+    const features = [...root.querySelectorAll<HTMLElement>('[data-feature]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-list] > li')];
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const pick = (topic: string) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === topic)));
+      features.forEach((f) => { f.hidden = !!topic; });
+      // Number the rows that show (on "All" the feature is 01), and drop the
+      // topic column while one topic is picked, since every row would repeat it.
+      root.classList.toggle('is-filtered', !!topic);
+      let visible = 0;
+      rows.forEach((row) => {
+        const on = topic ? row.dataset.topic === topic : !('latest' in row.dataset);
+        row.hidden = !on;
+        if (!on) return;
+        visible++;
+        const n = row.querySelector<HTMLElement>('.v2-blog-n');
+        if (n) n.textContent = String(visible + (topic ? 0 : 1)).padStart(2, '0');
+      });
+      empty.hidden = visible > 0;
+      history.replaceState(null, '', topic ? `#${topic}` : location.pathname);
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => pick(chip.dataset.topic ?? '')));
+    root.querySelector<HTMLElement>('[data-chips]')!.hidden = false;
+    const start = location.hash.slice(1);
+    pick(chips.some((c) => c.dataset.topic === start) ? start : '');
+  }
+</script>

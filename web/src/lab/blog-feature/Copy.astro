@@ -1,0 +1,26 @@
+---
+// The featured post's text: meta line, title, short answer and "Read". Shared
+// by every version of the card.
+import { blogV2 as b } from '@/data/blog-v2';
+import { formatDate, type Post } from '@/lib/blog';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+<div class="v2-blog-feature-copy">
+  <p class="mm-micro v2-blog-meta">
+    <span class="v2-blog-latest">{b.latest}</span>
+    {post.topicLabel && <span data-topic-tag>{post.topicLabel}</span>}
+    <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
+    <span>{post.minutes}&nbsp;{b.minutes}</span>
+  </p>
+  <h2 class="mm-h2 v2-blog-feature-h">{post.title}</h2>
+  <div class="v2-blog-feature-foot">
+    <p class="mm-body-lg v2-blog-feature-short">{post.short ?? post.description}</p>
+    <span class="v2-blog-read">
+      {b.read}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+    </span>
+  </div>
+</div>

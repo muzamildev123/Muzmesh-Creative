@@ -1,0 +1,77 @@
+---
+// C · Workbench: the post's figures as a small chart on the dotted workbench.
+// Cost posts get price ranges as bars on a log scale; the bars grow in when
+// the page loads. Posts without figures fall back to B.
+import type { Post } from '@/lib/blog';
+import Copy from './Copy.astro';
+import B from './B.astro';
+import { figures } from './figures';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const f = figures[post.slug];
+
+// $100 at the left edge, about $20k at the right (log scale, so the small
+// ranges stay visible next to the large ones).
+const lo = 2, hi = 4.3;
+const at = (n: number) => Math.min(100, Math.max(0, ((Math.log10(n) - lo) / (hi - lo)) * 100));
+const ticks = [{ n: 100, t: '$100' }, { n: 1000, t: '$1k' }, { n: 10000, t: '$10k' }];
+---
+
+{f ? (
+  <a class="v2-blog-feature lab-bfc" href={`/blog/${post.slug}`} data-feature>
+    <Copy post={post} />
+    <div class="lab-bfc-art mm-dots" aria-hidden="true">
+      <p class="mm-micro lab-bfc-h">{f.heading}</p>
+      <div class="lab-bfc-plot">
+        <span class="lab-bfc-band" style={`left:${at(1000)}%;width:${at(5000) - at(1000)}%`}></span>
+        {f.rows.map((r, i) => (
+          <div class="lab-bfc-row" style={`--i:${i}`}>
+            <div class="lab-bfc-label"><span>{r.label}</span><span class="lab-bfc-val">{r.text}</span></div>
+            <div class="lab-bfc-track">
+              <span class:list={['lab-bfc-bar', { 'is-open': r.plus }]} style={`left:${at(r.min)}%;width:${(r.plus ? 100 : at(r.max)) - at(r.min)}%`}></span>
+            </div>
+          </div>
+        ))}
+        <div class="lab-bfc-axis">
+          {ticks.map((t) => <span class="mm-micro" style={`left:${at(t.n)}%`}>{t.t}</span>)}
+        </div>
+      </div>
+      <p class="lab-bfc-total"><span class="mm-micro lab-bfc-key">{f.total.label}</span><span class="lab-bfc-sum">{f.total.text}</span></p>
+    </div>
+  </a>
+) : (
+  <B post={post} />
+)}
+
+<style is:inline set:html={`
+.lab-bfc{display:grid;grid-template-columns:minmax(0,1fr) 420px;padding:0;overflow:hidden}
+.lab-bfc .v2-blog-feature-copy{display:flex;flex-direction:column;padding:var(--mm-space-8)}
+.lab-bfc .v2-blog-feature-foot{margin-top:auto;padding-top:var(--mm-space-6)}
+.lab-bfc-art{display:flex;flex-direction:column;gap:var(--mm-space-5);padding:var(--mm-space-8) var(--mm-space-7);border-left:1px solid var(--mm-hair)}
+.lab-bfc-h{margin:0}
+.lab-bfc-plot{position:relative;display:grid;gap:var(--mm-space-4);padding-bottom:var(--mm-space-6)}
+.lab-bfc-band{position:absolute;top:-6px;bottom:var(--mm-space-5);background:color-mix(in srgb,var(--mm-text) 6%,transparent);border-inline:1px dashed var(--mm-border);border-radius:2px}
+.lab-bfc-row{position:relative;display:grid;gap:6px}
+.lab-bfc-label{display:flex;justify-content:space-between;gap:var(--mm-space-3);font-size:var(--mm-type-small);line-height:var(--mm-type-small-lh)}
+.lab-bfc-val{font-family:var(--mm-font-mono);font-size:var(--mm-type-data);font-feature-settings:var(--mm-features-num);color:var(--mm-text-muted);white-space:nowrap}
+.lab-bfc-track{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--mm-text) 8%,transparent)}
+.lab-bfc-bar{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--mm-text);transform-origin:left center}
+.lab-bfc-bar.is-open{border-radius:3px 0 0 3px;-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
+.lab-bfc-axis{position:absolute;left:0;right:0;bottom:0;height:12px}
+.lab-bfc-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.lab-bfc-axis span:first-child{transform:none}
+.lab-bfc-total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--mm-space-4);margin:0;padding-top:var(--mm-space-4);border-top:1px dashed var(--mm-border)}
+.lab-bfc-key{display:inline-flex;align-items:center;gap:8px}
+.lab-bfc-key::before{content:"";width:10px;height:10px;border:1px dashed var(--mm-border);background:color-mix(in srgb,var(--mm-text) 6%,transparent)}
+.lab-bfc-sum{font-size:var(--mm-type-h4);font-weight:500;letter-spacing:var(--mm-type-h4-ls);font-feature-settings:var(--mm-features-num)}
+@media (prefers-reduced-motion:no-preference){
+  .lab-bfc-bar{animation:lab-bfc-grow 700ms var(--mm-ease-out) both;animation-delay:calc(var(--i,0)*110ms + 300ms)}
+  @keyframes lab-bfc-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media (max-width:767px){
+  .lab-bfc{grid-template-columns:minmax(0,1fr)}
+  .lab-bfc .v2-blog-feature-copy{padding:var(--mm-space-5)}
+  .lab-bfc-art{order:-1;padding:var(--mm-space-6) var(--mm-space-5);border-left:0;border-bottom:1px solid var(--mm-hair)}
+}
+`} />

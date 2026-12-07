@@ -17,7 +17,10 @@
     { "source": "/dubai-interior-design", "destination": "/industries/interior-design", "statusCode": 301 },
     { "source": "/websites-for-remodelers", "destination": "/industries/remodelers", "statusCode": 301 },
 
-    { "source": "/portfolio/topklik-ai", "destination": "/work/topklik-ai", "statusCode": 301 },
+    { "source": "/portfolio/topklik-ai", "destination": "/", "statusCode": 301 },
+    { "source": "/work", "destination": "/", "statusCode": 301 },
+    { "source": "/work/:slug", "destination": "/", "statusCode": 301 },
+    { "source": "/plans", "destination": "/#pricing", "statusCode": 301 },
 
     { "source": "/services/webflow-development-or-migration", "destination": "/services/web-development", "statusCode": 301 },
     { "source": "/services/template-customization", "destination": "/services/web-development", "statusCode": 301 },

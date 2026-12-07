@@ -1,0 +1,149 @@
+---
+// The lab pages, built only when the lab is on (dev and PR previews):
+//   /lab            every section that has versions
+//   /lab/<id>       its versions side by side, at desktop or phone width
+//   /lab/<id>/<v>   one version on its own (what the side-by-side frames show)
+// Production builds none of them (getStaticPaths returns nothing).
+import type { GetStaticPaths } from 'astro';
+import V2Layout from '@/layouts/V2Layout.astro';
+import { LAB } from '@/lib/lab';
+import { labs, type Lab } from '@/lab/registry';
+
+export const getStaticPaths = (() => {
+  if (!LAB) return [];
+  return [
+    { params: { path: undefined }, props: { view: 'index' as const } },
+    ...labs.flatMap((lab) => [
+      { params: { path: lab.id }, props: { view: 'compare' as const, lab } },
+      ...lab.versions.map((v) => ({ params: { path: `${lab.id}/${v.key}` }, props: { view: 'frame' as const, lab, version: v.key } })),
+    ]),
+  ];
+}) satisfies GetStaticPaths;
+
+interface Props { view: 'index' | 'compare' | 'frame'; lab?: Lab; version?: string }
+const { view, lab, version } = Astro.props;
+const props = view === 'frame' && lab ? await lab.load() : {};
+const Section = lab?.component;
+const title = view === 'index' ? 'Lab' : view === 'compare' ? `Lab: ${lab!.title}` : `Lab: ${lab!.title} (${version})`;
+---
+
+<V2Layout title={title} description="Versions of page sections under review. Not part of the live site." noindex>
+  {view === 'frame' && Section && (
+    <main class={lab!.frame.main}>
+      <div class={lab!.frame.inner} style="padding-block: 24px">
+        <Section {...props} only={version} />
+      </div>
+    </main>
+    <style is:inline set:html={`astro-dev-toolbar{display:none!important}`} />
+  )}
+
+  {view === 'index' && (
+    <main class="mm-container lab-page">
+      <span class="mm-label">Lab</span>
+      <h1 class="mm-h2 lab-h"><span class="mm-dim">Sections with versions.</span> Pick one to compare</h1>
+      <p class="mm-body lab-sub">Dev and PR previews only. The live site shows each section’s default.</p>
+      <ul class="lab-list">
+        {labs.map((l) => (
+          <li><a href={`/lab/${l.id}`}><span class="mm-h4">{l.title}</span><span class="mm-micro">{l.versions.length} versions · on {l.page}</span></a></li>
+        ))}
+      </ul>
+    </main>
+  )}
+
+  {view === 'compare' && lab && (
+    <main class="lab-page lab-wide" data-lab-compare>
+      <a class="mm-micro lab-back" href="/lab">All sections</a>
+      <span class="mm-label">Lab · {lab.page}</span>
+      <h1 class="mm-h2 lab-h">{lab.title}</h1>
+      <div class="lab-tools">
+        <div class="lab-seg" role="group" aria-label="Width">
+          <button type="button" aria-pressed="true" data-width="1280">Desktop</button>
+          <button type="button" aria-pressed="false" data-width="390">Phone</button>
+        </div>
+        <span class="mm-micro">Live default: {lab.default.toUpperCase()}</span>
+      </div>
+      <div class="lab-grid">
+        {lab.versions.map((v) => (
+          <section class="lab-v" aria-labelledby={`lab-v-${v.key}`}>
+            <header class="lab-v-head">
+              <h2 class="mm-h4" id={`lab-v-${v.key}`}><span class="lab-key">{v.key.toUpperCase()}</span>{v.label}{v.key === lab.default && <span class="mm-micro lab-default">Default</span>}</h2>
+              <a class="mm-micro" href={`${lab.page}?v=${lab.id}:${v.key}`}>Open on page</a>
+            </header>
+            <p class="mm-small lab-idea">{v.idea}</p>
+            <div class="lab-frame"><iframe src={`/lab/${lab.id}/${v.key}`} title={`${lab.title}, version ${v.key.toUpperCase()}`} loading="lazy"></iframe></div>
+          </section>
+        ))}
+      </div>
+    </main>
+  )}
+</V2Layout>
+
+{view !== 'frame' && (
+  <style is:inline set:html={`
+  .lab-page{padding-block:var(--mm-space-10) var(--mm-space-11)}
+  .lab-wide{width:100%;padding-inline:max(var(--mm-gutter),16px)}
+  .lab-h{margin:var(--mm-space-5) 0 0;max-width:none}
+  .lab-sub{margin:var(--mm-space-4) 0 0;color:var(--mm-text-muted)}
+  .lab-back{display:table;margin-bottom:var(--mm-space-6);color:var(--mm-text-muted)}
+  .lab-list{list-style:none;margin:var(--mm-space-8) 0 0;padding:0;border-top:1px solid var(--mm-hair)}
+  .lab-list li{border-bottom:1px solid var(--mm-hair)}
+  .lab-list a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--mm-space-5);padding:var(--mm-space-5) 0;color:var(--mm-text);text-decoration:none}
+  .lab-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--mm-space-5);margin-top:var(--mm-space-6)}
+  .lab-seg{display:inline-flex;padding:3px;border:1px solid var(--mm-hair);border-radius:var(--mm-radius-md)}
+  .lab-seg button{padding:8px 14px;border:0;border-radius:var(--mm-radius-sm);background:none;color:var(--mm-text-muted);font:inherit;font-size:var(--mm-type-ui);cursor:pointer}
+  .lab-seg button[aria-pressed=true]{background:var(--mm-text);color:var(--mm-bg)}
+  .lab-seg button:focus-visible{outline:2px solid var(--mm-focus);outline-offset:2px}
+  .lab-grid{display:grid;gap:var(--mm-space-9);margin-top:var(--mm-space-8)}
+  .lab-phone .lab-grid{grid-template-columns:repeat(auto-fill,minmax(0,390px));gap:var(--mm-space-7)}
+  .lab-v-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--mm-space-4)}
+  .lab-v-head h2{display:flex;align-items:baseline;gap:var(--mm-space-3);margin:0}
+  .lab-v-head a{color:var(--mm-text-muted)}
+  .lab-key{font-family:var(--mm-font-mono);font-size:var(--mm-type-data);color:var(--mm-text-faint)}
+  .lab-default{padding:2px 6px;border:1px solid var(--mm-border);border-radius:var(--mm-radius-sm)}
+  .lab-idea{margin:var(--mm-space-2) 0 var(--mm-space-4);color:var(--mm-text-muted);max-width:70ch}
+  .lab-frame{position:relative;overflow:hidden;border:1px solid var(--mm-hair);border-radius:var(--mm-radius-md);background:var(--mm-bg)}
+  .lab-frame iframe{display:block;border:0;transform-origin:0 0;background:var(--mm-bg)}
+  `} />
+)}
+
+{view === 'compare' && (
+  <script is:inline>
+  (() => {
+    const page = document.querySelector('[data-lab-compare]');
+    const buttons = [...document.querySelectorAll('[data-width]')];
+    const frames = [...document.querySelectorAll('.lab-frame iframe')];
+    let width = 1280;
+    try { width = Number(sessionStorage.getItem('lab-width')) || 1280; } catch {}
+    // Each frame renders at the real width (so the page's own breakpoints
+    // apply), then shrinks to fit the column.
+    const fit = (f) => {
+      const box = f.parentElement;
+      const scale = Math.min(1, box.parentElement.clientWidth / width);
+      let h = 400;
+      try { h = f.contentDocument.documentElement.scrollHeight; } catch {}
+      f.style.width = width + 'px';
+      f.style.height = h + 'px';
+      f.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+      box.style.width = width * scale + 'px';
+      box.style.height = h * scale + 'px';
+    };
+    const fitAll = () => frames.forEach(fit);
+    const set = (w) => {
+      width = w;
+      page.classList.toggle('lab-phone', w < 768);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.width) === w)));
+      try { sessionStorage.setItem('lab-width', String(w)); } catch {}
+      fitAll();
+      setTimeout(fitAll, 400);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.width))));
+    frames.forEach((f) => f.addEventListener('load', () => {
+      try { f.contentDocument.querySelectorAll('a[href]').forEach((a) => { a.target = '_top'; }); } catch {}
+      fit(f);
+      setTimeout(() => fit(f), 1200);
+    }));
+    addEventListener('resize', fitAll);
+    set(width);
+  })();
+  </script>
+)}

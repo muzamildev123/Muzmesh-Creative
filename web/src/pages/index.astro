@@ -9,14 +9,17 @@ import Faq from '@/components/home/Faq.astro';
 import LaunchBrief from '@/components/home/LaunchBrief.astro';
 import HomeFooter from '@/components/home/HomeFooter.astro';
 import { getHome, tokens, plain } from '@/lib/home';
+import { launchKitService } from '@/lib/seo';
 import faqJs from '@/scripts/home/faq.js?raw';
 import footerJs from '@/scripts/home/footer.js?raw';
 
 const c = await getHome();
 const t = tokens(c);
+const description = plain(c.seo.description, t);
+const schema = [launchKitService(c.prices, [], new URL('/', Astro.site), 'AI Starter Kit', description)];
 ---
 
-<HomeLayout title={plain(c.seo.title, t)} description={plain(c.seo.description, t)}>
+<HomeLayout title={plain(c.seo.title, t)} description={description} schema={schema}>
   <Story c={c} t={t} />
   <Referral c={c} t={t} />
   <Faq c={c} t={t} />

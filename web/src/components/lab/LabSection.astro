@@ -1,0 +1,37 @@
+---
+// Wraps the versions of one section. Each version is a named slot (a, b, c…).
+// Production: renders only the default version, with no wrapper.
+// Lab on: renders every version, the default showing, so the switcher pill
+// (LabPill.astro) can swap them in place. `only` renders one version alone
+// (used by the lab pages).
+import { LAB, type LabVersion } from '@/lib/lab';
+
+interface Props {
+  id: string;
+  title: string;
+  versions: LabVersion[];
+  default: string;
+  only?: string;
+}
+const { id, title, versions, default: fallback, only } = Astro.props;
+
+const pick = only ?? fallback;
+const html = LAB && !only
+  ? await Promise.all(versions.map(async (v) => ({ ...v, html: await Astro.slots.render(v.key) })))
+  : [];
+const single = !LAB || only ? await Astro.slots.render(pick) : '';
+---
+
+{LAB && !only ? (
+  <div class="lab-section" data-lab={id} data-lab-title={title} data-lab-default={fallback} data-lab-versions={JSON.stringify(versions.map(({ key, label }) => ({ key, label })))}>
+    {html.map((v) => (
+      <div class="lab-version" data-lab-version={v.key} hidden={v.key !== fallback}>
+        <Fragment set:html={v.html} />
+      </div>
+    ))}
+  </div>
+) : (
+  <Fragment set:html={single} />
+)}
+
+{LAB && !only && <style is:inline set:html={`.lab-section,.lab-version{display:contents}.lab-version[hidden]{display:none}`} />}

@@ -12,24 +12,26 @@ import Faq from '@/components/v2/Faq.astro';
 import FinalCta from '@/components/v2/FinalCta.astro';
 import Footer from '@/components/v2/Footer.astro';
 import { getHome, tokens, plain } from '@/lib/home';
-import { seoV2 } from '@/data/home-v2';
+import { seoV2, faqV2, pricingV2 } from '@/data/home-v2';
+import { launchKitService, faqPage } from '@/lib/seo';
+import { bookingFor } from '@/lib/booking';
 import curtainJs from '@/scripts/v2/curtain.js?raw';
 
 const c = await getHome();
 const t = tokens(c);
-const booking = c.brief.bookingUrl || import.meta.env.PUBLIC_BOOKING_URL || '/#launch-brief';
-const url = URL.parse(booking);
-const calPath = url?.protocol === 'https:' && ['cal.com', 'app.cal.com'].includes(url.host)
-  ? url.pathname.match(/^\/(team\/)?([\w-]+)\/([\w-]+)\/?$/)
-  : null;
-const calEvent = calPath ? {
-  [calPath[1] ? 'teamSlug' : 'username']: calPath[2],
-  eventTypeSlug: calPath[3],
-} : undefined;
+const { booking, calEvent } = bookingFor(c.brief.bookingUrl, '/#launch-brief');
 const bookingCta = calEvent ? '#book' : booking;
+
+// What search engines and AI assistants read about the offer and the FAQ.
+// /v2 is noindex until it replaces /, so these point at the final URL.
+const home = new URL('/', Astro.site);
+const schema = [
+  launchKitService(c.prices, pricingV2.plans[0].items.map((x) => plain(x, t)), home),
+  faqPage(home, faqV2.items.map(({ question, answer }) => ({ question: plain(question, t), answer: plain(answer, t) }))),
+];
 ---
 
-<V2Layout title={plain(seoV2.title, t)} description={plain(seoV2.description, t)} noindex>
+<V2Layout title={plain(seoV2.title, t)} description={plain(seoV2.description, t)} noindex schema={schema}>
   <Hero booking={bookingCta} t={t} />
   <Proof />
   <Kit c={c} />

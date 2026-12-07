@@ -265,6 +265,10 @@ export const finalCtaV2 = {
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
     times: 'Pick a time',
+    night: 'Night',
+    morning: 'Morning',
+    afternoon: 'Afternoon',
+    evening: 'Evening',
     timeZoneLabel: 'Your time zone',
     details: 'Your details',
     name: 'Name',
@@ -331,6 +335,5 @@ export const proofV2 = {
   line2: 'See the launches.',
   intro: 'Real projects, real numbers, shown with each client’s OK.',
   cardLink: 'Read the case study',
-  allLink: 'See all our work',
   max: 3,
 };
