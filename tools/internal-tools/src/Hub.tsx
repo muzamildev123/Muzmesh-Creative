@@ -62,7 +62,7 @@ const cards: ToolCardDetails[] = [
     summary: 'Read enquiries from the homepage launch brief and contact form.',
     features: [],
     meta: [],
-    href: '/website-submissions/',
+    href: 'https://muzmesh-website-inbox.vercel.app/website-submissions/',
     action: 'Open website submissions',
     teamOnly: true,
   },
