@@ -73,7 +73,7 @@ export default function ContactForm() {
       <div className="rounded-2xl border border-line bg-surface p-8">
         <h2 className="text-2xl font-bold">Thanks, we got it.</h2>
         <p className="mt-2 text-muted">We’ll reply within one business day.</p>
-        <a className="underline" data-track="cta_click" data-location="contact-booking" href="/book">Book a 15-minute call</a>
+        <a className="underline" data-track="cta_click" data-location="contact-booking" href="/contact#book">Book a 15-minute call</a>
       </div>
     );
   }

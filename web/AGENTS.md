@@ -13,12 +13,8 @@ a page file is missing from this table or listed here but deleted.
 |---|---|---|---|
 | `/contact` | `pages/contact.astro` | PageNav, BookingCalendar, Footer | `data/contact-v2.ts`; lead form posts to `lib/lead-endpoint.ts` |
 | `/privacy`, `/terms` | `pages/privacy.astro`, `pages/terms.astro` | `components/v2/Legal.astro`, Footer | `data/legal-v2.ts` |
-| `/lab/...` | `pages/lab/[...path].astro` | `components/lab/`, `lab/registry.ts` | each section's `lab/<id>/versions.ts` |
 | `/llms.txt` | `pages/llms.txt.ts` | | `data/site.ts`, `lib/home.ts` |
 | `/` | `pages/index.astro` | `layouts/V2Layout.astro`, `components/v2/` | `data/home-v2.ts`, Sanity |
-| `/about`, `/how-we-work`, `/referral` (old, to be retired) | `pages/about.astro`, `pages/how-we-work.astro`, `pages/referral.astro` | `layouts/BaseLayout.astro`, `components/` | `data/site.ts` |
-| `/services`, `/services/<pillar>` (old, to be retired) | `pages/services/index.astro`, `pages/services/[pillar].astro` | `layouts/BaseLayout.astro`, `components/` | `data/site.ts` |
-| `/industries`, `/industries/<slug>` (old, to be retired) | `pages/industries/index.astro`, `pages/industries/[slug].astro` | `layouts/BaseLayout.astro`, `components/` | `content/industries` |
 | 404 (old style) | `pages/404.astro` | `layouts/HomeLayout.astro` | `lib/home.ts` |
 
 Shared pieces:
@@ -73,4 +69,3 @@ them in the lab instead of replacing the section:
   First run: `npx playwright install chromium`.
 - Look at the screenshots, not just the PASS line.
 
-| `/book` | `pages/book.astro` | PageNav, BookingCalendar, Footer | Cal.com |

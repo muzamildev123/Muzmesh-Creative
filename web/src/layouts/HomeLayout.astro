@@ -3,8 +3,6 @@
 // doesn't use BaseLayout or the Tailwind base styles.
 import '@/styles/home.css';
 import Tracking from '@/components/Tracking.astro';
-import LabPill from '@/components/lab/LabPill.astro';
-import { LAB } from '@/lib/lab';
 import { seoTitle, seoDescription, pageGraph, jsonLd } from '@/lib/seo';
 
 interface Props {
@@ -58,6 +56,5 @@ const ogImage = new URL('/og-image.png', Astro.site);
   </head>
   <body>
     <slot />
-    {LAB && <LabPill />}
   </body>
 </html>
