@@ -72,10 +72,23 @@ export function trackJourney() {
       analyticsEvent('section_view', { section: section.id });
       observer.unobserve(section);
     }
-  }, { threshold: 0.25 });
+  }, { threshold: 0.01 });
   document.querySelectorAll<HTMLElement>('main section[id], section.v2-hero[id]').forEach(section => {
     if (allowed.has(section.id)) observer.observe(section);
   });
+  const milestones = new Set<number>();
+  const measureScroll = () => {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    if (height <= 0) return;
+    const depth = Math.min(100, Math.round(window.scrollY / height * 100));
+    for (const percent of [25, 50, 75]) {
+      if (depth >= percent && !milestones.has(percent)) {
+        milestones.add(percent);
+        analyticsEvent('scroll_milestone', { percent: String(percent) });
+      }
+    }
+  };
+  window.addEventListener('scroll', measureScroll, { passive: true });
   document.addEventListener('toggle', event => {
     const details = event.target;
     if (!(details instanceof HTMLDetailsElement) || !details.open) return;
