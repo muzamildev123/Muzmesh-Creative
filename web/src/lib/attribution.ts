@@ -60,3 +60,44 @@ export function trackCampaignClicks() {
     analyticsEvent('cta_click', { placement });
   });
 }
+
+
+// Only fixed section IDs and controlled labels are sent; never send page text or input values.
+export function trackJourney() {
+  const allowed = new Set(['hero', 'work', 'kit', 'how', 'guarantees', 'pricing', 'faq', 'book', 'message']);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const section = entry.target as HTMLElement;
+      analyticsEvent('section_view', { section: section.id });
+      observer.unobserve(section);
+    }
+  }, { threshold: 0.01 });
+  document.querySelectorAll<HTMLElement>('main section[id], section.v2-hero[id]').forEach(section => {
+    if (allowed.has(section.id)) observer.observe(section);
+  });
+  const milestones = new Set<number>();
+  const measureScroll = () => {
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    if (height <= 0) return;
+    const depth = Math.min(100, Math.round(window.scrollY / height * 100));
+    for (const percent of [25, 50, 75]) {
+      if (depth >= percent && !milestones.has(percent)) {
+        milestones.add(percent);
+        analyticsEvent('scroll_milestone', { percent: String(percent) });
+      }
+    }
+  };
+  window.addEventListener('scroll', measureScroll, { passive: true });
+  document.addEventListener('toggle', event => {
+    const details = event.target;
+    if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+    const faq = details.closest('#faq');
+    if (faq) {
+      const index = Array.from(faq.querySelectorAll('details')).indexOf(details);
+      analyticsEvent('faq_open', { item: String(index + 1) });
+    } else if (details.classList.contains('v2-guard-terms')) {
+      analyticsEvent('guarantee_terms_open', {});
+    }
+  }, true);
+}
