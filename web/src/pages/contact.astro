@@ -1,23 +1,246 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import Section from '@/components/Section.astro';
-import ContactForm from '@/components/ContactForm';
+// v2 contact page: book a 15-minute call (the real Cal.com calendar) or send
+// one line, then what happens after you book. Copy in src/data/contact-v2.ts.
+import V2Layout from '@/layouts/V2Layout.astro';
+import PageNav from '@/components/v2/PageNav.astro';
+import BookingCalendar from '@/components/v2/BookingCalendar.astro';
+import Footer from '@/components/v2/Footer.astro';
+import { contactV2 as c } from '@/data/contact-v2';
 import { site } from '@/data/site';
+import { getHome } from '@/lib/home';
+import { bookingFor } from '@/lib/booking';
+
+const home = await getHome();
+const { booking, calEvent, external } = bookingFor(home.brief.bookingUrl);
+// The calendar shows when booking is a Cal.com event (or a local preview in dev).
+const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
 ---
 
-<BaseLayout
-  title="Book a Call"
-  description="Tell us about your business and book a free 20-minute call with MuzMesh Creative."
->
-  <PageHeader
-    title="Book a 20-minute call"
-    intro="Tell us a little about your business. We reply within one business day with a link to book."
-  />
-  <Section>
-    <ContactForm client:visible />
-    <p class="mt-8 text-sm text-muted">
-      Prefer email? <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
-    </p>
-  </Section>
-</BaseLayout>
+<V2Layout title={`${c.seoTitle} | MuzMesh Creative`} description={c.description} schemaType="ContactPage">
+  <PageNav booking={showCalendar ? '#book' : booking} location="contact-nav" />
+
+  <main class="v2-contact">
+    <section class="mm-container v2-contact-head" aria-labelledby="v2-contact-h">
+      <span class="mm-label">{c.eyebrow}</span>
+      <h1 class="mm-display v2-contact-h" id="v2-contact-h">
+        <span class="mm-dim">{c.line1}</span> {c.line2}<span class="v2-stop">.</span>
+      </h1>
+      <p class="mm-lead v2-contact-intro">{c.intro}</p>
+      <p class="mm-small v2-contact-reply"><i class="mm-live" aria-hidden="true"></i>{c.reply}</p>
+
+      <!-- what happens next: the homepage's 3-step strip -->
+      <div class="v2-contact-next">
+        <h2 class="mm-label is-quiet v2-days-h">{c.next.label}</h2>
+        <ol class="v2-plan">
+          {c.next.steps.map((step, i) => (
+            <li>
+              <div class="v2-plan-head">
+                <span class="mm-micro v2-plan-num"><span class="v2-sr">Step </span>{String(i + 1).padStart(2, '0')}</span>
+                <i class:list={['v2-plan-line', { 'is-end': i === c.next.steps.length - 1 }]} aria-hidden="true" />
+              </div>
+              <span class="v2-plan-text">{step.title}</span>
+              <span class="mm-small v2-contact-step">{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="mm-container v2-contact-doors" data-contact-doors>
+      <div class="v2-contact-bar">
+      <div class="v2-contact-switch" role="tablist" aria-label={c.switchLabel} hidden data-switch>
+        <button type="button" role="tab" id="tab-call" aria-controls="book" aria-selected="true" data-tab="book">{c.call.tab}</button>
+        <button type="button" role="tab" id="tab-message" aria-controls="message" aria-selected="false" tabindex="-1" data-tab="message">{c.form.tab}</button>
+      </div>
+      </div>
+
+      <div class="v2-contact-stack">
+      <section class="v2-contact-panel v2-contact-call" id="book" role="tabpanel" aria-labelledby="tab-call v2-contact-call-h">
+        <h2 class="mm-h4 v2-contact-door-h" id="v2-contact-call-h">{c.call.title}</h2>
+        {showCalendar ? (
+          <BookingCalendar calEvent={calEvent} booking={calEvent ? booking : undefined} />
+        ) : (
+          <a class="mm-btn is-primary" href={booking} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} data-track="cta_click" data-location="contact">
+            {c.call.tab}
+          </a>
+        )}
+      </section>
+
+      <section class="v2-contact-panel v2-contact-line" id="message" role="tabpanel" aria-labelledby="tab-message v2-contact-line-h">
+        <div class="v2-contact-line-copy">
+          <h2 class="mm-h4 v2-contact-door-h" id="v2-contact-line-h">{c.form.title}</h2>
+          <p class="mm-body-lg">{c.form.note}</p>
+        </div>
+
+        <div class="v2-contact-line-form">
+        <form
+          class="v2-contact-form"
+          data-contact-form
+          data-email={site.email}
+          data-missing={c.form.missing}
+          data-bad-email={c.form.badEmail}
+          data-error-text={c.form.error}
+          novalidate
+        >
+          <label class="is-half">
+            <span class="mm-small">{c.form.name}</span>
+            <input class="mm-input" name="name" autocomplete="name" required maxlength="150" />
+          </label>
+          <label class="is-half">
+            <span class="mm-small">{c.form.email}</span>
+            <input class="mm-input" name="email" type="email" autocomplete="email" required maxlength="254" />
+          </label>
+          <label class="is-wide">
+            <span class="mm-small">{c.form.business}</span>
+            <input class="mm-input" name="business" autocomplete="organization" required maxlength="150" placeholder={c.form.businessHint} />
+          </label>
+          <label class="is-wide v2-contact-grow">
+            <span class="mm-small">{c.form.launch}</span>
+            <textarea class="mm-input" name="launch" rows="3" maxlength="500" placeholder={c.form.launchHint}></textarea>
+          </label>
+          {/* bots fill this; people never see it */}
+          <label class="v2-contact-trap" aria-hidden="true">
+            Company URL <input name="company_url" tabindex="-1" autocomplete="off" />
+          </label>
+          <p class="mm-small v2-contact-error is-wide" role="alert" data-error></p>
+          <button class="mm-btn is-primary is-wide" type="submit" data-send data-label={c.form.send} data-busy={c.form.sending}>{c.form.send}</button>
+        </form>
+
+        <div class="v2-contact-sent" data-sent hidden tabindex="-1">
+          <p class="mm-h4">{c.form.sentTitle}</p>
+          <p class="mm-body-lg">{c.form.sentNote}</p>
+          <button class="mm-link v2-contact-again" type="button" data-again>{c.form.again}</button>
+        </div>
+        </div>
+      </section>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer home="/" />
+</V2Layout>
+
+<script>
+  import { leadAttribution, analyticsEvent } from '@/lib/attribution';
+  import { leadEndpoint } from '@/lib/lead-endpoint';
+
+  // One door at a time: the switch shows the calendar or the message form.
+  // Without JavaScript both stay on the page, one under the other.
+  const doors = document.querySelector<HTMLElement>('[data-contact-doors]');
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  if (doors && tabs.length) {
+    const open = (id: string, focus = false) => {
+      for (const tab of tabs) {
+        const on = tab.dataset.tab === id;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        document.getElementById(tab.dataset.tab!)!.hidden = !on;
+        if (on && focus) tab.focus();
+      }
+    };
+    doors.classList.add('is-switch');
+    document.querySelector<HTMLElement>('[data-switch]')!.hidden = false;
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        open(tab.dataset.tab!);
+        analyticsEvent('contact_option_selected', { option: tab.dataset.tab! });
+        history.replaceState(null, '', tab.dataset.tab === 'message' ? '#message' : location.pathname);
+      });
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        open(next.dataset.tab!, true);
+        analyticsEvent('contact_option_selected', { option: next.dataset.tab! });
+      });
+    });
+    open(location.hash === '#message' ? 'message' : 'book');
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const sent = document.querySelector<HTMLElement>('[data-sent]');
+  const error = document.querySelector<HTMLElement>('[data-error]');
+  const send = document.querySelector<HTMLButtonElement>('[data-send]');
+  const opened = Date.now();
+  let requestId: string | undefined;
+  let sending = false;
+
+  if (form && sent && error && send) {
+    form.addEventListener('input', () => analyticsEvent('lead_form_start', { form: 'contact' }), { once: true });
+    const show = (message: string) => { error.textContent = message; };
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      const data = new FormData(form);
+      const value = (name: string) => String(data.get(name) ?? '').trim();
+      const done = () => { form.hidden = true; sent.hidden = false; sent.focus(); };
+
+      // Honeypot or an instant submit: a bot. Look done, send nothing.
+      if (value('company_url') || Date.now() - opened < 3000) return done();
+
+      for (const name of ['name', 'email', 'business']) field(name).removeAttribute('aria-invalid');
+      const missing = ['name', 'email', 'business'].filter((name) => !value(name));
+      if (missing.length) {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'missing_fields' });
+        missing.forEach((name) => field(name).setAttribute('aria-invalid', 'true'));
+        field(missing[0]).focus();
+        return show(form.dataset.missing ?? '');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'invalid_email' });
+        field('email').setAttribute('aria-invalid', 'true');
+        field('email').focus();
+        return show(form.dataset.badEmail ?? '');
+      }
+
+      const endpoint = leadEndpoint(location.origin);
+      const failed = `${form.dataset.errorText} ${form.dataset.email}.`;
+      if (!endpoint) { analyticsEvent('lead_form_error', { form: 'contact', reason: 'unavailable' }); return show(failed); }
+
+      analyticsEvent('lead_form_submit', { form: 'contact' });
+      sending = true;
+      show('');
+      send.textContent = send.dataset.busy ?? '';
+      send.setAttribute('aria-busy', 'true');
+      try {
+        requestId ??= crypto.randomUUID();
+        // The lead endpoint accepts the short brief under its launch-brief source
+        // (name, business, email); /contact is reserved for the long form.
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            attribution: leadAttribution(), form: 'contact', request_id: requestId,
+            company_url: value('company_url'),
+            name: value('name'),
+            email: value('email'),
+            company: value('business'),
+            building: value('launch'),
+            needs: [],
+            source: '/#launch-brief',
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        analyticsEvent('generate_lead', { form: 'contact' });
+        requestId = undefined;
+        form.reset();
+        done();
+      } catch {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'submission_failed' });
+        show(failed);
+      } finally {
+        sending = false;
+        send.textContent = send.dataset.label ?? '';
+        send.removeAttribute('aria-busy');
+      }
+    });
+
+    document.querySelector('[data-again]')?.addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false;
+      field('name').focus();
+    });
+  }
+</script>

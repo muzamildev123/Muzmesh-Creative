@@ -15,6 +15,7 @@ type ToolCardDetails = ToolDestination & {
   features: string[]
   meta: [string, string][]
   secondaryLink?: ToolDestination
+  teamOnly?: boolean
 }
 
 const cards: ToolCardDetails[] = [
@@ -54,6 +55,16 @@ const cards: ToolCardDetails[] = [
     meta: [['Records', 'Sales prospects']],
     href: salesPath,
     action: 'Open sales prospects',
+  },
+  {
+    name: 'Website Submissions',
+    icon: 'pipeline',
+    summary: 'Read enquiries from the homepage launch brief and contact form.',
+    features: [],
+    meta: [],
+    href: 'https://muzmesh-website-inbox.vercel.app/website-submissions/',
+    action: 'Open website submissions',
+    teamOnly: true,
   },
   {
     name: 'Goals & Tasks',
@@ -158,7 +169,7 @@ function ToolActions({ destination }: { destination: ToolDestination }) {
 
 function ToolCard({ card, demo }: { card: ToolCardDetails; demo: boolean }) {
   const internal = isInternalTool(card.href)
-  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/goals/' ? 'Public view' : 'Public editing']
+  const data = demo ? ['Data', 'Demo data'] : ['Access', card.href === '/calendar/' ? 'Public editing' : card.teamOnly || card.href === salesPath ? 'Team sign-in' : 'Public view']
   const metadata = internal ? [...card.meta, data] : card.meta
   return <article className="hub-card">
     <div className="hub-card-top">

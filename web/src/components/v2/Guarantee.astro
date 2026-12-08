@@ -1,0 +1,92 @@
+---
+// v2 homepage guarantee section: three promises, each with what happens if we
+// break it and what that costs us (risk reversal). Terms: docs/positioning.md section 3.
+import { guaranteeV2 as g } from '@/data/home-v2';
+import { rich } from '@/lib/home';
+
+interface Props {
+  booking: string;
+  t: Record<string, string>;
+}
+const { booking, t } = Astro.props;
+const external = /^https?:/.test(booking);
+---
+
+<section class="mm-section v2-flow v2-guard" id="guarantees" data-guard aria-labelledby="v2-guard-h">
+  <div class="mm-container v2-wide">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class="mm-split">
+      <div>
+        <span class="mm-label">{g.eyebrow}</span>
+        <h2 class="mm-h2 v2-guard-h" id="v2-guard-h"><span class="mm-dim">{g.line1}</span> {g.line2}<span class="v2-stop">.</span></h2>
+      </div>
+      <p class="mm-lead">{g.intro}</p>
+    </div>
+
+    <ol class="v2-guard-grid">
+      {g.cards.map((card, i) => (
+        <li class="v2-guard-card" style={`--k:${i}`}>
+          <span class="v2-guard-badge" aria-hidden="true">
+            <svg class="v2-guard-icon" viewBox="0 0 20 20">
+              {card.icon === 'clock' && (<><circle cx="10" cy="10" r="7.25" /><path class="v2-guard-draw" d="M10 5.75V10l2.75 1.75" /></>)}
+              {card.icon === 'redo' && (<><path d="M15.75 9.5a5.75 5.75 0 1 1-1.7-4.05" /><path class="v2-guard-draw" d="M15.75 3.75v3.5h-3.5" /></>)}
+              {card.icon === 'lock' && (<><rect x="4" y="9" width="12" height="8.25" rx="2" /><path class="v2-guard-draw" d="M7 9V6.25a3 3 0 0 1 5.85-.95" /></>)}
+            </svg>
+          </span>
+          <h3 class="v2-guard-title">{card.title}</h3>
+          <p class="v2-guard-body" set:html={rich(card.body, t)} />
+          <p class="mm-micro v2-guard-cost">
+            <span>{card.costLabel}</span>
+            {card.cost && <span class="v2-guard-cost-value" set:html={rich(card.cost, t)} />}
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    <details class="v2-guard-terms">
+      <summary class="mm-micro">
+        {g.termsLabel}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+      </summary>
+      <ol>
+        {g.terms.map((term) => <li set:html={rich(term, t)} />)}
+      </ol>
+    </details>
+
+    <div class="v2-guard-ask">
+      <a
+        class="mm-btn is-ghost v2-guard-cta"
+        href={booking}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener' : undefined}
+        data-track="cta_click"
+        data-location="guarantees"
+      >
+        {g.cta}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+      </a>
+      <p class="mm-small v2-guard-ask-note">{g.ctaNote}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The cards rise in once, when they scroll into view. Without JavaScript or
+  // with reduced motion they simply show.
+  const guard = document.querySelector<HTMLElement>('[data-guard]');
+  if (guard && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    guard.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.2 },
+    );
+    io.observe(guard);
+    guard.querySelectorAll('.v2-guard-card, .v2-thread').forEach((el) => io.observe(el));
+  }
+</script>

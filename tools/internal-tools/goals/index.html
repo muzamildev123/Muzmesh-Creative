@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>Goals &amp; Tasks · MuzMesh</title>
     <link rel="stylesheet" href="/brand/tokens.css">
     <link rel="stylesheet" href="/brand/brand.css">
@@ -18,6 +21,7 @@
         </a>
         <div class="top-actions">
           <div class="sync micro" role="status"><i class="dot" id="syncDot" aria-hidden="true"></i><span id="syncText">Connecting to workspace</span></div>
+          <button class="btn small" type="button" id="lockPlanningAccess" hidden>Exit team mode</button>
         </div>
       </header>
 
@@ -54,7 +58,7 @@
           <div class="field"><label for="tPrio">Priority</label><select id="tPrio"><option>Normal</option><option>High</option><option>Low</option></select></div>
           <div class="field"><label for="tCat">Category</label><select id="tCat"></select></div>
           <div class="field"><label for="tPlan">Planned for</label><input id="tPlan" type="date"></div>
-          <div class="field"><label for="tLink">Link</label><input id="tLink" type="url" placeholder="https://"></div>
+          <div class="field" data-team-only><label for="tLink">Link</label><input id="tLink" type="url" placeholder="https://"></div>
         </form>
         <div class="formfoot">
           <p class="note" id="tNote">Saves in this workspace.</p>
@@ -173,10 +177,10 @@
           <label for="xPlan">Planned</label><input id="xPlan" type="date">
           <label for="xGoal">Goal</label><select class="xin" id="xGoal"></select>
           <label for="xMile">Milestone</label><select class="xin" id="xMile"></select>
-          <label for="xBlocked">Blocked by</label><input id="xBlocked" maxlength="500" placeholder="Nothing" autocomplete="off" data-text="blockedBy">
-          <label for="xLink">Link</label><span class="xlink"><input id="xLink" type="url" placeholder="https://" autocomplete="off" data-text="link"><a id="xLinkOpen" target="_blank" rel="noopener" hidden>Open</a></span>
+          <label for="xBlocked" data-team-only>Blocked by</label><input id="xBlocked" data-team-only maxlength="500" placeholder="Nothing" autocomplete="off" data-text="blockedBy">
+          <label for="xLink" data-team-only>Link</label><span class="xlink" data-team-only><input id="xLink" type="url" placeholder="https://" autocomplete="off" data-text="link"><a id="xLinkOpen" target="_blank" rel="noopener" hidden>Open</a></span>
         </div>
-        <section aria-labelledby="xNotesHead"><h3 class="micro" id="xNotesHead">Notes</h3><div class="xnotes" id="xNotes"></div></section>
+        <section aria-labelledby="xNotesHead" data-team-only><h3 class="micro" id="xNotesHead">Notes</h3><div class="xnotes" id="xNotes"></div></section>
         <section id="xRelBox" aria-labelledby="xRelHead"><h3 class="micro" id="xRelHead">Related tasks</h3><p class="note" id="xRelWhy"></p><ul class="xrel" id="xRel"></ul></section>
         <section><div class="xfoot"><a id="xSource" target="_blank" rel="noopener">Open source record</a><span id="xDel"></span></div></section>
       </div>

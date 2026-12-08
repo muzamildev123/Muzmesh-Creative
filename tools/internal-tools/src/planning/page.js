@@ -3,10 +3,13 @@ import '@fontsource-variable/jetbrains-mono'
 import './planning.css'
 import { demo, supabase } from '../workspace'
 import { readPlanning, changePlanning, demoPeople } from './storage'
+import { hasPlanningEditAccess, planningEditor } from './access'
 
 /* UI from the MuzMesh Goals & Tasks reference. The workspace owns its storage. */
 let TEAM = demo ? demoPeople : {};
-const readOnly = !demo;
+const teamMode = !demo && await hasPlanningEditAccess();
+const publicMode = !demo && !teamMode;
+let readOnly = publicMode;
 const TASK_STATUSES = ['To do', 'Doing', 'Blocked', 'Done'];
 const VIEWS = ['today', 'week', 'board', 'goals'];
 const requestedView = new URLSearchParams(location.search).get('view');
@@ -761,12 +764,17 @@ function render() {
   if (readOnly) lockEditingControls();
 }
 
+const lockedControls = new Set();
 function lockEditingControls() {
   const wrap = $('.wrap');
   const viewControls = '.tab, [data-nav], [data-tray], [data-fold], [data-who], [data-taskf], [data-clearfilters], [data-group], #prevMonth, #nextMonth, #catFilter, #goalFilter';
   for (const control of wrap.querySelectorAll('button, select, input')) {
-    if (!control.matches(viewControls)) control.disabled = true;
+    if (!control.disabled && !control.matches(viewControls)) {
+      lockedControls.add(control);
+      control.disabled = true;
+    }
   }
+  for (const control of lockedControls) if (!control.isConnected) lockedControls.delete(control);
   for (const task of wrap.querySelectorAll('[title="Drag to move"]')) task.removeAttribute('title');
 }
 
@@ -782,7 +790,16 @@ let refreshQueued = false;
 let pendingWrites = 0;
 
 function publish(snapshot, repaint = true) {
-  TEAM = readOnly
+  if (publicMode) {
+    readOnly = snapshot.editable !== true;
+    document.body.classList.toggle('public-board', readOnly);
+    $('#openTrash').hidden = readOnly;
+    if (!readOnly) {
+      for (const control of lockedControls) control.disabled = false;
+      lockedControls.clear();
+    }
+  }
+  TEAM = publicMode
     ? Object.fromEntries(Object.entries(snapshot.people).sort(([, a], [, b]) => a.localeCompare(b)))
     : snapshot.people;
   if (!state.loaded.goals && TEAM[store.get('gt.who')]) state.who = store.get('gt.who');
@@ -795,7 +812,7 @@ function publish(snapshot, repaint = true) {
   for (const task of state.tasks) task.milestoneIds = task.milestoneIds.filter((id) => activeMilestones.has(id));
   state.off = false;
   showNotice('');
-  setSync('on', demo ? 'Demo data · saved in this browser' : `Synced ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}${readOnly ? ' · Read-only' : ''}`);
+  setSync('on', demo ? 'Demo data · saved in this browser' : `Synced ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}${teamMode ? ' · Team mode' : readOnly ? ' · Read-only' : ' · Public editing'}`);
   if (repaint) render();
   if (view.id) loadNotes(view.id);
 }
@@ -804,7 +821,7 @@ async function refresh() {
   if (refreshing || pendingWrites) { refreshQueued = true; return; }
   refreshing = true;
   try {
-    const next = await readPlanning();
+    const next = await readPlanning(teamMode);
     if (!pendingWrites && (!snapshot || next.revision >= snapshot.revision)) {
       snapshot = next;
       publish(next);
@@ -827,7 +844,7 @@ async function write(command) {
   if (readOnly) throw new Error('This board is read-only.');
   pendingWrites++;
   try {
-    const next = await changePlanning(command);
+    const next = await changePlanning(command, teamMode);
     if (!snapshot || next.revision >= snapshot.revision) snapshot = next;
     return next;
   } finally {
@@ -1506,8 +1523,31 @@ $('#gForm').addEventListener('submit', async (e) => {
   finally { $('#gSave').disabled = false; $('#gNote').textContent = 'Saves in this workspace.'; }
 });
 
+/* ---------- team mode exit ---------- */
+function configurePlanningAccess() {
+  const lock = $('#lockPlanningAccess');
+  lock.hidden = !teamMode;
+  lock.onclick = async () => {
+    lock.disabled = true;
+    const { error } = await planningEditor.auth.signOut({ scope: 'local' });
+    if (error) {
+      lock.disabled = false;
+      toast('Could not exit team mode. Try again.');
+    }
+  };
+  planningEditor.auth.onAuthStateChange((event) => {
+    if (teamMode && event === 'SIGNED_OUT') {
+      const url = new URL(location.href);
+      url.searchParams.set('view', state.view);
+      location.replace(url);
+    }
+  });
+}
+
 /* ---------- boot ---------- */
-if (readOnly) {
+if (planningEditor) configurePlanningAccess();
+if (publicMode) {
+  for (const field of document.querySelectorAll('[data-team-only]')) field.hidden = true;
   document.body.classList.add('public-board');
   $('.intro .lead').textContent = 'What we’re aiming for this month, this week’s milestone, today’s goals and what each of us is doing.';
   $('#openTrash').hidden = true;
