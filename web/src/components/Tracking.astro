@@ -38,7 +38,8 @@ const bingVerify = import.meta.env.PUBLIC_BING_SITE_VERIFICATION; // Bing Webmas
 )}
 
 <script>
-  import { captureCampaign, trackCampaignClicks } from '@/lib/attribution';
+  import { captureCampaign, trackCampaignClicks, trackJourney } from '@/lib/attribution';
   captureCampaign();
   trackCampaignClicks();
+  trackJourney();
 </script>
