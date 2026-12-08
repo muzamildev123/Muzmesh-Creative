@@ -1,0 +1,45 @@
+---
+import { finalCtaV2 as call, heroV2 } from '@/data/home-v2';
+import BookingCalendar from './BookingCalendar.astro';
+
+interface Props {
+  booking: string;
+  calEvent?: Record<string, string>;
+}
+const { booking, calEvent } = Astro.props;
+const external = /^https?:/.test(booking);
+const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
+---
+
+<section class="mm-section v2-flow v2-close" id="book" aria-labelledby="v2-close-h">
+  <div class="mm-container">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class:list={['v2-close-layout', { 'has-calendar': showCalendar }]}>
+      <div class="v2-close-copy">
+        <span class="mm-label">{call.eyebrow}</span>
+        <h2 class="mm-h2 v2-close-h" id="v2-close-h"><span class="mm-dim">{call.line1}</span> {call.line2}</h2>
+        <p class="mm-lead">{call.intro}</p>
+        {showCalendar && <p class="mm-small v2-close-note">{call.note}</p>}
+      </div>
+
+      {showCalendar ? (
+        <BookingCalendar calEvent={calEvent} booking={calEvent ? booking : undefined} />
+      ) : (
+        <div class="v2-close-action">
+          <a
+            class="mm-btn is-primary"
+            href={booking}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener' : undefined}
+            data-track="cta_click"
+            data-location="final-cta"
+          >
+            {heroV2.primary}
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+          </a>
+          <p class="mm-small v2-close-note">{call.note}</p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

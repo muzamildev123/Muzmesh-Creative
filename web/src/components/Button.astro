@@ -1,15 +1,18 @@
 ---
 interface Props {
   href: string;
+  placement?: string;
   variant?: 'primary' | 'secondary';
   size?: 'sm' | 'md';
 }
 
-const { href, variant = 'primary', size = 'md' } = Astro.props;
+const { href, placement, variant = 'primary', size = 'md' } = Astro.props;
 ---
 
 <a
   href={href}
+  data-track={placement && 'cta_click'}
+  data-location={placement}
   class:list={[
     'inline-flex items-center justify-center rounded-lg font-semibold transition-colors',
     size === 'sm' ? 'px-4 py-2 text-sm' : 'px-6 py-3',
