@@ -36,3 +36,10 @@ const bingVerify = import.meta.env.PUBLIC_BING_SITE_VERIFICATION; // Bing Webmas
     })(window, document, 'clarity', 'script', clarityId);
   </script>
 )}
+
+<script>
+  import { captureCampaign, trackCampaignClicks, trackJourney } from '@/lib/attribution';
+  captureCampaign();
+  trackCampaignClicks();
+  trackJourney();
+</script>

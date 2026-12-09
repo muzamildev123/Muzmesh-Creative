@@ -25,7 +25,7 @@ const kitAll = [...kit.look, ...kit.launch, ...kit.run];
     <a class="logo" href="/" id="home" aria-label="muzmesh home">muzmesh</a>
     <div class="navr">
       <nav class="links" aria-label="Main"><a href="#included">What's included</a><a href="#pricing">Pricing</a><a href="#referral">Referral</a><a href="#faq">FAQ</a></nav>
-      <a class="pill white" href="#launch-brief">{c.ctaLabel}</a>
+      <a data-track="cta_click" data-location="nav" class="pill white" href="#launch-brief">{c.ctaLabel}</a>
     </div>
   </div></header>
 
@@ -106,7 +106,7 @@ const kitAll = [...kit.look, ...kit.launch, ...kit.run];
         <div class="stext">
           <h2 class="sh" id="sh"><span class="s1">{answer.line1}</span><span class="s2">{answer.line2}</span></h2>
           <p class="sp" set:html={rich(answer.intro, t)} />
-          <div class="sbtns"><a class="cta" id="cta" href="#launch-brief">{c.ctaLabel} <Arrow /></a><a class="ghost" href="#top">{answer.secondary}</a></div>
+          <div class="sbtns"><a data-track="cta_click" data-location="hero" class="cta" id="cta" href="#launch-brief">{c.ctaLabel} <Arrow /></a><a class="ghost" href="#top">{answer.secondary}</a></div>
           <button type="button" class="again sagain" id="again2">Start over</button>
         </div>
         <div class="yslot" id="yslot">
@@ -140,7 +140,7 @@ const kitAll = [...kit.look, ...kit.launch, ...kit.run];
       <span class="peye">{pricing.eyebrow}</span>
       <h2 class="ph" id="price-h"><span>{pricing.line1}</span> <span>{pricing.line2}</span></h2>
       <p class="pp" set:html={rich(pricing.intro, t)} />
-      <div class="pbtns"><a class="cta" href="#launch-brief">{c.ctaLabel} <Arrow /></a></div>
+      <div class="pbtns"><a data-track="cta_click" data-location="pricing" class="cta" href="#launch-brief">{c.ctaLabel} <Arrow /></a></div>
       <ul class="pnotes">
         {pricing.notes.map((n) => <li><b>{n.title}</b><span set:html={rich(n.text, t)} /></li>)}
       </ul>

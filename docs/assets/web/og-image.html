@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MuzMesh OG image</title>
+<!-- Source for web/public/og-image.png (1200×630). Render at 1x and 2x with scripts in this folder's README note. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --mm-c-black: #000000;
+    --mm-c-bone: #F4F4F1;
+    --mm-c-ash: #77777C;
+    --mm-c-signal: #F2580F;
+    --mm-c-signal-deep: #CC3D08;
+    --mm-text-faint: rgba(244,244,241,.56);
+    --mm-hair: rgba(244,244,241,.16);
+    --mm-font-sans: "Inter Tight", "Inter", system-ui, sans-serif;
+    --mm-font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; background: var(--mm-c-black); overflow: hidden; }
+  body {
+    position: relative;
+    color: var(--mm-c-bone);
+    font-family: var(--mm-font-sans);
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* dotted workbench, faded toward the left so the headline stays clean */
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(244,244,241,.16) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+  }
+  /* copper light curtain rising from the bottom right */
+  .curtain {
+    position: absolute; right: 0; bottom: 0; width: 640px; height: 630px;
+    background:
+      repeating-linear-gradient(90deg, rgba(204,61,8,0) 0 22px, rgba(204,61,8,.22) 22px 30px, rgba(204,61,8,0) 30px 58px),
+      linear-gradient(0deg, rgba(204,61,8,.38), rgba(204,61,8,0) 70%);
+    -webkit-mask-image: radial-gradient(120% 90% at 85% 110%, #000 20%, transparent 70%);
+            mask-image: radial-gradient(120% 90% at 85% 110%, #000 20%, transparent 70%);
+    filter: blur(14px);
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: .05; mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .card {
+    position: absolute; inset: 0; padding: 64px 72px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--mm-font-mono); font-size: 12px; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--mm-text-faint);
+    transform: scale(1.6); transform-origin: left center;
+  }
+  .label::before { content: ""; width: 5px; height: 5px; background: var(--mm-c-signal); }
+  h1 {
+    font-size: 96px; font-weight: 500; line-height: 1.02; letter-spacing: -0.045em;
+    max-width: 960px; text-wrap: balance;
+  }
+  h1 .dim { color: var(--mm-c-ash); }
+  h1 .stop { color: var(--mm-c-signal); }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; }
+  .foot img { height: 40px; width: auto; display: block; }
+  .data {
+    font-family: var(--mm-font-mono); font-size: 12px; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--mm-text-faint);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    transform: scale(1.6); transform-origin: right bottom;
+  }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="curtain"></div>
+  <div class="grain"></div>
+  <div class="card">
+    <span class="label">AI startup launch kit</span>
+    <h1><span class="dim">Launch your AI startup</span> in five days<span class="stop">.</span></h1>
+    <div class="foot">
+      <img src="muzmesh-wordmark-light.svg" alt="muzmesh">
+      <span class="data">$500 setup · $200/mo · designed by people</span>
+    </div>
+  </div>
+</body>
+</html>
