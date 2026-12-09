@@ -1,0 +1,7 @@
+# Orca runs these when a worktree is created or removed. Orca asks each person to
+# approve them once. They never copy .env files, install packages or deploy.
+scripts:
+  setup: |
+    bash scripts/orca/setup.sh
+  archive: |
+    bash scripts/orca/archive.sh

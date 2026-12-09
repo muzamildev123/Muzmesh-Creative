@@ -2,7 +2,7 @@
 
 Applies only in MuzMesh Creative project folders and worktrees.
 
-Read `docs/current-decisions.md` (audience, offer name, voice); it wins over older docs. On the configured Mac it is also synced to `~/.muzmesh/current-decisions.md` for every worktree (see `automation/shared-context/README.md`).
+Read `docs/current-decisions.md` (audience, offer name, voice); it wins over older docs. How we work (worktrees, PRs, cleanup) is in `docs/workflow.md`. On the configured Mac it is also synced to `~/.muzmesh/current-decisions.md` for every worktree (see `automation/shared-context/README.md`).
 
 The private MuzMesh Supabase workspace holds decisions, handoffs, planning, sales and calendar records. GitHub holds code, PRs and review evidence.
 
