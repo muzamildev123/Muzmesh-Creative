@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MuzMesh AI Search Post</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --ink: #f8f7f3;
+    --dim: #77777c;
+    --line: rgba(248,247,243,.14);
+    --ember: #ff6a20;
+    --yellow: #FFD60A;
+    --sans: "Inter Tight", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); }
+  .poster {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background: var(--bg); color: var(--ink); font-family: var(--sans);
+    padding: 72px 80px; display: flex; flex-direction: column;
+  }
+  .glow { position: absolute; inset: 0; pointer-events: none; }
+  .glow span {
+    position: absolute; bottom: -10%; width: var(--w); height: var(--h); left: var(--x);
+    background: linear-gradient(to top, rgba(255,106,32,0) 0%, rgba(255,106,32,.85) 30%, rgba(196,60,10,.35) 70%, rgba(255,106,32,0) 100%);
+    filter: blur(var(--b)); opacity: var(--o);
+  }
+  .fade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, var(--bg) 0%, rgba(5,5,5,.6) 30%, rgba(5,5,5,.15) 62%, rgba(5,5,5,.75) 100%); }
+  .grain { position: absolute; inset: 0; opacity: .07; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .z { position: relative; z-index: 2; }
+
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header svg { height: 34px; width: auto; color: var(--ink); }
+  .tag { font-family: var(--mono); font-size: 15px; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; }
+
+  .kicker { margin-top: 96px; font-family: var(--mono); font-size: 17px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); display: flex; align-items: center; gap: 14px; }
+  .kicker i { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+  h1 { margin-top: 28px; font-weight: 500; font-size: 96px; line-height: 1; letter-spacing: -.045em; }
+  h1 .dim { color: var(--dim); display: block; }
+
+  /* the chat exchange */
+  .chat { margin-top: 56px; display: flex; flex-direction: column; gap: 18px; }
+  .msg { max-width: 760px; padding: 24px 30px; border-radius: 26px; font-size: 28px; line-height: 1.35; letter-spacing: -.01em; }
+  .msg.you { align-self: flex-end; background: rgba(248,247,243,.1); border: 1px solid var(--line); border-bottom-right-radius: 8px; }
+  .msg.ai { background: rgba(5,5,5,.7); border: 1px solid var(--line); border-bottom-left-radius: 8px; color: rgba(248,247,243,.72); font-weight: 300; }
+  .who { font-family: var(--mono); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  .msg.ai .who { color: var(--ember); }
+
+  .sub { margin-top: 48px; max-width: 820px; font-size: 30px; line-height: 1.35; font-weight: 300; color: rgba(248,247,243,.78); letter-spacing: -.01em; }
+  .sub b { font-weight: 500; color: var(--ink); }
+
+  .kit { margin-top: auto; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); }
+  .kit div { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 23px; display: flex; gap: 14px; align-items: baseline; }
+  .kit div em { font-style: normal; font-family: var(--mono); font-size: 14px; color: var(--dim); letter-spacing: .08em; }
+
+  .foot { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .price { font-family: var(--mono); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); line-height: 1.7; }
+  .price b { color: var(--ink); font-weight: 500; }
+  .cta { text-align: right; }
+  .cta .btn { display: inline-block; background: var(--ink); color: #0b0b0b; font-weight: 600; font-size: 24px; padding: 20px 30px; border-radius: 999px; letter-spacing: -.01em; }
+  .cta .url { margin-top: 14px; font-family: var(--mono); font-size: 16px; letter-spacing: .1em; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="glow">
+    <span style="--x:-3%;--w:96px;--h:70%;--b:28px;--o:.85"></span>
+    <span style="--x:11%;--w:44px;--h:44%;--b:18px;--o:.45"></span>
+    <span style="--x:24%;--w:64px;--h:58%;--b:24px;--o:.6"></span>
+    <span style="--x:47%;--w:38px;--h:36%;--b:20px;--o:.3"></span>
+    <span style="--x:64%;--w:56px;--h:50%;--b:22px;--o:.5"></span>
+    <span style="--x:77%;--w:84px;--h:66%;--b:26px;--o:.75"></span>
+    <span style="--x:92%;--w:100px;--h:80%;--b:28px;--o:.95"></span>
+  </div>
+  <div class="fade"></div>
+  <div class="grain"></div>
+
+  <header class="z">
+    <svg viewBox="0 0 752 96" role="img" aria-label="MuzMesh Creative">
+      <path d="M16 80V16L48 48L80 16V80" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="48" cy="16" r="4.5" fill="currentColor"/><circle cx="48" cy="80" r="4.5" fill="currentColor"/>
+      <circle cx="48" cy="48" r="11" fill="#FFD60A" stroke="currentColor" stroke-width="4"/>
+      <text x="120" y="80" font-family="Inter Tight, sans-serif" font-weight="600" font-size="82" letter-spacing="-3" fill="currentColor">muzmesh</text>
+    </svg>
+    <div class="tag">AEO / GEO</div>
+  </header>
+
+  <div class="z kicker"><i></i>Found by AI search</div>
+  <h1 class="z"><span class="dim">Ask ChatGPT about</span>your startup.</h1>
+
+  <div class="z chat">
+    <div class="msg you"><div class="who">You</div>What does [your startup] do?</div>
+    <div class="msg ai"><div class="who">AI answer</div>I couldn’t find reliable information about that company.</div>
+  </div>
+
+  <p class="z sub">People don’t just Google you any more. <b>We set up your site so ChatGPT, Perplexity and Google AI answers can understand and cite you.</b></p>
+
+  <div class="z kit">
+    <div><em>01</em>Schema markup</div>
+    <div><em>02</em>FAQ block</div>
+    <div><em>03</em>llms.txt</div>
+    <div><em>04</em>Clean headings</div>
+    <div><em>05</em>Sitemap</div>
+    <div><em>06</em>Search Console</div>
+  </div>
+
+  <div class="z foot">
+    <div class="price">Part of the AI Starter Kit<br><b>$500 setup</b> · <b>$200 / month</b></div>
+    <div class="cta">
+      <div class="btn">Get found →</div>
+      <div class="url">muzmeshcreative.com</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
