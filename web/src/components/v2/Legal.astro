@@ -1,0 +1,105 @@
+---
+// v2 legal page (privacy, terms): quick answers at the top, then every clause
+// as a row with a plain "in short" line next to the full text, and a sticky
+// contents list. Copy lives in src/data/legal-v2.ts.
+import { legalShared as s, type LegalDoc } from '@/data/legal-v2';
+import { plain } from '@/lib/home';
+import PageNav from './PageNav.astro';
+
+interface Props {
+  doc: LegalDoc;
+  t: Record<string, string>;
+  booking: string;
+}
+const { doc, t, booking } = Astro.props;
+const fill = (text: string) => plain(text, t);
+const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(doc.updated));
+---
+
+<PageNav booking={booking} location="legal-nav" />
+
+<main class="v2-legal" id="top">
+  <section class="mm-container v2-legal-head" aria-labelledby="v2-legal-h">
+    <div class="v2-legal-meta">
+      <span class="mm-label">{s.eyebrow}</span>
+      <nav class="v2-legal-docs" aria-label="Legal pages">
+        {s.docs.map((d) => (
+          <a href={`/${d.slug}`} aria-current={d.slug === doc.slug ? 'page' : undefined}>{d.label}</a>
+        ))}
+      </nav>
+    </div>
+    <h1 class="mm-display v2-legal-h" id="v2-legal-h">
+      <span class="mm-dim">{doc.line1}</span> {doc.line2}<span class="v2-stop">.</span>
+    </h1>
+    <p class="mm-lead v2-legal-intro">{doc.intro}</p>
+    <p class="mm-micro v2-legal-date">
+      {s.updatedLabel} <time datetime={doc.updated}>{updated}</time>
+      {doc.draft && <span class="v2-legal-draft">{' · '}{s.draftNote}</span>}
+    </p>
+
+    <dl class="v2-legal-answers">
+      {doc.answers.map((a) => (
+        <div>
+          <dt class="mm-body-lg">{fill(a.question)}</dt>
+          <dd class="mm-h3">{fill(a.answer)}<span class="v2-stop">.</span></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="mm-container v2-legal-body">
+    <nav class="v2-legal-toc" aria-label={s.contentsLabel}>
+      <span class="mm-micro">{s.contentsLabel}</span>
+      <ol>
+        {doc.sections.map((sec, i) => (
+          <li><a href={`#${sec.id}`}><span class="v2-legal-n">{String(i + 1).padStart(2, '0')}</span>{sec.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="v2-legal-list">
+      <div class="v2-legal-cols mm-micro" aria-hidden="true">
+        <span>{s.shortLabel}</span>
+        <span>{s.fullLabel}</span>
+      </div>
+      {doc.sections.map((sec, i) => (
+        <section class="v2-legal-row" id={sec.id} aria-labelledby={`${sec.id}-h`}>
+          <h2 class="mm-h4 v2-legal-row-h" id={`${sec.id}-h`}>
+            <span class="v2-legal-n">{String(i + 1).padStart(2, '0')}</span>{sec.title}
+          </h2>
+          <p class="mm-body-lg v2-legal-short">{fill(sec.short)}</p>
+          <div class="v2-legal-full">
+            {sec.body.map((p, j) => (
+              <p><span class="v2-legal-n">{i + 1}.{j + 1}</span> {fill(p)}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="v2-legal-ask mm-body-lg">
+        <span class="mm-dim">{s.questionsLine}</span> <a class="mm-link" href={s.questionsHref}>{s.questionsLink}</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Highlights the clause you are reading in the contents list.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.v2-legal-toc a')];
+  const rows = links.map((a) => document.getElementById(a.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = innerHeight * 0.35;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let current = -1;
+    rows.forEach((row, i) => { if (row.getBoundingClientRect().top <= line) current = i; });
+    if (atEnd && rows.length && rows[rows.length - 1].getBoundingClientRect().top < innerHeight) current = rows.length - 1;
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+  if (rows.length) {
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue, { passive: true });
+    update();
+  }
+</script>

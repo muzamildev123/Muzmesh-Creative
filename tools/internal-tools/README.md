@@ -20,21 +20,17 @@ Local development defaults to fictional demo data. Demo edits stay in the curren
 
 The source lives under `tools/internal-tools` in the public Muzmesh-Creative repository. Commit source and fictional fixtures only. Keep exports, real team records, team codes and credentials outside Git.
 
-The [live Tools Hub](https://muzmesh-creative-tools.netlify.app/) is hosted by the dedicated Netlify project. GitHub checks build a fictional demo. For a hosted review, set `tools/internal-tools` as the app root, use `dist` as the output directory and set `VITE_WORKSPACE_MODE=demo`. Test shared writes against an isolated Supabase project with fictional rows.
+The [live Tools Hub](https://muzmesh-website-inbox.vercel.app/) is hosted on Vercel. GitHub checks build a fictional demo. For a hosted review, set `tools/internal-tools` as the app root, use `dist` as the output directory and set `VITE_WORKSPACE_MODE=demo`. Test shared writes against an isolated Supabase project with fictional rows.
 
 ## Public deployment
 
 The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks supports public edits and accepts the team code for private details. Chat log is read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
 
-### Netlify Git deploys
+### Vercel Git deploys
 
-Once the Tools Hub source is on `main`, connect the existing `muzmesh-creative-tools` Netlify project to `muzamildev123/Muzmesh-Creative`. A GitHub repository administrator must grant the Netlify GitHub App access to this repository. In Netlify, use `main` as the production branch and `tools/internal-tools` as the base directory so Netlify installs and builds only the Tools Hub app. The checked-in configuration uses Node 22, runs the Brand v2 check, and publishes `dist`.
+The `muzmesh-website-inbox` Vercel project deploys `main` from `tools/internal-tools` using Vite, Node 22 and the `dist` output directory. Configure `VITE_WORKSPACE_MODE=public`, `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the production environment. Use fictional data and an isolated Supabase project for previews with shared writes.
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for Production builds in Netlify before linking. Use the current project's browser publishable key. The production build command checks for both values before building. Deploy Previews and branch deploys use fictional data.
-
-Verify a new production deployment points to the merged commit. Open the public Hub, Calendar, and Goals & Tasks after the deploy. If the first build fails, keep the existing published deploy in place. To roll back a successful build, republish the previous deploy from the Netlify Deploys page.
-
-For a manual release, build with Node 22, `VITE_WORKSPACE_MODE=public` and the same two Supabase values. Include the response headers from `netlify.toml` as `dist/_headers` for the manual upload.
+Run the brand check and build before release. Verify the deployment matches the merged commit, then open the Hub, Calendar, Goals & Tasks and Website Submissions. Roll back through Vercel to a previously verified deployment if needed.
 
 The public app reads through `read_public_planning_board()` and `read_editable_public_calendar()`. The calendar copies its approved schedule fields from the private source. The underlying tables and the screenshot bucket retain their private policies. Public Calendar and Goals & Tasks requests never use a stored user session.
 
@@ -66,4 +62,15 @@ To restore prospect details from the verified Notion backup, run `python3 script
 
 Open `/website-submissions/` from the Tools Hub. Workspace members sign in with a link sent to their existing Supabase Auth email. The page reads the original Contact and Launch Brief submissions from `public.website_leads` through a read-only row-level policy. Preview builds use fictional records.
 
-After review, apply `20261203000200_workspace_read_website_leads.sql` after the original website-leads migration. Add `https://muzmesh-creative-tools.netlify.app/website-submissions/` as an exact Supabase Auth redirect URL alongside the existing entries. Verify that a workspace member can receive and open a sign-in link, and that a signed-out visitor or nonmember cannot read submissions.
+After review, apply `20261203000200_workspace_read_website_leads.sql` after the original website-leads migration. Use `https://muzmesh-website-inbox.vercel.app/website-submissions/` as an exact Supabase Auth redirect URL. Verify that a workspace member can receive and open a sign-in link, and that a signed-out visitor or nonmember cannot read submissions.
+
+
+### Campaign attribution and qualification
+
+Apply `20261207000100_lead_attribution.sql` before deploying the updated lead function, website and inbox. Deploy `website-leads` with its existing public intake settings. For the embedded calendar, deploy `website-bookings` with JWT verification disabled and set the server-side `CAL_WEBHOOK_SECRET`. Configure the Cal.com event type to send signed `BOOKING_CREATED` notifications to that function using the same secret and the default payload. A confirmed provider notification creates the booking lead. Pending bookings enter the inbox when confirmed.
+
+The website remembers the first and latest campaign or external referral on the same browser and origin for 30 days after the last visit. CTA placement lasts for the tab session. Direct returns preserve the latest campaign. The attribution collector honors Do Not Track and Global Privacy Control. The contact and launch brief forms send attribution with the existing retry-safe submission ID. The GA4 events are `cta_click` and `generate_lead` for accepted form submissions. Campaign qualification is recorded privately in PostgreSQL.
+
+In Website Submissions, open a lead, review its details and select **Mark qualified** when your team considers it a fit. The database records the member and the first qualification time. Query `public.website_campaign_leads` as a workspace member for lead and qualified-lead counts by first source and campaign. Counts represent submissions and bookings, so one person can have multiple records.
+
+The production inbox is https://muzmesh-website-inbox.vercel.app/website-submissions/ in the separate Vercel project `muzmesh-website-inbox`. It deploys `main` with root `tools/internal-tools`, Vite, Node 22 and the public Supabase client settings. The Supabase Auth redirect allowlist includes that exact URL.

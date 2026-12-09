@@ -9,11 +9,14 @@ export const memberClient = supabase ? createClient(
 
 export type Submission = {
   id: string
+  attribution?: { first: Record<string,string> | null; latest: Record<string,string> | null; placement?: string } | null
+  qualified_at?: string | null
+  form?: string | null
   created_at: string
   source: '/contact' | '/#launch-brief'
   name: string
   email: string
-  company: string
+  company: string | null
   website: string | null
   industry: string | null
   budget: string | null
@@ -68,7 +71,7 @@ const pageSize = 50
 export async function readSubmissions(before: Submission | null) {
   if (demo) return { rows: fixtures, more: false }
   let request = memberClient!.from('website_leads')
-    .select('id,created_at,source,name,email,company,website,industry,budget,needs,timeline,message,building')
+    .select('id,created_at,source,form,attribution,qualified_at,name,email,company,website,industry,budget,needs,timeline,message,building')
     .order('created_at', { ascending: false }).order('id', { ascending: false })
     .limit(pageSize + 1)
   if (before) {

@@ -1,8 +1,10 @@
 # MuzMesh Creative: Positioning Document
 
-Version 0.2 (draft) · 30 Oct 2026 · Owner: Muzamil Awan
+Version 0.3 (draft) · 6 Dec 2026 · Owner: Muzamil Awan
 
 This is the single source of truth for what we sell, how we say it, and how the new site is structured. Copy on the site should come from here. If the site and this doc disagree, fix one of them. The one-page overview is [project-brief.md](project-brief.md).
+
+**v0.3 change (6 Dec 2026):** we sell to **all businesses**, with one offer, the **5-Day Launch Kit** (section 3), rebuilt with the *$100M Offers* method: we write the copy, three guarantees, three launch bonuses (the social media kit free), a founding price for the first 10 launches, and no minimum term. Sections 1 and 3 are current; the AI-startup copy in sections 2, 4 and 6 is kept for reference until it is rewritten.
 
 **v0.2 change (30 Oct 2026):** new direction. We now sell to **AI startups**: one setup for **$500** plus a **$200/month** retainer, with everything included. This replaces the old three-tier $1.5k-7k/mo offer.
 
@@ -12,34 +14,36 @@ This is the single source of truth for what we sell, how we say it, and how the 
 
 ## 1. The one-line positioning
 
-> **MuzMesh Creative makes the AI Starter Kit: everything an AI startup needs to launch online. A landing page that doesn't look AI-generated, social media, AEO, tracking and CRM. $500 to set up, $200 a month to keep it running.**
+> **MuzMesh Creative launches businesses online in five days. The 5-Day Launch Kit: logo, brand, website, the words and your first posts, designed by people. Live in 5 business days or your first month is free. $500 to set up, $200 a month, cancel any time.**
 
-**Offer name: AI Starter Kit.** Always written with these capitals, never "AI starter kit" or "Starter Pack". It names the whole offer ($500 setup + $200/month). Full page copy: `landing-page-copy.md`.
+*(v0.2 line, kept for reference: "MuzMesh Creative makes the AI Starter Kit: everything an AI startup needs to launch online.")*
 
-What a founder should understand in five seconds:
+**Offer name: 5-Day Launch Kit**, short form **Launch Kit**. Always with these capitals. It names the whole offer ($500 setup + $200/month). On segment pages: "5-Day Launch Kit for Local Business", "for Startups", "for B2B Tech".
 
-1. We do the whole launch kit for AI startups: landing page, social media, AI search visibility, tracking and CRM.
-2. It is built for the AI era (found by AI search, structured for AI tools) but designed by people, not AI slop.
-3. The price is simple and published: $500 once, then $200 a month.
-4. After launch we keep the site and social running, so the founders can focus on the product.
+What a visitor should understand in five seconds:
+
+1. We launch your business online: logo, brand, website, the words and your first posts.
+2. It's live in 5 business days, or the first month is free.
+3. It's designed by people, and you only spend one call on it. We do the writing.
+4. The price is published: $500 once (founding price), then $200 a month, cancel any time.
 
 ### What we are not
 
 - Not a template shop or an AI site generator. Every page is designed in Figma first.
 - Not a full-service agency with account managers, long contracts or $10k quotes.
-- Not "for every industry". We build for AI startups.
+- Not a long project. If it can't launch in 5 business days, it isn't a Launch Kit; we quote it separately.
 
 ### Who it is for (ideal client)
 
-- An AI startup, from pre-launch to seed `[CONFIRM: include Series A?]`, with 1-15 people.
-- Founders are technical or product-focused and have no designer, marketer or web developer.
-- Needs to look credible to users, investors and early hires, quickly.
-- Wants to be cited by ChatGPT, Perplexity and Google AI answers, not only ranked on Google.
+- Any business getting online for the first time or starting again: local businesses, startups and B2B tech, with 1-20 people.
+- No designer, marketer or web developer on the team, and no time to write the words.
+- Needs to look credible to customers, partners or investors, quickly.
+- Segment pages (/for/local-business, /for/startups, /for/b2b-tech) speak to each group; after 4-6 weeks we push the one that converts best.
 
 ### Who it is not for
 
-- Startups that need a multi-page marketing site, web app or product UI. Quote that separately.
-- Companies that need daily social management, paid ads or video production.
+- Businesses that need a large site, an online shop, a web app or product UI. Quote that separately.
+- Businesses that need daily social management, paid ads or long-form video.
 - Enterprises that need procurement, SLAs and 24/7 support.
 
 ---
@@ -56,55 +60,89 @@ The old remodeler and Dubai interior design pages are no longer part of the offe
 
 ---
 
-## 3. The offer
+## 3. The offer: the 5-Day Launch Kit
+
+Built with the *$100M Offers* method (value equation, problems turned into solutions, guarantees, bonuses, honest scarcity). Decided 6 Dec 2026.
+
+> **The 5-Day Launch Kit.** We design your logo, brand and website, write the words, set up your posts and connect your leads to your phone. **Live in 5 business days, or your first month is free.** $500 to set up, $200 a month. Cancel any time and keep everything. Founding price for our first 10 launches.
+
+### Why this shape (value equation)
+
+Value = (dream outcome × likelihood) ÷ (time delay × effort).
+
+| Lever | Before | Now |
+|---|---|---|
+| Dream outcome | A list of parts | Open for business, looking credible, enquiries reaching your phone |
+| Likelihood | No proof, no guarantee | Three guarantees, a day-by-day process, founding clients become the proof |
+| Time delay | 5 days | 5 days, guaranteed |
+| Effort | Client brings copy, logo and assets | One 30-minute call. We write the copy and do the rest |
 
 ### Price
 
 | | Price | When it is paid |
 |---|---|---|
-| **AI Starter Kit setup** | **$500 one-time** | Upfront `[CONFIRM: or 50% to start, 50% before launch]`, before work starts |
-| **AI Starter Kit monthly** | **$200 / month** | Monthly, starting the month after launch. 3-month minimum `[CONFIRM]`, then month to month with 30 days' notice. |
+| **Launch Kit setup** | **$500 one-time** (founding price, first 10 launches) | Before work starts `[CONFIRM: or 50/50]` |
+| **Launch Kit monthly** | **$200 / month** | Starts the month after launch. No minimum term: cancel with 30 days' notice. |
 
-Prices are in USD. Shown on the site exactly as above, no ranges.
+After the 10th launch the setup price goes up `[CONFIRM: new price, set from the hours we track]`. Prices are in USD, shown exactly as above, no ranges.
 
 ### What the $500 setup includes
 
-| Service | What exactly |
+| Item | What exactly |
 |---|---|
-| **Landing page (not AI slop)** | One landing page, up to `[CONFIRM: 7]` sections, designed in Figma on our own design system, then built. Responsive and fast. 1 round of revisions before launch, 1 more after. |
-| **Headless CMS** | Sanity by default, so the founders can edit copy, blog posts and a changelog without us. |
-| **AEO / GEO ready** | Schema markup, FAQ block, clean heading structure, `llms.txt`, sitemap, Google Search Console. |
-| **Tracking** | Analytics (`[CONFIRM: GA4 or PostHog]`) with conversion events on sign-up, waitlist and demo buttons. |
-| **CRM** | Waitlist / contact form connected to a CRM on the client's account (`[CONFIRM: HubSpot free tier]`), with an instant reply email and team notification. |
-| **AI-ready build** | Structured content in the CMS with API access, so the site can feed chatbots, search or agents later. |
-| **Social setup** | Profiles set up or cleaned up on 2 platforms (`[CONFIRM: LinkedIn + X]`), banners, and 3 post templates in their brand. |
+| **Logo** | A wordmark or simple mark, designed by people. Two directions, pick one. |
+| **Brand guidelines** | Colours, type, logo use, on one page. |
+| **Website you can edit** | Up to `[CONFIRM: 7]` sections, designed by people, on a CMS they edit themselves. |
+| **The words** | **We write the website copy and the posts** from the kickoff call. The client approves; they do not write. |
+| **Found on Google** | Search basics, sitemap, Search Console. Google Business Profile for local businesses. |
+| **Analytics and CRM** | Analytics with events on the main buttons; form to CRM on the client's account; instant lead alert to their phone or email. |
+| **Intro video** | One short video introducing the business `[CONFIRM: length and format]`. |
 
-Delivery: **5 business days**, counted from the day we have everything we need: payment, logo, a draft of their copy, product screenshots and access to their accounts (domain, CRM, social). One revision round happens inside the 5 days; the second is after launch.
+### Launch bonuses (every launch)
 
-**Rule before we promise it publicly:** hit 5 days on 1-2 real clients first. Until then the site says "in about a week" `[CONFIRM: switch to 5 days once proven]`.
+1. **Social media kit, free.** Profiles set up or cleaned up on 2 platforms, banners, post templates in their brand. Shown as "Free" with no price for now; add a price only once we would really charge it on its own.
+2. **Launch-day post and email**, written for them, ready to send.
+3. **"Edit your site" video**, a short walkthrough of their own CMS.
 
-### What the $200/month retainer includes
+Segment bonuses for the /for/* pages are decided per page. Only list a bonus we deliver every time. If we show a value for an item, it must be a price we would really charge for it on its own.
+
+### Guarantees
+
+| Guarantee | Terms | Worst case for us |
+|---|---|---|
+| **Live in 5 days, or your first month is free** | 5 business days from the day we have payment and the kickoff call answers. | $200 |
+| **Love it, or we redesign it** | If the first design isn't right, we redo it. If the second still isn't right, we refund the setup. | $500 plus time |
+| **No lock-in** | Cancel the monthly plan with 30 days' notice. They keep the site, logo, copy and accounts. | One month's fee |
+
+Guarantee terms go in the client contract word for word.
+
+### Scarcity and urgency (only what is true)
+
+- **Capacity:** 6 launches a month. If the site shows slots left, someone updates the number by hand; never a fake counter.
+- **Founding price:** $500 for the first 10 launches, then it goes up.
+- **Launch weeks:** each launch starts on a Monday, so the site can say when the next one starts.
+
+### What the $200/month includes
 
 | Area | Monthly limit |
 |---|---|
-| **Landing page maintenance** | Up to `[CONFIRM: 2 hours]` of edits, plus updates, backups, uptime and CMS help. |
-| **Social media** | Up to `[CONFIRM: 8]` posts a month on the 2 set-up platforms, made from our templates and the founder's updates, scheduled for them. |
-| **Support** | One channel (`[CONFIRM: Slack Connect / email]`), reply within 2 business days. |
-| **Monthly report** | One page: visits, sign-ups, leads and top AI search mentions we can find. |
+| **Website care** | Up to `[CONFIRM: 2 hours]` of edits, plus updates, backups, uptime and CMS help. |
+| **Social media** | Up to `[CONFIRM: 8]` posts a month on the 2 set-up platforms, written and scheduled by us. |
+| **Support** | One channel `[CONFIRM: WhatsApp / email]`, reply within 2 business days. |
+| **Monthly report** | One page: visits, enquiries and where they came from. |
 
 ### Not included (quoted separately)
 
-- Extra pages, a full marketing site, or product/app UI
-- Logo design or a full brand identity
-- Writing copy from scratch (we edit and shape the founder's copy)
-- Comment and DM management, community building, paid ads, video
-- Paid tools (hosting, domain, CMS, CRM plans). These stay on the client's own accounts, so they own everything.
+- Extra pages, a full marketing site, an online shop, or app/product UI
+- A full brand identity beyond the logo and one-page guidelines
+- Comment and DM management, paid ads, longer video
+- Paid tools (hosting, domain, CRM plans). These stay on the client's own accounts, so they own everything.
 
 Unused hours and posts do not roll over.
 
 ### Honest note on this price (read before selling)
 
-The setup only works at $500 because we reuse our own design system, Sanity starter and CRM/tracking setup on every project. If a client needs a fully custom design or more pages, it is a separate quote. **Track hours on the first 3 clients.** If setup takes more than about `[CONFIRM: 20]` hours or the retainer more than about `[CONFIRM: 8]` hours a month, we reprice before client 4.
+$500 only works because we reuse our design system, CMS starter and CRM/tracking setup, and now we also write the copy. **Track hours on every founding launch.** If setup takes more than about `[CONFIRM: 20]` hours or the monthly more than about `[CONFIRM: 8]` hours, set the post-founding price from those hours. Hit 5 days on the first launches before leaning on the guarantee in ads.
 
 ---
 
