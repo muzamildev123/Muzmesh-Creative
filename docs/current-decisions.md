@@ -13,6 +13,12 @@ When a decision here conflicts with an older doc, this file wins until the older
 - Site shape: one broad homepage plus `/for/startups`, `/for/local-business`, `/for/b2b-tech`. `/start` asks the business type.
 - Full terms: `docs/positioning.md` v0.3 section 3. Some older docs and `web/src/data/home.ts` still say AI startups; fix them when touched, do not copy that wording into new work.
 
+## Tools and hosting
+
+- **2026-12-09: Notion and Netlify are removed.** Do not use, link to or build on either in new work.
+- The website and the Tools Hub are hosted on Vercel (`muzmesh-creative` and `muzmesh-website-inbox`). Shared agent context, handoffs and planning live in the private MuzMesh Supabase workspace. Code and review evidence live in GitHub.
+- Old references may remain until touched: the Sales restore script and README line that describe a one-off Notion backup restore (`tools/internal-tools/scripts/sales-import.py`), and older docs that mention a Notion sync or Netlify deploys.
+
 ## Voice
 
 - **2026-12-09: do not claim "designed by people".** The honest line is AI-assisted and built on brand. Exact wording is still to be confirmed with the user. This overrides the "human line" in Brand v2 and the global instructions until `docs/brand/ai/BRAND.md` is updated.
