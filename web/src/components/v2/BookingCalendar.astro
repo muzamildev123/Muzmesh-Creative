@@ -1,0 +1,438 @@
+---
+import { finalCtaV2 } from '@/data/home-v2';
+
+interface Props {
+  calEvent?: Record<string, string>;
+  booking?: string;
+}
+const { calEvent, booking } = Astro.props;
+const copy = finalCtaV2.calendar;
+const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+---
+
+<section class="v2-booking-calendar" data-booking-calendar data-cal-event={calEvent && JSON.stringify(calEvent)} aria-label={copy.title}>
+  {!calEvent && <p class="mm-small v2-booking-preview">{copy.preview}</p>}
+
+  <div class="v2-booking-pickers" data-pickers>
+    <div class="v2-booking-dates">
+      <div class="v2-booking-month">
+        <h3 class="mm-h4" data-month aria-live="polite"></h3>
+        <div class="v2-booking-month-nav">
+          <button type="button" class="v2-booking-arrow" data-prev aria-label={copy.previousMonth} disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg>
+          </button>
+          <button type="button" class="v2-booking-arrow" data-next aria-label={copy.nextMonth} disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="v2-booking-days">
+        {week.map((label) => <span class="mm-micro" aria-hidden="true">{label}</span>)}
+        <div class="v2-booking-date-grid" data-dates></div>
+      </div>
+    </div>
+
+    <div class="v2-booking-times">
+      <h3 class="mm-h4">{copy.times}</h3>
+      <p class="mm-small" data-date aria-live="polite"></p>
+      <p class="mm-small">{copy.timeZoneLabel} <span data-zone></span></p>
+      <p class="mm-small" data-availability role="status"></p>
+      <div class="v2-booking-slots" data-slots></div>
+      <button type="button" class="mm-btn is-ghost is-sm" data-refresh hidden>{copy.reload}</button>
+    </div>
+  </div>
+
+  <form class="v2-booking-form" hidden>
+    <h3 class="mm-h4">{copy.details}</h3>
+    <p class="mm-small" data-summary></p>
+    <div class="v2-booking-fields">
+      <label class="mm-ui">{copy.name}<input class="mm-input" name="name" autocomplete="name" maxlength="100" required /></label>
+      <label class="mm-ui">{copy.email}<input class="mm-input" type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+    </div>
+    <button type="submit" class="mm-btn is-primary">{calEvent ? copy.book : copy.confirm}</button>
+    <p class="mm-small" data-booking-status role="status"></p>
+  </form>
+
+  <div class="v2-booking-confirmation" data-confirmation hidden>
+    <h3 class="mm-h4" tabindex="-1">{copy.confirmed}</h3>
+    <p class="mm-body-lg" data-confirmed-time></p>
+    <p class="mm-small" data-confirmation-note></p>
+    <button type="button" class="mm-btn is-ghost" data-restart>{copy.restart}</button>
+  </div>
+  {booking && (
+    <footer class="v2-booking-fallback">
+      <a class="mm-small" href={booking}>{copy.direct}</a>
+    </footer>
+  )}
+</section>
+
+<script>
+  import { leadAttribution, analyticsEvent } from '@/lib/attribution';
+  import { finalCtaV2 } from '@/data/home-v2';
+
+  const copy = finalCtaV2.calendar;
+  const calApi = 'https://api.cal.com/v2';
+  const calendar = document.querySelector<HTMLElement>('[data-booking-calendar]');
+  if (calendar) {
+    const calEvent: Record<string, string> | null = calendar.dataset.calEvent ? JSON.parse(calendar.dataset.calEvent) : null;
+    const root: HTMLElement = calendar;
+    const pickers = calendar.querySelector<HTMLElement>('[data-pickers]')!;
+    const dates = calendar.querySelector<HTMLElement>('[data-dates]')!;
+    const monthLabel = calendar.querySelector<HTMLElement>('[data-month]')!;
+    const previous = calendar.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = calendar.querySelector<HTMLButtonElement>('[data-next]')!;
+    const dateLabel = calendar.querySelector<HTMLElement>('[data-date]')!;
+    const slots = calendar.querySelector<HTMLElement>('[data-slots]')!;
+    const availability = calendar.querySelector<HTMLElement>('[data-availability]')!;
+    const refresh = calendar.querySelector<HTMLButtonElement>('[data-refresh]')!;
+    const form = calendar.querySelector<HTMLFormElement>('form')!;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const bookingStatus = form.querySelector<HTMLElement>('[data-booking-status]')!;
+    const confirmation = calendar.querySelector<HTMLElement>('[data-confirmation]')!;
+    const confirmedTime = confirmation.querySelector<HTMLElement>('[data-confirmed-time]')!;
+    const confirmationTitle = confirmation.querySelector<HTMLElement>('h3')!;
+    const confirmationNote = confirmation.querySelector<HTMLElement>('[data-confirmation-note]')!;
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const monthFormat = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' });
+    const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'full' });
+    const timeFormat = new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' });
+
+    const today = new Date();
+    const isSampleDay = (date: Date) => date > today && date.getDay() !== 0 && date.getDay() !== 6;
+    const firstDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    while (!isSampleDay(firstDay)) firstDay.setDate(firstDay.getDate() + 1);
+
+    const monthStart = calEvent ? today : firstDay;
+    const dateKey = (day: Date) => `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`;
+    let offset = 0;
+    let selectedDay: string | undefined;
+    let selectedTime: Date | undefined;
+    let loading = false;
+    let sending = false;
+    calendar.querySelector('[data-zone]')!.textContent = `· ${timeZone}`;
+
+    function selectDay(day: Date, button: HTMLButtonElement, times: Date[]) {
+      selectedDay = dateKey(day);
+      dates.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      dateLabel.textContent = dateFormat.format(day);
+      form.hidden = true;
+      selectedTime = undefined;
+      slots.replaceChildren();
+      // Times are grouped by part of the day, and the list opens at the
+      // morning, so a day that starts with late-night slots doesn't look broken.
+      let group = '';
+      let morning: HTMLElement | undefined;
+      for (const time of times) {
+        const hour = time.getHours();
+        const part = hour < 6 ? copy.night : hour < 12 ? copy.morning : hour < 17 ? copy.afternoon : copy.evening;
+        if (part !== group) {
+          group = part;
+          const label = document.createElement('span');
+          label.className = 'mm-micro v2-booking-part';
+          label.textContent = part;
+          slots.append(label);
+          if (hour >= 6 && !morning) morning = label;
+        }
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'mm-btn is-ghost';
+        slot.textContent = timeFormat.format(time);
+        slot.dataset.slot = time.toISOString();
+        slot.setAttribute('aria-pressed', 'false');
+        slot.addEventListener('click', () => {
+          if (loading || sending) return;
+          slots.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          slot.setAttribute('aria-pressed', 'true');
+          selectedTime = time;
+          if (calEvent) analyticsEvent('booking_slot_selected', {});
+          summary.textContent = `${dateFormat.format(day)} · ${slot.textContent} · ${timeZone}`;
+          bookingStatus.textContent = '';
+          form.hidden = false;
+          form.querySelector('input')?.focus();
+        });
+        slots.append(slot);
+      }
+      slots.scrollTop = morning && morning !== slots.firstElementChild ? morning.offsetTop : 0;
+    }
+
+    const bookedTimes = new Set<number>();
+
+    async function loadTimes(month: Date) {
+      const times = new Map<string, Date[]>();
+      if (!calEvent) return times;
+      const end = new Date(month.getFullYear(), month.getMonth() + 1, 1);
+      const start = new Date(Math.max(month.getTime(), Date.now()));
+      const params = new URLSearchParams({ ...calEvent, start: start.toISOString(), end: end.toISOString(), timeZone });
+      const response = await fetch(`${calApi}/slots?${params}`, {
+        headers: { 'cal-api-version': '2024-09-04' },
+        signal: AbortSignal.timeout(12000),
+        cache: 'no-store',
+      });
+      const result = await response.json();
+      if (!response.ok || result.status !== 'success' || !result.data) throw new Error('Availability unavailable');
+
+      const unique = new Set<number>();
+      for (const entries of Object.values(result.data)) {
+        if (!Array.isArray(entries)) continue;
+        for (const entry of entries) {
+          const date = new Date(typeof entry === 'string' ? entry : entry.start);
+          const stamp = date.getTime();
+          if (!(stamp >= Date.now() && stamp < end.getTime()) || unique.has(stamp) || bookedTimes.has(stamp)) continue;
+          unique.add(stamp);
+          const key = dateKey(date);
+          const day = times.get(key) ?? [];
+          day.push(date);
+          times.set(key, day);
+        }
+      }
+      for (const day of times.values()) day.sort((a, b) => a.getTime() - b.getTime());
+      return times;
+    }
+
+    const availabilityLifetime = 30_000;
+    const monthCache = new Map<number, { expires: number; request: ReturnType<typeof loadTimes> }>();
+    const monthAt = (at: number) => new Date(monthStart.getFullYear(), monthStart.getMonth() + at, 1);
+    function timesFor(at: number) {
+      const cached = monthCache.get(at);
+      if (cached && cached.expires > Date.now()) return cached.request;
+      const entry = { expires: Date.now() + availabilityLifetime, request: loadTimes(monthAt(at)) };
+      monthCache.set(at, entry);
+      entry.request.catch(() => {
+        if (monthCache.get(at) === entry) monthCache.delete(at);
+      });
+      return entry.request;
+    }
+
+    function refreshVisibleMonth() {
+      if (document.hidden || !confirmation.hidden || !form.hidden) return;
+      if (document.activeElement === previous || document.activeElement === next) return;
+      const { top, bottom } = root.getBoundingClientRect();
+      if (bottom <= 0 || top >= window.innerHeight || (monthCache.get(offset)?.expires ?? 0) > Date.now()) return;
+      if (refresh.hidden) {
+        void renderMonth();
+      }
+    }
+
+    async function renderMonth(notice = '') {
+      if (loading || sending) return;
+      loading = true;
+      const at = offset;
+      const month = monthAt(at);
+      const year = month.getFullYear();
+      const index = month.getMonth();
+      const length = new Date(year, index + 1, 0).getDate();
+      const firstColumn = (month.getDay() + 6) % 7;
+      previous.disabled = true;
+      next.disabled = true;
+      refresh.hidden = true;
+      form.hidden = true;
+      selectedTime = undefined;
+      // Keep the current month on screen, dimmed, until the new one is ready,
+      // so the card never collapses while times load.
+      root.classList.add('is-loading');
+      root.setAttribute('aria-busy', 'true');
+      if (!dates.childElementCount) {
+        // First load: lay out an empty six-week month at full size right away,
+        // so the card does not grow when the times arrive.
+        monthLabel.textContent = monthFormat.format(month);
+        const blank = document.createDocumentFragment();
+        for (let cell = 0; cell < 42; cell++) {
+          const filler = document.createElement('span');
+          filler.className = 'v2-booking-filler';
+          blank.append(filler);
+        }
+        dates.replaceChildren(blank);
+        if (calEvent) dateLabel.textContent = copy.loading;
+      }
+      availability.textContent = '';
+      // On a slow line, say so in the date line, which is always there, so nothing moves.
+      const slow = calEvent ? setTimeout(() => { dateLabel.textContent = copy.loading; }, 400) : undefined;
+
+      let liveTimes: Map<string, Date[]>;
+      try {
+        liveTimes = await timesFor(at);
+        availability.textContent = '';
+      } catch {
+        monthLabel.textContent = monthFormat.format(month);
+        dates.replaceChildren();
+        slots.replaceChildren();
+        dateLabel.textContent = '';
+        availability.textContent = copy.loadError;
+        if (calEvent) analyticsEvent('booking_error', { reason: 'availability' });
+        refresh.hidden = false;
+        return;
+      } finally {
+        clearTimeout(slow);
+        loading = false;
+        root.classList.remove('is-loading');
+        root.removeAttribute('aria-busy');
+        previous.disabled = offset === 0;
+        next.disabled = offset === 2;
+      }
+      const fragment = document.createDocumentFragment();
+      for (let index = 0; index < firstColumn; index++) fragment.append(document.createElement('span'));
+      let activeDay: { day: Date; button: HTMLButtonElement; times: Date[] } | undefined;
+      let firstAvailable: { day: Date; button: HTMLButtonElement; times: Date[] } | undefined;
+      for (let number = 1; number <= length; number++) {
+        const day = new Date(year, index, number);
+        const sampleHours = [10, 11, 13, 14, 15, 16];
+        const times = calEvent ? (liveTimes.get(dateKey(day)) ?? []).filter((time) => time.getTime() > Date.now())
+          : isSampleDay(day) ? sampleHours.map((hour) => new Date(year, index, number, hour)) : [];
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'v2-booking-day';
+        button.disabled = times.length === 0;
+        button.textContent = String(number);
+        button.setAttribute('aria-label', dateFormat.format(day));
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          if (!loading && !sending && button.getAttribute('aria-pressed') !== 'true') {
+            availability.textContent = '';
+            selectDay(day, button, times);
+          }
+        });
+        if (!button.disabled) {
+          firstAvailable ??= { day, button, times };
+          if (dateKey(day) === selectedDay) activeDay = { day, button, times };
+        }
+        fragment.append(button);
+      }
+      // Always six weeks of cells, so 5-week and 6-week months are the same height.
+      for (let cell = firstColumn + length; cell < 42; cell++) {
+        const filler = document.createElement('span');
+        filler.className = 'v2-booking-filler';
+        fragment.append(filler);
+      }
+      monthLabel.textContent = monthFormat.format(month);
+      const focused = document.activeElement;
+      const focusedSlot = focused instanceof HTMLButtonElement && slots.contains(focused) ? focused.dataset.slot : undefined;
+      const focusedDay = dates.contains(focused) ? focused?.getAttribute('aria-label') : null;
+      const slotScroll = slots.scrollTop;
+      dates.replaceChildren(fragment);
+      const availableDay = activeDay ?? firstAvailable;
+      if (availableDay) {
+        selectDay(availableDay.day, availableDay.button, availableDay.times);
+        if (activeDay) slots.scrollTop = slotScroll;
+        availability.textContent = notice;
+      } else {
+        slots.replaceChildren();
+        dateLabel.textContent = '';
+        availability.textContent = notice ? `${notice} ${copy.noTimes}` : copy.noTimes;
+      }
+      if (focusedSlot) {
+        const replacement = slots.querySelector<HTMLButtonElement>(`[data-slot="${focusedSlot}"]`);
+        (replacement ?? availableDay?.button ?? next).focus({ preventScroll: true });
+      } else if (focusedDay) {
+        const replacement = Array.from(dates.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+          .find((button) => button.getAttribute('aria-label') === focusedDay);
+        (replacement ?? availableDay?.button ?? next).focus({ preventScroll: true });
+      }
+      if (calEvent && at < 2) void timesFor(at + 1).catch(() => {});
+    }
+
+    function changeMonth(step: number) {
+      if (loading || sending) return;
+      offset += step;
+      selectedDay = undefined;
+      void renderMonth();
+    }
+    previous.addEventListener('click', () => changeMonth(-1));
+    next.addEventListener('click', () => changeMonth(1));
+    refresh.addEventListener('click', () => { monthCache.delete(offset); void renderMonth(); });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!selectedTime || loading || sending) return;
+      let pending = false;
+      if (calEvent) {
+        const fields = new FormData(form);
+        const name = String(fields.get('name') ?? '').trim();
+        const email = String(fields.get('email') ?? '').trim();
+        if (!name || !email) {
+          analyticsEvent('booking_error', { reason: 'missing_details' });
+          bookingStatus.textContent = copy.missingDetails;
+          return;
+        }
+        analyticsEvent('booking_submit', {});
+        sending = true;
+        submit.disabled = true;
+        pickers.inert = true;
+        bookingStatus.textContent = copy.loading;
+        const time = selectedTime;
+        let notice = '';
+        let bookingSent = false;
+        try {
+          monthCache.delete(offset);
+          const times = await timesFor(offset);
+          if (!times.get(dateKey(time))?.some((slot) => slot.getTime() === time.getTime())) {
+            analyticsEvent('booking_error', { reason: 'slot_unavailable' });
+            notice = copy.timeTaken;
+          } else {
+            bookingStatus.textContent = copy.booking;
+            bookingSent = true;
+            const response = await fetch(`${calApi}/bookings`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'cal-api-version': '2026-02-25' },
+              body: JSON.stringify({ ...calEvent, start: time.toISOString(),
+                metadata: { muzmeshLeadId: crypto.randomUUID(), muzmeshCampaign: JSON.stringify(leadAttribution()) },
+                attendee: { name, email, timeZone, language: 'en' } }),
+              signal: AbortSignal.timeout(20000),
+            });
+            if (response.status >= 500) throw new Error('Booking outcome unknown');
+            if (!response.ok) {
+              monthCache.delete(offset);
+              analyticsEvent('booking_error', { reason: 'rejected' });
+              notice = copy.bookError;
+            } else {
+              const result = await response.json();
+              if (result.status !== 'success' || !result.data?.uid) throw new Error('Booking outcome unknown');
+              bookedTimes.add(time.getTime());
+              pending = result.data.status !== 'accepted';
+              analyticsEvent(pending ? 'booking_pending' : 'booking_confirmed', {});
+            }
+          }
+        } catch {
+          analyticsEvent('booking_error', { reason: bookingSent ? 'outcome_unknown' : 'availability' });
+          bookingStatus.textContent = bookingSent ? copy.unverified : copy.loadError;
+          refresh.hidden = bookingSent;
+          return;
+        } finally {
+          sending = false;
+          submit.disabled = false;
+          pickers.inert = false;
+        }
+        if (notice) {
+          await renderMonth(notice);
+          (slots.querySelector('button') ?? next).focus();
+          return;
+        }
+      }
+
+      confirmationTitle.textContent = calEvent ? pending ? copy.pending : copy.booked : copy.confirmed;
+      confirmationNote.textContent = calEvent ? pending ? copy.pendingNote : copy.bookedNote : copy.confirmationNote;
+      confirmedTime.textContent = summary.textContent;
+      form.reset();
+      form.hidden = true;
+      pickers.hidden = true;
+      confirmation.hidden = false;
+      confirmationTitle.focus();
+    });
+
+    confirmation.querySelector('[data-restart]')!.addEventListener('click', async () => {
+      confirmation.hidden = true;
+      pickers.hidden = false;
+      monthCache.clear(); // the booked time is gone now, so fetch fresh times
+      await renderMonth();
+      dates.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+    });
+
+    void renderMonth();
+    if (calEvent) {
+      window.setInterval(refreshVisibleMonth, 10_000);
+      window.addEventListener('focus', refreshVisibleMonth);
+      document.addEventListener('visibilitychange', refreshVisibleMonth);
+    }
+  }
+</script>

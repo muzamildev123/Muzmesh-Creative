@@ -1,0 +1,75 @@
+---
+// v2 homepage launch week: Monday to Friday in two rows, what we do and what
+// the client does. The client's row is nearly empty on purpose.
+import { weekV2 as w } from '@/data/home-v2';
+---
+
+<section class="mm-section v2-flow v2-week" id="how" data-week aria-labelledby="v2-week-h">
+  <div class="mm-container v2-wide">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class="mm-split">
+      <div>
+        <span class="mm-label">{w.eyebrow}</span>
+        <h2 class="mm-h2 v2-week-h" id="v2-week-h"><span class="mm-dim">{w.line1}</span> {w.line2}<span class="v2-stop">.</span></h2>
+      </div>
+      <p class="mm-lead">{w.intro}</p>
+    </div>
+
+    <div class="v2-week-grid">
+      <div class="v2-week-rows" aria-hidden="true">
+        <span class="mm-micro">{w.weLabel}</span>
+        <span class="mm-micro">{w.youLabel}</span>
+      </div>
+      <ol class="v2-week-days">
+        {w.days.map((d, i) => (
+          <li class:list={['v2-day', { 'is-before': d.before, 'is-live': d.live }]} style={`--k:${i}`}>
+            <span class="mm-micro v2-day-name">{d.day}</span>
+            <p class="v2-day-we">
+              <span class="mm-micro v2-day-who">{w.weLabel}</span>
+              <span class="v2-day-text">
+                {d.live && <i class="mm-live" aria-hidden="true" />}
+                {d.we}
+              </span>
+            </p>
+            <p class:list={['v2-day-you', { 'is-empty': !d.you }]}>
+              <span class="mm-micro v2-day-who">{w.youLabel}</span>
+              <span class="v2-day-text">
+                {d.you ? (
+                  <>
+                    <span>{d.you}</span>
+                    {d.time && <span class="mm-micro v2-day-time">{d.time}</span>}
+                  </>
+                ) : (
+                  <span class="v2-day-none"><span aria-hidden="true">—</span><span class="v2-sr">Nothing</span></span>
+                )}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="mm-small v2-week-note">{w.note}</p>
+  </div>
+</section>
+
+<script>
+  // The days fill in left to right when the strip scrolls into view. Without
+  // JavaScript or with reduced motion they simply show.
+  const week = document.querySelector<HTMLElement>('[data-week]');
+  if (week && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    week.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px', threshold: 0.25 },
+    );
+    io.observe(week);
+    week.querySelectorAll('.v2-week-grid, .v2-thread').forEach((el) => io.observe(el));
+  }
+</script>

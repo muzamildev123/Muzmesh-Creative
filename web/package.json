@@ -5,11 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && npm run build:studio",
+    "build": "astro check && astro build && node scripts/check-lab.mjs && npm run build:studio",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "build:studio": "cd ../studio && npm ci --no-audit --no-fund && SANITY_STUDIO_BASEPATH=/studio npx sanity build ../web/dist/studio --yes --no-auto-updates"
+    "build:studio": "cd ../studio && npm ci --no-audit --no-fund && SANITY_STUDIO_BASEPATH=/studio npx sanity build ../web/dist/studio --yes --no-auto-updates",
+    "check:pages": "node scripts/check-pages.mjs",
+    "check:map": "node scripts/check-map.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
@@ -22,6 +24,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.1",
+    "lenis": "^1.3.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.3"
@@ -30,6 +33,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "playwright": "1.58.2"
   }
 }

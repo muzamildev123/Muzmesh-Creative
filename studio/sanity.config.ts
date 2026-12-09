@@ -23,10 +23,8 @@ export default defineConfig({
               .id('homePage')
               .child(S.document().schemaType('homePage').documentId('homePage').title('Homepage')),
             S.divider(),
-            S.documentTypeListItem('post').title('Blog posts'),
             S.documentTypeListItem('caseStudy').title('Projects'),
             S.divider(),
-            S.documentTypeListItem('author').title('Authors'),
           ]),
     }),
     visionTool(),
