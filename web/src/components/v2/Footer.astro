@@ -1,0 +1,91 @@
+---
+// v2 footer: the orange sign-off footer (approved Dec 2026, BRAND.md section 7).
+// The dashed thread that runs through every section comes down, turns along
+// the line under the wordmark and ends in one orange dot. The wordmark rises
+// from behind that line, then the dot floods the whole footer orange.
+// The flood is an inert copy of the footer revealed by a growing circle; when
+// it is done the real footer turns orange underneath and the copy is removed.
+import { footerV2 as footer } from '@/data/home-v2';
+
+// On other pages the homepage section links (#pricing) point back to it.
+interface Props { home?: string }
+const { home = '' } = Astro.props;
+const to = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
+const year = new Date().getFullYear();
+---
+
+<footer class="v2-footer" id="footer" data-footer-reveal>
+  {[false, true].map((copy) => {
+    const body = (
+      <div class="mm-container">
+        <div class="v2-footer-lead">
+          {/* the thread's last stretch only exists on the homepage, where the thread runs */}
+          {!copy && !home && <i class="v2-footer-tail" aria-hidden="true"></i>}
+          <i class="v2-footer-thread" aria-hidden="true"></i>
+          <nav class="v2-footer-nav mm-ui" aria-label={copy ? undefined : footer.navigationLabel}>
+            {[footer.launchLinks, footer.siteLinks].map((links) => (
+              <ul class="v2-footer-links">
+                {links.map(({ label, href }) => <li><a href={to(href)} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
+              </ul>
+            ))}
+          </nav>
+
+          <div class="v2-footer-stage">
+            <div class="v2-footer-mark" role={copy ? undefined : 'img'} aria-label={copy ? undefined : footer.wordmark}></div>
+          </div>
+          <i class="v2-footer-rule" aria-hidden="true"></i>
+        </div>
+
+        <div class="v2-footer-meta mm-small">
+          <p>&copy; {year} {footer.name}</p>
+          <ul class="v2-footer-links">
+            {footer.legalLinks.map(({ label, href }) => <li><a href={to(href)} tabindex={copy ? -1 : undefined}>{label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    );
+    return copy ? <div class="v2-footer-flood" aria-hidden="true" inert>{body}</div> : body;
+  })}
+</footer>
+
+<script>
+  // Without JavaScript or with reduced motion the footer shows finished: orange.
+  const footer = document.querySelector<HTMLElement>('[data-footer-reveal]');
+
+  if (footer && 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const root: HTMLElement = footer;
+    const lead = root.querySelector<HTMLElement>('.v2-footer-lead');
+    const flood = root.querySelector<HTMLElement>('.v2-footer-flood');
+
+    // The flood starts from the orange dot: the right end of the line, which
+    // is the bottom-right corner of the lead block (it has no transform, so
+    // it can be measured before the line has drawn).
+    const aim = () => {
+      if (!lead) return;
+      const box = root.getBoundingClientRect();
+      const end = lead.getBoundingClientRect();
+      root.style.setProperty('--v2-flood-x', `${end.right - box.left}px`);
+      root.style.setProperty('--v2-flood-y', `${end.bottom - box.top}px`);
+      // just far enough to reach the farthest corner, so the speed reads right
+      const x = end.right - box.left;
+      const y = end.bottom - box.top;
+      root.style.setProperty('--v2-flood-r', `${Math.ceil(Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y))) + 2}px`);
+    };
+    aim();
+    addEventListener('resize', aim, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      root.classList.add('is-in');
+      const finish = () => root.classList.add('is-flooded');
+      flood?.addEventListener('transitionend', (event) => {
+        if (event.propertyName === 'clip-path') finish();
+      }, { once: true });
+      setTimeout(finish, 3600); // in case transitionend never fires
+    }, { threshold: 0.35 });
+
+    root.classList.add('is-armed');
+    observer.observe(root);
+  }
+</script>

@@ -1,10 +1,7 @@
 import { useRef, useState, type SubmitEvent } from 'react';
 
-// Qualifying lead form. Posts JSON to PUBLIC_LEAD_ENDPOINT (n8n webhook or
-// Supabase edge function). The honeypot and time check stop basic bots;
-// add Cloudflare Turnstile verified server-side before launch.
-
-const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT;
+import { analyticsEvent, leadAttribution } from '@/lib/attribution';
+import { leadEndpoint } from '@/lib/lead-endpoint';
 
 const budgets = ['Under $1,500/mo', '$1,500 - $2,500/mo', '$2,500 - $4,000/mo', '$4,000+/mo', 'Not sure yet'];
 const needs = ['Design & Brand', 'Website', 'Social & Content', 'Automation & Systems'];
@@ -16,31 +13,38 @@ const field = 'mt-1 w-full rounded-lg border border-line px-3 py-2 focus:border-
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
-  const startedAt = useRef(Date.now());
+  const requestId = useRef<string | null>(null);
+  const sending = useRef(false);
 
   async function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    // Bots fill hidden fields and submit instantly. Pretend it worked.
-    if (data.get('company_url') || Date.now() - startedAt.current < 3000) {
+    if (data.get('company_url')) {
       setStatus('sent');
       return;
     }
 
+    const endpoint = leadEndpoint(window.location.origin);
     if (!endpoint) {
-      console.warn('PUBLIC_LEAD_ENDPOINT is not set; form submission is disabled.');
       setStatus('error');
       return;
     }
 
+    sending.current = true;
     setStatus('sending');
     try {
+      requestId.current ??= crypto.randomUUID();
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          attribution: leadAttribution(),
+          form: 'contact',
+          request_id: requestId.current,
+          company_url: data.get('company_url'),
           name: data.get('name'),
           email: data.get('email'),
           company: data.get('company'),
@@ -55,9 +59,12 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
+      analyticsEvent('generate_lead', { form: 'contact' });
       form.reset();
     } catch {
       setStatus('error');
+    } finally {
+      sending.current = false;
     }
   }
 
@@ -65,13 +72,14 @@ export default function ContactForm() {
     return (
       <div className="rounded-2xl border border-line bg-surface p-8">
         <h2 className="text-2xl font-bold">Thanks, we got it.</h2>
-        <p className="mt-2 text-muted">We reply within one business day with a link to book your 20-minute call.</p>
+        <p className="mt-2 text-muted">We’ll reply within one business day.</p>
+        <a className="underline" data-track="cta_click" data-location="contact-booking" href="/contact#book">Book a 15-minute call</a>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 md:grid-cols-2">
+    <form method="post" onSubmit={onSubmit} className="grid gap-5 md:grid-cols-2">
       <label className="block">
         <span className="text-sm font-medium">Your name *</span>
         <input name="name" required autoComplete="name" className={field} />

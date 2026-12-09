@@ -1,0 +1,33 @@
+name: Internal tools checks
+on:
+  pull_request:
+    paths:
+      - 'tools/internal-tools/**'
+      - '.github/workflows/internal-tools.yml'
+  push:
+    branches: [main, feature/internal-tools-foundation]
+    paths:
+      - 'tools/internal-tools/**'
+      - '.github/workflows/internal-tools.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/internal-tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/internal-tools/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_WORKSPACE_MODE: demo
+      - run: npm run check:brand

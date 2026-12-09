@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>Goals &amp; Tasks · MuzMesh</title>
+    <link rel="stylesheet" href="/brand/tokens.css">
+    <link rel="stylesheet" href="/brand/brand.css">
+  </head>
+  <body class="mm">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/" title="Back to MuzMesh Tools">
+          <span id="wm"><img src="/brand/muzmesh-wordmark-light.svg" alt="MuzMesh"></span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="micro">Goals &amp; Tasks</span>
+        </a>
+        <div class="sync micro" role="status"><i class="dot" id="syncDot" aria-hidden="true"></i><span id="syncText">Connecting to workspace</span></div>
+      </header>
+
+      <section class="intro">
+        <div class="copy">
+          <span class="label">Monthly goals</span>
+          <h1><span class="dim">A few goals a month.</span> Every task tied to one<span class="stop">.</span></h1>
+          <p class="lead">What we’re aiming for this month, this week’s milestone, today’s goals and what each of us is doing.</p>
+        </div>
+        <div class="month" aria-label="Month">
+          <button class="iconbtn" id="prevMonth" type="button" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <b id="monthName" class="num">Month</b>
+          <button class="iconbtn" id="nextMonth" type="button" aria-label="Next month"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+
+      <section class="strip" aria-label="Summary">
+        <div class="stat"><span class="micro">Goals this month</span><strong class="num" id="sGoals">–</strong></div>
+        <div class="stat"><span class="micro">Open tasks</span><strong class="num" id="sOpen">–</strong></div>
+        <div class="stat" id="sLateBox"><span class="micro">Overdue</span><strong class="num" id="sLate">–</strong></div>
+        <div class="stat" id="sBlockedBox"><span class="micro">Blocked</span><strong class="num" id="sBlocked">–</strong></div>
+      </section>
+
+      <div id="notice" hidden></div>
+
+      <section class="panel" id="taskForm" hidden aria-labelledby="taskFormHead">
+        <h2 id="taskFormHead">Add a task</h2>
+        <form id="tForm" class="fields" autocomplete="off">
+          <div class="field wide"><label for="tName">Task</label><input id="tName" required maxlength="200" placeholder="What needs doing, in a few words"></div>
+          <div class="field half"><label for="tGoal">Goal</label><select id="tGoal" required></select></div>
+          <div class="field half"><label for="tMile">Milestone</label><select id="tMile"></select></div>
+          <fieldset class="field wide ownerfield"><legend class="micro">Owners</legend><div class="ownerchoices" id="tOwner"></div></fieldset>
+          <div class="field"><label for="tDue">Due</label><input id="tDue" type="date"></div>
+          <div class="field"><label for="tPrio">Priority</label><select id="tPrio"><option>Normal</option><option>High</option><option>Low</option></select></div>
+          <div class="field"><label for="tCat">Category</label><select id="tCat"></select></div>
+          <div class="field"><label for="tPlan">Planned for</label><input id="tPlan" type="date"></div>
+          <div class="field" data-demo-only hidden><label for="tLink">Link</label><input id="tLink" type="url" placeholder="https://"></div>
+        </form>
+        <div class="formfoot">
+          <p class="note" id="tNote">Saves in this workspace.</p>
+          <button class="btn" type="button" data-close="taskForm">Cancel</button>
+          <button class="btn primary" type="submit" form="tForm" id="tSave">Add task</button>
+        </div>
+      </section>
+
+      <section class="panel" id="goalForm" hidden aria-labelledby="goalFormHead">
+        <h2 id="goalFormHead">Add a goal for <span id="gFormMonth"></span></h2>
+        <form id="gForm" class="fields" autocomplete="off">
+          <div class="field wide"><label for="gName">Goal</label><input id="gName" required maxlength="200" placeholder="The outcome, e.g. Close the first paid client"></div>
+          <div class="field"><label for="gArea">Category</label><select id="gArea"></select></div>
+          <fieldset class="field wide ownerfield"><legend class="micro">Owners</legend><div class="ownerchoices" id="gOwner"></div></fieldset>
+          <div class="field"><label for="gTarget">Target number</label><input id="gTarget" type="number" min="0" step="1" placeholder="Optional"></div>
+          <div class="field wide"><label for="gMeasure">What the number counts</label><input id="gMeasure" maxlength="120" placeholder="e.g. paid clients, emails sent, days with a post"></div>
+        </form>
+        <div class="formfoot">
+          <p class="note" id="gNote">Saves in this workspace.</p>
+          <button class="btn" type="button" data-close="goalForm">Cancel</button>
+          <button class="btn primary" type="submit" form="gForm" id="gSave">Add goal</button>
+        </div>
+      </section>
+
+      <section class="panel" id="mileForm" hidden aria-labelledby="mileFormHead">
+        <h2 id="mileFormHead">Add a milestone</h2>
+        <form id="mForm" class="fields" autocomplete="off">
+          <div class="field wide"><label for="mName">Milestone</label><input id="mName" required maxlength="200" placeholder="A checkpoint on the way, e.g. Proposal sent"></div>
+          <div class="field half"><label for="mGoal">Goal</label><select id="mGoal" required></select></div>
+          <div class="field half"><label for="mCat">Category</label><select id="mCat"></select></div>
+          <div class="field half"><label for="mDue">Due</label><input id="mDue" type="date"></div>
+          <div class="field half"><label for="mOwner">Owner</label><select id="mOwner"></select></div>
+          <div class="field wide tick"><label for="mWeekly"><input id="mWeekly" type="checkbox"> Make this the team milestone for the week it is due</label></div>
+        </form>
+        <div class="formfoot">
+          <p class="note" id="mNote">Saves in this workspace.</p>
+          <button class="btn" type="button" data-close="mileForm">Cancel</button>
+          <button class="btn primary" type="submit" form="mForm" id="mSave">Add milestone</button>
+        </div>
+      </section>
+
+      <section class="panel" id="dailyForm" hidden aria-labelledby="dailyFormHead">
+        <h2 id="dailyFormHead">Add a daily goal</h2>
+        <form id="dForm" class="fields" autocomplete="off">
+          <div class="field wide"><label for="dName">Result by the end of the day</label><input id="dName" required maxlength="200" placeholder="Something you can check, e.g. 9 leads contacted"></div>
+          <div class="field"><label for="dDay">Day</label><input id="dDay" type="date" required></div>
+          <div class="field"><label for="dGoal">Goal</label><select id="dGoal" required></select></div>
+          <div class="field"><label for="dCat">Category</label><select id="dCat"></select></div>
+          <fieldset class="field wide ownerfield"><legend class="micro">Owners</legend><div class="ownerchoices" id="dOwner"></div></fieldset>
+        </form>
+        <div class="formfoot">
+          <p class="note" id="dNote">One goal per category per day. Saves in this workspace.</p>
+          <button class="btn" type="button" data-close="dailyForm">Cancel</button>
+          <button class="btn primary" type="submit" form="dForm" id="dSave">Add daily goal</button>
+        </div>
+      </section>
+
+      <section id="weekly" aria-label="Weekly milestone"><div class="skeleton"></div></section>
+
+      <section class="views">
+        <div class="bar">
+          <div class="tabs" role="tablist" aria-label="View">
+            <button class="tab" role="tab" id="tabToday" aria-selected="true" aria-controls="viewToday" type="button">Today</button>
+            <button class="tab" role="tab" id="tabWeek" aria-selected="false" aria-controls="viewWeek" type="button">This week</button>
+            <button class="tab" role="tab" id="tabBoard" aria-selected="false" aria-controls="viewBoard" type="button">Board</button>
+            <button class="tab" role="tab" id="tabGoals" aria-selected="false" aria-controls="viewGoals" type="button">Goals</button>
+          </div>
+          <div class="addwrap" id="addWrap">
+            <button class="btn primary" type="button" id="openAdd" aria-expanded="false" aria-controls="addMenu">Add <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="addmenu" id="addMenu" hidden>
+              <button type="button" id="openTask">Add task</button>
+              <button type="button" id="openDaily">Add daily goal</button>
+              <button type="button" id="openMile">Add milestone</button>
+              <button type="button" id="openGoal">Add goal</button>
+            </div>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="people" id="people" role="group" aria-label="Filter by person"></div>
+          <div class="fright">
+            <button class="linkbtn" type="button" id="clearBtn" data-clearfilters="1" hidden>Clear</button>
+            <label class="goalpick" for="catFilter">Category <select class="pick" id="catFilter"></select></label>
+            <label class="goalpick" id="goalRow" for="goalFilter" hidden>Goal status <select class="pick" id="goalFilter"></select></label>
+            <div class="seg" id="taskFilter" role="group" aria-label="Filter tasks"></div>
+          </div>
+          <span class="sr" id="filterNote" role="status"></span>
+        </div>
+
+        <div id="viewToday" role="tabpanel" aria-labelledby="tabToday"><div id="today"></div></div>
+        <div id="viewWeek" role="tabpanel" aria-labelledby="tabWeek" hidden><div id="week"></div></div>
+        <div id="viewBoard" role="tabpanel" aria-labelledby="tabBoard" hidden>
+          <div class="boardwrap"><div class="board" id="board"></div></div>
+        </div>
+        <div id="viewGoals" role="tabpanel" aria-labelledby="tabGoals" hidden>
+          <div class="goals" id="goals"></div>
+        </div>
+      </section>
+
+      <footer class="pagefoot">
+        <span>MuzMesh Creative · designed by people</span>
+        <span><button class="linkbtn" id="openTrash" type="button">View Trash</button></span>
+      </footer>
+    </div>
+
+    <aside id="details" class="details" aria-label="Task details" tabindex="-1" hidden>
+      <div class="inner">
+        <div class="xtop"><span class="label">Task details</span>
+          <button class="iconbtn" type="button" id="xClose" aria-label="Close task details"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <textarea id="xName" rows="1" maxlength="200" aria-label="Task name" data-text="name"></textarea>
+        <div class="xerr" id="xErr" hidden><span id="xErrText" role="alert"></span><button class="linkbtn" type="button" id="xDiscard">Discard unsaved changes</button></div>
+        <div class="xpills"><span id="xStatus"></span><span id="xCat"></span></div>
+        <div class="xrows">
+          <span class="k">Owners</span><span id="xOwners"></span>
+          <label for="xPrio">Priority</label><select class="xin" id="xPrio"><option>High</option><option>Normal</option><option>Low</option></select>
+          <label for="xDue">Due</label><input id="xDue" type="date">
+          <label for="xPlan">Planned</label><input id="xPlan" type="date">
+          <label for="xGoal">Goal</label><select class="xin" id="xGoal"></select>
+          <label for="xMile">Milestone</label><select class="xin" id="xMile"></select>
+          <label for="xBlocked" data-demo-only hidden>Blocked by</label><input id="xBlocked" data-demo-only hidden maxlength="500" placeholder="Nothing" autocomplete="off" data-text="blockedBy">
+          <label for="xLink" data-demo-only hidden>Link</label><span class="xlink" data-demo-only hidden><input id="xLink" type="url" placeholder="https://" autocomplete="off" data-text="link"><a id="xLinkOpen" target="_blank" rel="noopener" hidden>Open</a></span>
+        </div>
+        <section aria-labelledby="xNotesHead" data-demo-only hidden><h3 class="micro" id="xNotesHead">Notes</h3><div class="xnotes" id="xNotes"></div></section>
+        <section id="xRelBox" aria-labelledby="xRelHead"><h3 class="micro" id="xRelHead">Related tasks</h3><p class="note" id="xRelWhy"></p><ul class="xrel" id="xRel"></ul></section>
+        <section><div class="xfoot"><a id="xSource" hidden target="_blank" rel="noopener">Open source record</a><span id="xDel"></span></div></section>
+      </div>
+    </aside>
+      <dialog id="ownerDialog" class="ownerDialog" aria-labelledby="ownerTitle">
+        <form id="ownerForm">
+          <h2 id="ownerTitle">Edit owners</h2>
+          <p class="note" id="ownerItem"></p>
+          <fieldset class="ownerfield"><legend class="sr">Select owners</legend><div class="ownerchoices" id="ownerChoices"></div></fieldset>
+          <p class="note" id="ownerError" role="alert"></p>
+          <div class="formfoot">
+            <button class="btn" type="button" id="cancelOwners">Cancel</button>
+            <button class="btn primary" type="submit" id="saveOwners">Save owners</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="deleteDialog" class="ownerDialog" aria-labelledby="deleteTitle" aria-describedby="deleteItem deleteNote">
+        <h2 id="deleteTitle">Delete this task?</h2>
+        <p class="what" id="deleteItem"></p>
+        <p class="note" id="deleteNote"></p>
+        <p class="note" id="deleteError" role="alert"></p>
+        <div class="formfoot">
+          <button class="btn" type="button" id="cancelDelete" autofocus>Cancel</button>
+          <button class="btn del" type="button" id="confirmDelete">Delete task</button>
+        </div>
+      </dialog>
+      <dialog id="planningTrash" class="ownerDialog" aria-labelledby="trashTitle">
+        <h2 id="trashTitle">Trash</h2>
+        <div id="trashItems"></div>
+        <form method="dialog" class="formfoot"><button class="btn" autofocus>Close</button></form>
+      </dialog>
+    <script type="module" src="/src/planning/page.js"></script>
+  </body>
+</html>
