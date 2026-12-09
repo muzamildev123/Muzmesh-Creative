@@ -4,8 +4,8 @@ How work moves from idea to production so worktrees stay current, nothing is los
 
 ## Rules
 
-1. **One task, one worktree, one branch, one PR.** Create it from `origin/main` (`orca worktree create --name <task> --base-branch origin/main`). Name branches `feature/`, `fix/` or `chore/<task>`.
-2. **Keep it short-lived.** When the PR merges, set the worktree to `completed` and remove it. Do not reuse a worktree for the next task; make a new one.
+1. **The worktree set is fixed.** Use only the worktrees already in the Orca sidebar (plus `Muzmesh-staging-review`). Do not create new ones, and do not run `git worktree add` or `orca worktree create` without the owner asking. `sync.py` lists any extra worktree under "Unexpected worktrees" in `~/.muzmesh/worktree-status.md`; remove it.
+2. **One task, one branch, one PR, inside an existing worktree.** Pick the worktree for the work area, check it is clean and 0 behind main, then branch from `origin/main` (`git switch -c feature/<task> origin/main`). When the PR merges, switch back to a fresh branch from `origin/main`. Name branches `feature/`, `fix/` or `chore/<task>`.
 3. **Never leave work only on this Mac.** Open a PR early, as a draft if needed. The backup job keeps a private copy under `refs/backup/<branch>`, which is a safety net and not a delivery.
 4. **`main` carries everything an agent is told to read.** If an instruction file names a doc, script or brand file, it must exist on `main`.
 5. **Merge `main` in, do not rebase shared branches.** `python3 ~/.muzmesh/sync.py --apply` does it for clean worktrees.
@@ -26,11 +26,11 @@ Orca asks each person to approve `orca.yaml` once on their machine.
 
 ## Lifecycle
 
-1. **Start.** Create the worktree from `origin/main`. Read `AGENTS.md` and `docs/current-decisions.md`. Read the Supabase context for the task (see `AGENTS.md`).
+1. **Start.** In the right existing worktree, branch from `origin/main`. Read `AGENTS.md` and `docs/current-decisions.md`. Read the Supabase context for the task (see `AGENTS.md`).
 2. **Work.** Commit often. Brand work follows `docs/brand/ai/BRAND.md` and passes `node docs/brand/ai/check-brand.mjs`. Assets go to `docs/assets/<type>/`.
 3. **Review.** Open the PR, add the PR to the worktree (`orca worktree set --pr <n>`), set status `in-review`. UI changes need a preview.
 4. **Merge.** Merge the PR. GitHub deletes the branch automatically.
-5. **Clean up.** Remove the worktree: `orca worktree rm --worktree <selector> --run-hooks --delete-branch`. Orca deletes the local branch only if it can prove it is merged. Check `orca worktree ps` for worktrees whose PR is already merged.
+5. **Clean up.** Switch the worktree to a fresh branch from `origin/main` and delete the merged local branch. Keep the worktree itself. Run `python3 ~/.muzmesh/sync.py` to confirm every worktree is 0 behind and none is unexpected.
 6. **Log.** Append a handoff to the Supabase context (see `AGENTS.md`).
 
 ## Weekly housekeeping (10 minutes)
