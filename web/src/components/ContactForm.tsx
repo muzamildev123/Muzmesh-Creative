@@ -102,7 +102,7 @@ export default function ContactForm() {
       </label>
       <label className="block">
         <span className="text-sm font-medium">Monthly budget *</span>
-        <select name="budget" required defaultValue="" className={field}>
+        <select name="budget" required defaultValue="" className={`${field} form-select`}>
           <option value="" disabled>
             Choose one
           </option>
@@ -123,7 +123,7 @@ export default function ContactForm() {
       </fieldset>
       <label className="block md:col-span-2">
         <span className="text-sm font-medium">Timeline *</span>
-        <select name="timeline" required defaultValue="" className={field}>
+        <select name="timeline" required defaultValue="" className={`${field} form-select`}>
           <option value="" disabled>
             Choose one
           </option>
