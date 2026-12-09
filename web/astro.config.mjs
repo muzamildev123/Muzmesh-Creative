@@ -30,8 +30,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    // Placeholder legal pages are noindex until real text exists.
-    sitemap({ filter: (page) => !/\/(privacy|terms)$/.test(page) }),
+    sitemap(),
     ...(visualEditing ? [previewRoute] : []),
   ],
   ...(visualEditing ? { adapter: vercel() } : {}),

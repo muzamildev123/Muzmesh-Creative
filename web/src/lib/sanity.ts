@@ -80,7 +80,7 @@ export function sanityPreviewClient() {
   if (!token) throw new Error('SANITY_API_READ_TOKEN is required for the visual editor preview.');
   previewClient ??= createClient({
     projectId,
-    dataset: sanityDataset(),
+    dataset: sanityTarget().dataset,
     token,
     apiVersion: '2026-10-01',
     useCdn: false,
@@ -145,13 +145,25 @@ export function portableTextToHtml(body: unknown) {
   });
 }
 
+/**
+ * Article bodies sit under the page's h1, so their headings must start at h2
+ * and never skip a level (screen readers and search engines read the outline).
+ * Editors and imported posts sometimes start at h3; this shifts the levels
+ * used, in order, to h2, h3... The blog post page applies it.
+ */
+export function normaliseHeadings(html: string) {
+  const used = [...new Set([...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]))].sort();
+  const map = new Map(used.map((level, i) => [level, Math.min(i + 2, 6)]));
+  return html.replace(/<(\/?)h([1-6])(?=[\s>])/g, (_, close, level) => `<${close}h${map.get(+level)}`);
+}
+
 // GROQ returns null for empty fields; zod's .optional() only accepts undefined.
 const dropNulls = (obj: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== null));
 
 /**
  * Astro content loader for a Sanity document type. The query must return
- * `slug` (used as the entry id, so URLs stay /blog/<slug> and /work/<slug>)
+ * `slug` (used as the entry id, so URLs stay /blog/<slug>)
  * and may return `body` (Portable Text, rendered to HTML for `render(entry)`).
  */
 export function sanityLoader(query: string): Loader {
@@ -181,7 +193,7 @@ export function sanityLoader(query: string): Loader {
 /**
  * Uses `fallback` when Sanity has no entries yet. Until the old posts are
  * imported (cd studio && npm run migrate), the site builds them from the same
- * Markdown files the import reads, so old /blog and /work URLs never 404.
+ * Markdown files the import reads, so old /blog URLs never 404.
  */
 export function withFallback(primary: Loader, fallback: Loader): Loader {
   return {

@@ -1,6 +1,6 @@
 # Task handoff
 
-- Task / Notion link:
+- Task / Supabase context reference:
 - Objective and acceptance criteria:
 - State: Ready / In progress / Review / Done / Blocked
 - Human owner / independent reviewer:

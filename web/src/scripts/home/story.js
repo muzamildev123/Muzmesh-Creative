@@ -1,6 +1,9 @@
+import Lenis from 'lenis';
+
 (() => {
   const $ = id => document.getElementById(id);
   const hero = $('hero'), input = $('idea'), go = $('go'), chips = [...document.querySelectorAll('.chip')];
+  const scrollDown = $('scroll-down');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sync = () => { go.disabled = !input.value.trim(); };
 
@@ -93,10 +96,11 @@
   });
 
   /* ---------- part two: the build ---------- */
+  const SCROLL_IDEA = 'ChatGPT for lawyers';
   const PRODUCTS = {
     'AI note-taker for doctors': ['MediScribe AI', 'Supercharge your clinical notes with AI', 'The all-in-one AI scribe that saves doctors hours every day.'],
     'An agent that books my meetings': ['Bookly AI', 'Your AI-powered scheduling assistant', 'Let intelligent agents book, move and manage every meeting for you.'],
-    'ChatGPT for lawyers': ['LexGPT', 'Revolutionize legal work with AI', 'The all-in-one AI platform that helps law firms work smarter, faster, and better.'],
+    [SCROLL_IDEA]: ['LexGPT', 'Revolutionize legal work with AI', 'The all-in-one AI platform that helps law firms work smarter, faster, and better.'],
     'AI copilot for sales teams': ['SalesPilot AI', 'Supercharge your sales team with AI', 'AI-powered insights that help every rep close more deals, faster.']
   };
   const STOP = new Set('a an the ai that for my me with and to of but app agent agents tool tools which who your i it in on is are like using via chatgpt gpt copilot build builds helps help'.split(' '));
@@ -612,6 +616,7 @@
   function discrete(T) {
     const c = hero.classList, on = (k, v) => c.toggle(k, v);
     on('leaving', T > 0); on('building', T > 0);
+    scrollDown.toggleAttribute('hidden', T > 0);
     if (fly) fly.style.visibility = T > 0 && T < flyEnd ? '' : 'hidden';   // never left behind once its part is over
     input.style.color = T > 0 ? 'transparent' : '';
     let lvl = T >= LEAD ? 1 : 0;
@@ -666,14 +671,16 @@
   }
 
   /* ---------- scroll ⇄ story time ---------- */
-  /* The prompt bar doesn't scrub: there the page doesn't scroll at all, and only Build my idea moves the story on.
-     From then on the page is as long as the whole story (the "gate" is open), so scrolling scrubs forwards and
-     backwards. Scrolling all the way back to the prompt bar closes the gate again. */
+  /* Leave enough room for native scrolling at the prompt. The first scroll opens the full timeline.
+     Returning to the top restores the prompt and its short scroll range. */
   let gate = 0;
   const toT = y => Math.max(0, Math.min(gate, (y - DEAD) / RATE));
   const toY = T => T <= 0 ? 0 : Math.round(T * RATE + DEAD);
-  // 100vh is the tallest the viewport gets, so the gate is always reachable
-  const setHeight = () => { story.style.height = gate ? `calc(100vh + ${toY(gate)}px)` : ''; };
+  // Use the current viewport at the prompt and the largest viewport for the full timeline.
+  const setHeight = () => {
+    story.style.height = gate ? `calc(100vh + ${toY(gate)}px)` : 'calc(100dvh + 120px)';
+    lenis?.resize();
+  };
   const setGate = g => { if (g !== gate) { gate = g; document.documentElement.classList.toggle('open', g > 0); setHeight(); } };
   let Tcur = 0, Tgoal = 0, auto = null, rafS = 0, lastNow = 0, wantY = -1;
   function tick(now) {
@@ -688,8 +695,10 @@
       wantY = toY(T);
       if (Math.abs(scrollY - wantY) > .5) scrollTo(0, wantY);
       if (T >= auto.to) { const done = auto.done; auto = null; done && done(); }
+    } else if (reduce || lenis?.isScrolling === 'smooth') {
+      Tcur = Tgoal;
     } else {
-      // ease towards wherever the scroll is, so a notched mouse wheel still scrubs smoothly
+      // Ease native scroll steps. Lenis wheel scroll has already been eased.
       const d = Tgoal - Tcur;
       Tcur = Math.abs(d) < .5 ? Tgoal : Tcur + d * (1 - Math.exp(-dt / 110));
     }
@@ -698,6 +707,7 @@
   }
   const kick = () => { if (!rafS) rafS = requestAnimationFrame(tick); };
   function play(to, done) {
+    lenis?.reset();
     setGate(END);
     if (Tcur >= to) { done && done(); return; }
     if (reduce) { auto = null; Tgoal = Tcur = to; scrollTo(0, toY(to)); seek(to); done && done(); return; }
@@ -711,17 +721,23 @@
   addEventListener('touchstart', takeOver, { passive: true });
   const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
   addEventListener('keydown', e => { if (SCROLL_KEYS.has(e.key) && !(e.target.closest && e.target.closest('input'))) takeOver(); });
+  function openFromPrompt() {
+    ensureIdea(SCROLL_IDEA);
+    setGate(END);
+  }
   addEventListener('scroll', () => {
     if (auto) { if (Math.abs(scrollY - wantY) > 3) takeOver(); else return; }
-    Tgoal = toT(scrollY);
-    if (Tgoal <= 0) setGate(0);   // back at the prompt bar: locked again until Build my idea
+    const y = scrollY;
+    if (y <= 0) setGate(0);
+    else if (!gate && y > DEAD) openFromPrompt();
+    Tgoal = toT(y);
     if (Tgoal > 0 && document.activeElement === input) input.blur();
     if (!cur) { Tgoal = 0; return; }
     kick();
   }, { passive: true });
 
-  // the story needs an idea: an empty bar gets the first example, and a changed idea is prepared before it plays
-  function ensureIdea() {
+  // Complete a selected example or keep the visitor's draft before falling back to a preset.
+  function ensureIdea(fallback) {
     // a chip still typing itself in counts as its whole idea
     const pressed = chips.find(o => o.getAttribute('aria-pressed') === 'true');
     if (pressed && pressed.textContent.trim() !== input.value.trim() && pressed.textContent.trim().startsWith(input.value.trim())) {
@@ -730,9 +746,9 @@
     let idea = input.value.trim();
     if (!idea) {
       clearInterval(typing);
-      idea = chips[0].textContent.trim();
+      idea = fallback || chips[0]?.textContent.trim() || SCROLL_IDEA;
       input.value = idea; sync();
-      chips.forEach(o => o.setAttribute('aria-pressed', o === chips[0] ? 'true' : 'false'));
+      chips.forEach(o => o.setAttribute('aria-pressed', o.textContent.trim() === idea ? 'true' : 'false'));
     }
     if (!cur || cur.idea !== idea) prepare(idea);
   }
@@ -742,6 +758,10 @@
   input.addEventListener('input', prepSoon);
 
   /* ---------- buttons ---------- */
+  scrollDown.addEventListener('click', () => {
+    openFromPrompt();
+    play(A_END, () => $('launch').focus({ preventScroll: true }));
+  });
   $('ask').addEventListener('submit', e => {
     e.preventDefault();
     if (!input.value.trim()) return;
@@ -753,6 +773,7 @@
   $('launch').addEventListener('click', () => { if (cur) play(SOLVED, () => $('cta').focus({ preventScroll: true })); });
   const startOver = () => {
     auto = null;
+    lenis?.reset();
     input.value = ''; sync();
     chips.forEach(o => o.setAttribute('aria-pressed', 'false'));
     Tgoal = Tcur = 0; seek(0); setGate(0);
@@ -773,6 +794,7 @@
     input.blur();
     ensureIdea();
     auto = null;
+    lenis?.reset();
     setGate(END);
     const T = inStory ? STOPS[id] : END;
     Tgoal = Tcur = T; seek(T);
@@ -789,6 +811,7 @@
   $('home').addEventListener('click', e => {
     e.preventDefault();
     auto = null;
+    lenis?.reset();
     Tgoal = Tcur = 0; seek(0); setGate(0);
     scrollTo({ top: 0, behavior: 'instant' });
     history.replaceState(null, '', location.pathname + location.search);
@@ -813,7 +836,16 @@
   new ResizeObserver(remeasure).observe(hero);   // also catches a scrollbar appearing, which fires no resize event
 
 
+  const lenis = reduce ? null : new Lenis({
+    autoRaf: true,
+    // Let touch use the browser's native momentum. Open the timeline before
+    // Lenis computes the limit for the first vertical wheel gesture.
+    virtualScroll: ({ event, deltaX, deltaY }) => {
+      if (!gate && event.type === 'wheel' && !event.ctrlKey && !event.shiftKey && deltaY > Math.abs(deltaX)) openFromPrompt();
+    },
+  });
   setHeight();
+  scrollDown.hidden = false;
   chips.forEach(o => o.setAttribute('aria-pressed', 'false'));
   sync();
 })();

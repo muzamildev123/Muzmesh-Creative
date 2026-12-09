@@ -3,15 +3,22 @@
 // doesn't use BaseLayout or the Tailwind base styles.
 import '@/styles/home.css';
 import Tracking from '@/components/Tracking.astro';
+import { seoTitle, seoDescription, pageGraph, jsonLd } from '@/lib/seo';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** schema.org type of this page, e.g. AboutPage, CollectionPage */
+  schemaType?: string;
+  /** Extra schema.org nodes for this page (FAQ, offer, article). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description: rawDescription, noindex = false, schemaType, schema = [] } = Astro.props;
+const description = seoDescription(rawDescription);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
 ---
 
 <!doctype html>
@@ -26,6 +33,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Launch your AI startup in five days. MuzMesh, designed by people." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -34,20 +47,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- The site's own fonts block the first paint, so text never flashes in another face. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <!-- The sample brand kits' fonts (further down the story) load without holding up the page. -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap"
-      media="print"
-      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap"
     />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" />
-    </noscript>
-    <!-- The sample photo in the story's brand kits, fetched early but after everything else. -->
-    <link rel="preload" as="image" href="/home/lex.webp" fetchpriority="low" />
+    <script type="application/ld+json" set:html={jsonLd(pageGraph({ url: canonical, title: title, description, type: schemaType, extra: schema }))} />
     <Tracking />
   </head>
   <body>
