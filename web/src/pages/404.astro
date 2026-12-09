@@ -9,23 +9,22 @@ import { getHome } from '@/lib/home';
 const c = await getHome();
 const year = new Date().getFullYear();
 const sections = [
-  { href: '/#included', label: 'What’s included', note: 'The kit, piece by piece' },
+  { href: '/#kit', label: 'What’s included', note: 'The kit, piece by piece' },
   { href: '/#pricing', label: 'Pricing', note: 'One price, the five days' },
-  { href: '/#referral', label: 'Referral', note: 'Send a founder our way' },
   { href: '/#faq', label: 'FAQ', note: 'Straight answers' },
-  { href: '/#launch-brief', label: c.ctaLabel, note: 'Tell us about your startup' },
+  { href: '/#book', label: c.ctaLabel, note: 'Tell us about your startup' },
 ];
 ---
 
-<HomeLayout title="Page not found | MuzMesh" description="This page doesn’t exist. Everything MuzMesh does is on the homepage." noindex>
+<HomeLayout title="Page not found | MuzMesh Creative" description="This page doesn’t exist or has moved. Everything MuzMesh Creative does is on the homepage, one click away." noindex>
   <div class="nf">
     <div class="grain" aria-hidden="true"></div>
 
     <header class="nav pad"><div class="in">
       <a class="logo" href="/" aria-label="muzmesh home">muzmesh</a>
       <div class="navr">
-        <nav class="links" aria-label="Main"><a href="/#included">What's included</a><a href="/#pricing">Pricing</a><a href="/#referral">Referral</a><a href="/#faq">FAQ</a></nav>
-        <a class="pill white" href="/#launch-brief">{c.ctaLabel}</a>
+        <nav class="links" aria-label="Main"><a href="/#kit">What's included</a><a href="/#pricing">Pricing</a><a href="/#referral">Referral</a><a href="/#faq">FAQ</a></nav>
+        <a class="pill white" href="/#book">{c.ctaLabel}</a>
       </div>
     </div></header>
 
@@ -37,7 +36,7 @@ const sections = [
           <p class="nf-lead">The link is old, or a letter slipped. Everything MuzMesh does lives on one page: the kit, the price and how to start.</p>
           <div class="nf-cta">
             <a class="nf-btn is-primary" href="/">Take me home <Arrow weight={1.7} /></a>
-            <a class="nf-btn is-ghost" href="/#included">See what’s included</a>
+            <a class="nf-btn is-ghost" href="/#kit">See what’s included</a>
           </div>
         </div>
 

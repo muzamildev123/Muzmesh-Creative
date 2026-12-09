@@ -1,0 +1,149 @@
+---
+// v2 homepage kit section: the real deliverables laid out on the dotted
+// workbench. Each tile names the worry it answers, then the result.
+// Every visual is our own brand (never a client or a made-up company).
+import type { HomeContent } from '@/data/home';
+import { kitV2 as k } from '@/data/home-v2';
+
+interface Props {
+  c?: HomeContent;
+}
+// The booking button lives in the guarantee section that follows, so the
+// visitor sees the promise before the ask.
+const t = k.tiles;
+---
+
+<section class="mm-section v2-flow v2-kit" id="kit" data-kit aria-labelledby="v2-kit-h">
+  <div class="mm-container v2-wide">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class="mm-split">
+      <div>
+        <span class="mm-label">{k.eyebrow}</span>
+        <h2 class="mm-h2 v2-kit-h" id="v2-kit-h"><span class="mm-dim">{k.line1}</span> {k.line2}<span class="v2-stop">.</span></h2>
+      </div>
+      <p class="mm-lead">{k.intro}</p>
+    </div>
+
+    <ul class="v2-kit-grid">
+      <!-- logo and brand -->
+      <li class="v2-tile" style="--k:0">
+        <div class="v2-tile-art mm-dots">
+          <div class="v2-art-brand">
+            <img src="/brand/muzmesh-avatar.svg" alt="" width="96" height="96" />
+            <div class="v2-art-swatches" aria-hidden="true"><i class="is-ink"></i><i class="is-bone"></i><i class="is-stone"></i><i class="is-orange"></i></div>
+            <span class="v2-art-type" aria-hidden="true">Aa</span>
+          </div>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.brand.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.brand.worry}</span> {t.brand.answer}</p>
+      </li>
+
+      <!-- website: a real screenshot of our own site -->
+      <li class="v2-tile is-wide" style="--k:1">
+        <div class="v2-tile-art is-site mm-dots">
+          <div class="mm-window v2-art-site">
+            <div class="mm-window-bar"><i /><i /><i /><span class="mm-data v2-art-url">{t.website.url}</span></div>
+            <img src="/kit/muzmesh-website.jpg" alt="The MuzMesh website home page" width="1280" height="720" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.website.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.website.worry}</span> {t.website.answer}</p>
+      </li>
+
+      <!-- the words -->
+      <li class="v2-tile" style="--k:2">
+        <div class="v2-tile-art mm-dots">
+          <div class="v2-art-draft" data-theme="paper">
+            <span class="mm-micro">{t.words.draft}</span>
+            <p class="v2-art-draft-h"><span class="mm-dim">Your business online</span> in 5 days.</p>
+            <i class="v2-art-line" aria-hidden="true"></i><i class="v2-art-line is-short" aria-hidden="true"></i>
+            <span class="v2-art-approved"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.words.approved}</span>
+          </div>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.words.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.words.worry}</span> {t.words.answer}</p>
+      </li>
+
+      <!-- social media kit: a post in our own format -->
+      <li class="v2-tile" style="--k:3">
+        <div class="v2-tile-art mm-dots">
+          <div class="v2-art-post">
+            <span class="mm-label">{t.social.post}</span>
+            <p class="v2-art-post-h"><span class="mm-dim">{t.social.postLine1}</span> {t.social.postLine2}<span class="v2-stop">.</span></p>
+            <img src="/brand/muzmesh-wordmark-light.svg" alt="" width="60" height="10" />
+          </div>
+          <span class="mm-micro v2-free">{k.freeLabel}</span>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.social.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.social.worry}</span> {t.social.answer}</p>
+      </li>
+
+      <!-- intro video: the title card -->
+      <li class="v2-tile" style="--k:4">
+        <div class="v2-tile-art mm-dots">
+          <div class="v2-art-video">
+            <p class="v2-art-video-h"><span class="mm-dim">{t.video.title1}</span> {t.video.title2}<span class="v2-stop">.</span></p>
+            <span class="mm-micro">16:9</span>
+          </div>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.video.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.video.worry}</span> {t.video.answer}</p>
+      </li>
+
+      <!-- analytics, CRM and lead alerts -->
+      <li class="v2-tile is-wide" style="--k:5">
+        <div class="v2-tile-art mm-dots">
+          <div class="v2-art-alerts">
+            <div class="v2-art-alert">
+              <i class="mm-live" aria-hidden="true"></i>
+              <div>
+                <p class="v2-art-alert-h">{t.alerts.alert}</p>
+                <p class="v2-art-alert-from">{t.alerts.alertFrom}</p>
+              </div>
+            </div>
+            <div class="v2-art-parts">{t.alerts.parts.map((p) => <span class="v2-art-chip">{p}</span>)}</div>
+          </div>
+        </div>
+        <span class="mm-micro v2-tile-label"><svg class="v2-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>{t.alerts.label}</span>
+        <p class="v2-tile-copy"><span class="mm-dim">{t.alerts.worry}</span> {t.alerts.answer}</p>
+      </li>
+
+      <!-- launch bonuses -->
+      <li class="v2-tile v2-bonus" style="--k:6">
+        <span class="mm-label">{k.bonusLabel}</span>
+        <ul class="v2-bonus-list">
+          {k.bonuses.map((b, i) => (
+            <li>
+              <span>{b}</span>
+              {i === 0 ? <span class="mm-micro v2-free is-inline">{k.freeLabel}</span> : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>}
+            </li>
+          ))}
+        </ul>
+        <p class="mm-small v2-bonus-note">{k.bonusNote}</p>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<script>
+  // Plays each tile's entrance once, when it scrolls into view. The hidden
+  // starting state only applies once this script runs (.is-armed), so the
+  // section still shows without JavaScript or with reduced motion.
+  const kit = document.querySelector<HTMLElement>('[data-kit]');
+  if (kit && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    kit.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.15 },
+    );
+    io.observe(kit);
+    kit.querySelectorAll('.v2-tile, .v2-thread').forEach((t) => io.observe(t));
+  }
+</script>
