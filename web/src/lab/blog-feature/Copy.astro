@@ -15,7 +15,9 @@ const { post } = Astro.props;
     <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
     <span>{post.minutes}&nbsp;{b.minutes}</span>
   </p>
-  <h2 class="mm-h2 v2-blog-feature-h">{post.title}</h2>
+  <slot name="heading">
+    <h2 class="mm-h2 v2-blog-feature-h">{post.title}</h2>
+  </slot>
   <div class="v2-blog-feature-foot">
     <p class="mm-body-lg v2-blog-feature-short">{post.short ?? post.description}</p>
     <span class="v2-blog-read">

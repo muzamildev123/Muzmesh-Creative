@@ -6,7 +6,12 @@
 // lab's side-by-side frames it only applies the URL, with no bar. Each colour has a
 // fallback because the older layouts don't load the v2 tokens. Rendered only when the
 // lab is on (dev and PR previews), so none of this reaches production.
+// "Pick this" records the mix as the section's decision: on `astro dev` it
+// saves to src/lab/decisions.json (scripts/lab-dev-api.mjs); on a preview,
+// which can't save, it copies the pick to paste to the agent.
 ---
+
+{import.meta.env.DEV && <meta name="lab-dev" content="1" />}
 
 <style is:inline set:html={`
 .lab-pill{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;display:grid;gap:6px;max-width:calc(100vw - 32px);padding:10px 12px;border:1px solid var(--mm-border,rgba(244,244,241,.3));border-radius:var(--mm-radius-md,12px);background:color-mix(in srgb,var(--mm-surface,#0E0E10) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.6);font-family:var(--mm-font-mono,"JetBrains Mono",ui-monospace,monospace);font-size:var(--mm-type-micro,10.5px);letter-spacing:var(--mm-type-micro-ls,.12em);text-transform:uppercase;color:var(--mm-text-faint,rgba(244,244,241,.56))}
@@ -27,6 +32,18 @@
 .lab-row button[aria-pressed=true]{background:var(--mm-text,#F4F4F1);border-color:var(--mm-text,#F4F4F1);color:var(--mm-bg,#000)}
 .lab-row a{margin-left:4px;color:var(--mm-text-muted,rgba(244,244,241,.74));text-decoration:underline;text-underline-offset:3px}
 .lab-row.is-dial{padding-left:12px}
+.lab-row.is-decision{padding-bottom:6px;border-bottom:1px dashed var(--mm-hair,rgba(244,244,241,.16))}
+.lab-status{font-weight:500;color:var(--mm-text-muted,rgba(244,244,241,.74))}
+.lab-status:is(.is-picked,.is-locked,.is-live)::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--mm-text,#F4F4F1);vertical-align:middle}
+.lab-pill[data-closed] .lab-row.is-decision{display:none}
+.lab-row .lab-pick-btn{border-color:var(--mm-border,rgba(244,244,241,.3));color:var(--mm-text,#F4F4F1)}
+.lab-row button[hidden]{display:none}
+.lab-pill[data-edit] .lab-removable{border-style:dashed;color:var(--mm-text,#F4F4F1)}
+.lab-pill[data-edit] .lab-removable::after{content:" ×";margin-left:2px}
+.lab-pill[data-edit] .lab-removable[aria-pressed=true]{background:none;color:var(--mm-text,#F4F4F1);border-color:var(--mm-text,#F4F4F1)}
+.lab-pill[data-edit] .lab-row button:not(.lab-removable):not(.lab-restore):not([aria-pressed]),.lab-pill[data-edit] .lab-pick-btn{opacity:.4;pointer-events:none}
+.lab-pill[data-edit] .lab-row:not(.is-decision) button:not(.lab-removable):is([aria-pressed]):not([aria-pressed=true]){opacity:.4}
+.lab-pill[data-edit]::after{content:"Edit: click an item with × to remove it. The live default can't be removed.";display:block;padding-top:6px;border-top:1px dashed var(--mm-hair,rgba(244,244,241,.16));text-transform:none;letter-spacing:0;color:var(--mm-text-muted,rgba(244,244,241,.74))}
 .lab-row[hidden]{display:none}
 .lab-pill:not([data-style-open]) .lab-row:is(.is-dial,.is-combos){display:none}
 .lab-row.is-dial span,.lab-row.is-combos span{min-width:8ch}
@@ -120,14 +137,85 @@
     return row;
   };
 
+  // Edit mode (dev server only): a removable item shows × and clicking it
+  // removes it from the lab; the page reloads without it.
+  const canEdit = !!document.querySelector('meta[name="lab-dev"]');
+  const editing = () => pill.hasAttribute('data-edit');
+  const remove = async (payload) => {
+    const res = await fetch('/__lab/remove', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) }).then((x) => x.json()).catch(() => ({}));
+    if (res.ok) location.reload();
+  };
+
   groups.forEach((g) => {
     const versions = json(g, 'labVersions');
     const dials = json(g, 'labDials');
     const combos = json(g, 'labCombos');
     const refresh = [];
 
+    // The decision for this section: its status, the pick once made, and
+    // "Pick this" to choose the mix on screen.
+    let decision = (() => { try { return JSON.parse(g.dataset.labDecision || 'null'); } catch { return null; } })();
+    const canSave = !!document.querySelector('meta[name="lab-dev"]');
+    let pickBtn, undoBtn, statusEl;
+    const describe = () => {
+      const now = state(g);
+      const v = versions.find((x) => x.key === now.version);
+      const parts = [`${now.version.toUpperCase()} ${v ? v.label : ''}`.trim()];
+      dials.filter((d) => applies(d, now.version)).forEach((d) => {
+        const key = g.getAttribute(`data-s-${d.key}`) || d.options[0].key;
+        parts.push(`${d.label} ${(d.options.find((o) => o.key === key) || d.options[0]).label}`);
+      });
+      const s = Object.entries(now.dials).map(([k, x]) => `${g.dataset.lab}.${k}:${x}`).join(',');
+      return { pick: parts.join(' · '), link: `${url.pathname}?v=${g.dataset.lab}:${now.version}${s ? `&s=${s}` : ''}` };
+    };
+    if (decision) {
+      const r = rowOf('is-decision', 'Decision');
+      statusEl = document.createElement('b');
+      r.append(statusEl);
+      const open = ['exploring', 'waiting', 'picked'].includes(decision.status);
+      if (open) {
+        pickBtn = button(r, 'Pick this', canSave ? 'Record this mix as the pick' : 'Copy this pick to send to the agent', async () => {
+          const { pick, link } = describe();
+          if (!canSave) {
+            const text = `Pick for ${g.dataset.labTitle}: ${pick}\n${location.origin}${link}`;
+            try { await navigator.clipboard.writeText(text); pickBtn.textContent = 'Copied: paste it to the agent'; } catch { pickBtn.textContent = 'Copy failed'; }
+            setTimeout(() => sync(), 2200);
+            return;
+          }
+          pickBtn.textContent = 'Saving…';
+          const res = await fetch('/__lab/pick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lab: g.dataset.lab, pick, pickLink: link }) }).then((x) => x.json()).catch(() => ({ error: 'not saved' }));
+          if (res.ok) decision = { ...decision, status: 'picked', label: 'Picked, not locked in', pick: res.pick };
+          else pickBtn.textContent = res.error || 'Not saved';
+          sync();
+        });
+        pickBtn.classList.add('lab-pick-btn');
+        if (canSave) {
+          undoBtn = button(r, 'Undo pick', 'Clear the pick', async () => {
+            const res = await fetch('/__lab/pick', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lab: g.dataset.lab, undo: true }) }).then((x) => x.json()).catch(() => ({}));
+            if (res.ok) decision = { ...decision, status: 'exploring', label: 'Exploring', pick: '' };
+            sync();
+          });
+        }
+      }
+      refresh.push(() => {
+        statusEl.className = `lab-status is-${decision.status}`;
+        statusEl.textContent = decision.label + (decision.pick ? ': ' + decision.pick : '');
+        if (!pickBtn) return;
+        const same = decision.status === 'picked' && decision.pick === describe().pick;
+        pickBtn.hidden = same;
+        pickBtn.textContent = decision.status === 'picked' ? 'Pick this instead' : 'Pick this';
+        if (undoBtn) undoBtn.hidden = decision.status !== 'picked';
+      });
+    }
     const row = rowOf('', g.dataset.labTitle || g.dataset.lab);
-    const vButtons = versions.map((v) => button(row, v.key.toUpperCase(), v.label + (v.key === g.dataset.labDefault ? ' (default)' : ''), () => { show(v.key); sync(); }));
+    const vButtons = versions.map((v) => {
+      const b = button(row, v.key.toUpperCase(), v.label + (v.key === g.dataset.labDefault ? ' (default)' : ''), () => {
+        if (editing()) { if (v.key !== g.dataset.labDefault) remove({ lab: g.dataset.lab, kind: 'version', key: v.key, label: v.label }); return; }
+        show(v.key); sync();
+      });
+      if (v.key !== g.dataset.labDefault) b.classList.add('lab-removable');
+      return b;
+    });
     // Dials and combos fold away behind "Style" so the bar stays one line.
     if (dials.length || combos.length) {
       const style = button(row, 'Style', 'Show the style dials and combos', () => {
@@ -137,6 +225,20 @@
         refresh.forEach((f) => f());
       });
       refresh.push(() => style.setAttribute('aria-expanded', String(pill.hasAttribute('data-style-open'))));
+    }
+    if (canEdit) {
+      const edit = button(row, 'Edit', 'Remove versions, dial options or combos from the lab', () => {
+        const on = !editing();
+        pill.toggleAttribute('data-edit', on);
+        if (on) pill.setAttribute('data-style-open', '');
+        refresh.forEach((f) => f());
+      });
+      refresh.push(() => { edit.textContent = editing() ? 'Done' : 'Edit'; edit.setAttribute('aria-pressed', String(editing())); });
+      const removed = Number(g.dataset.labRemoved || 0);
+      if (removed) {
+        const restore = button(row, `Restore ${removed}`, 'Bring back everything removed from this section', () => remove({ lab: g.dataset.lab, restoreAll: true }));
+        restore.classList.add('lab-restore');
+      }
     }
     const all = document.createElement('a');
     all.href = `/lab/${g.dataset.lab}`;
@@ -151,7 +253,14 @@
 
     dials.forEach((d) => {
       const r = rowOf('is-dial', d.label);
-      const bs = d.options.map((o, i) => button(r, o.label, i === 0 ? 'Default (live)' : '', () => { setDial(g, d, o.key); sync(); }));
+      const bs = d.options.map((o, i) => {
+        const b = button(r, o.label, i === 0 ? 'Default (live)' : '', () => {
+          if (editing()) { if (i > 0) remove({ lab: g.dataset.lab, kind: 'option', dial: d.key, key: o.key, label: `${d.label} ${o.label}` }); return; }
+          setDial(g, d, o.key); sync();
+        });
+        if (i > 0) b.classList.add('lab-removable');
+        return b;
+      });
       refresh.push(() => {
         // A dial that doesn't change this version is hidden, not shown dead.
         r.hidden = !applies(d, g.dataset.labOn);
@@ -162,10 +271,12 @@
     if (combos.length || dials.length) {
       const r = rowOf('is-combos', 'Combos');
       const cs = combos.map((c) => button(r, c.name, c.note || '', () => {
+        if (editing()) { remove({ lab: g.dataset.lab, kind: 'combo', key: c.name }); return; }
         show(c.version);
         dials.forEach((d) => setDial(g, d, c.dials[d.key]));
         sync();
       }));
+      cs.forEach((b) => b.classList.add('lab-removable'));
       refresh.push(() => {
         const now = state(g);
         cs.forEach((b, i) => {

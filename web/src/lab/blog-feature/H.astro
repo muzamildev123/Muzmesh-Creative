@@ -1,0 +1,103 @@
+---
+// Experiment: a Paper-theme sheet with an open-bottom cutaway for the artwork.
+import { Image } from 'astro:assets';
+import type { Post } from '@/lib/blog';
+import artwork from './cross-section-art.webp';
+import B from './B.astro';
+import Copy from './Copy.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+{post.slug === 'small-business-website-cost' ? (
+  <a
+    class="v2-blog-feature cutaway-feature"
+    data-theme="paper"
+    href={`/blog/${post.slug}`}
+    data-feature
+  >
+    <Copy post={post} />
+    <span class="cutaway-feature-art">
+      <Image
+        src={artwork}
+        alt="An orange thread traces an inquiry through the homepage, a form, and an inbox."
+        widths={[400, 640, 960]}
+        sizes="(max-width: 959px) min(calc(100vw - 88px), 520px), min(44vw, 470px)"
+        format="webp"
+        quality={85}
+        loading="eager"
+      />
+    </span>
+  </a>
+) : <B post={post} />}
+
+<style is:inline>
+  .v2-blog-feature.cutaway-feature {
+    --cutaway-rail: var(--mm-space-4);
+    --cutaway-reveal: var(--mm-space-9);
+    position: relative;
+    isolation: isolate;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .cutaway-feature .v2-blog-feature-copy {
+    padding: var(--mm-space-7) var(--mm-space-6);
+    background: var(--mm-bg);
+  }
+  .cutaway-feature .v2-blog-feature-h { max-width: 23ch; }
+  .cutaway-feature .v2-blog-feature-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mm-space-5);
+  }
+  .cutaway-feature .v2-blog-feature-short { max-width: 40ch; }
+  .cutaway-feature-art {
+    display: block;
+    padding-inline: var(--cutaway-rail);
+    background: linear-gradient(var(--mm-bg), var(--mm-bg)) top / 100% calc(100% - var(--cutaway-reveal)) no-repeat;
+  }
+  .cutaway-feature-art img {
+    display: block;
+    width: min(100%, 520px);
+    height: auto;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 960px) {
+    .v2-blog-feature.cutaway-feature {
+      --cutaway-rail: var(--mm-space-6);
+      --cutaway-reveal: var(--mm-space-10);
+      --cutaway-start: 56%;
+      display: grid;
+      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    }
+    .cutaway-feature::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 var(--cutaway-reveal);
+      background: var(--mm-bg);
+      clip-path: polygon(
+        0 0, 100% 0, 100% 100%,
+        calc(100% - var(--cutaway-rail)) 100%,
+        calc(100% - var(--cutaway-rail)) var(--cutaway-rail),
+        var(--cutaway-start) var(--cutaway-rail),
+        var(--cutaway-start) 100%, 0 100%
+      );
+    }
+    .cutaway-feature .v2-blog-feature-copy {
+      padding: var(--mm-space-8) var(--mm-space-9) calc(var(--mm-space-8) + var(--cutaway-reveal));
+      background: transparent;
+    }
+    .cutaway-feature-art {
+      align-self: end;
+      margin: var(--cutaway-rail) var(--cutaway-rail) 0 0;
+      padding: 0;
+      background: transparent;
+    }
+    .cutaway-feature-art img { width: 100%; }
+  }
+</style>

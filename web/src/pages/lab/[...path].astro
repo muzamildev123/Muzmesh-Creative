@@ -8,6 +8,8 @@ import type { GetStaticPaths } from 'astro';
 import V2Layout from '@/layouts/V2Layout.astro';
 import { LAB } from '@/lib/lab';
 import { labs, type Lab } from '@/lab/registry';
+import { decisionFor, statusLabel } from '@/lib/decisions';
+import { prune } from '@/lib/lab-removed';
 
 export const getStaticPaths = (() => {
   if (!LAB) return [];
@@ -24,6 +26,8 @@ interface Props { view: 'index' | 'compare' | 'frame'; lab?: Lab; version?: stri
 const { view, lab, version } = Astro.props;
 const props = view === 'frame' && lab ? await lab.load() : {};
 const Section = lab?.component;
+// The compare page skips anything removed in the lab's Edit mode.
+const shown = lab ? prune(lab.id, lab) : null;
 const title = view === 'index' ? 'Lab' : view === 'compare' ? `Lab: ${lab!.title}` : `Lab: ${lab!.title} (${version})`;
 ---
 
@@ -44,27 +48,28 @@ const title = view === 'index' ? 'Lab' : view === 'compare' ? `Lab: ${lab!.title
       <p class="mm-body lab-sub">Dev and PR previews only. The live site shows each section’s default.</p>
       <ul class="lab-list">
         {labs.map((l) => (
-          <li><a href={`/lab/${l.id}`}><span class="mm-h4">{l.title}</span><span class="mm-micro">{l.versions.length} versions · on {l.page}</span></a></li>
+          <li><a href={`/lab/${l.id}`}><span class="mm-h4">{l.title}</span><span class="mm-micro">{l.versions.length} versions · on {l.page}{decisionFor(l.id) ? ` · ${statusLabel[decisionFor(l.id)!.status]}` : ''}</span></a></li>
         ))}
       </ul>
     </main>
   )}
 
   {view === 'compare' && lab && (
-    <main class="lab-page lab-wide" data-lab-compare={JSON.stringify({ id: lab.id, page: lab.page, default: lab.default, versions: lab.versions, dials: lab.dials ?? [], combos: lab.combos ?? [] })}>
+    <main class="lab-page lab-wide" data-lab-compare={JSON.stringify({ id: lab.id, page: lab.page, default: lab.default, versions: shown!.versions, dials: shown!.dials, combos: shown!.combos })}>
       <a class="mm-micro lab-back" href="/lab">All sections</a>
       <span class="mm-label">Lab · {lab.page}</span>
       <h1 class="mm-h2 lab-h">{lab.title}</h1>
       <div class="lab-tools">
         <div class="lab-seg" role="group" aria-label="View" data-tabs>
           <button type="button" aria-pressed="true" data-tab="versions">Versions</button>
-          {(lab.dials?.length ?? 0) > 0 && <button type="button" aria-pressed="false" data-tab="grid">Grid</button>}
-          {(lab.combos?.length ?? 0) > 0 && <button type="button" aria-pressed="false" data-tab="combos">Combos</button>}
+          {shown!.dials.length > 0 && <button type="button" aria-pressed="false" data-tab="grid">Grid</button>}
+          {shown!.combos.length > 0 && <button type="button" aria-pressed="false" data-tab="combos">Combos</button>}
         </div>
         <div class="lab-seg" role="group" aria-label="Width">
           <button type="button" aria-pressed="true" data-width="1280">Desktop</button>
           <button type="button" aria-pressed="false" data-width="390">Phone</button>
         </div>
+        {decisionFor(lab.id) && (() => { const d = decisionFor(lab.id)!; return <span class="mm-micro lab-decision">Decision: {statusLabel[d.status]}{d.pick ? ` · ${d.pick}` : ''}</span>; })()}
         <span class="mm-micro">Live default: {lab.default.toUpperCase()}{(lab.dials ?? []).map((d) => ` · ${d.options[0].label}`).join('')}</span>
       </div>
       <div class="lab-dials" data-dials></div>
@@ -110,6 +115,7 @@ const title = view === 'index' ? 'Lab' : view === 'compare' ? `Lab: ${lab!.title
   .lab-table .lab-col{padding-bottom:4px;border-bottom:1px solid var(--mm-hair)}
   .lab-table .lab-rowh{padding-top:6px}
   .lab-table .lab-cell{min-width:0}
+  .lab-decision{padding:4px 8px;border:1px solid var(--mm-border);border-radius:var(--mm-radius-sm);color:var(--mm-text)}
   .lab-only{min-width:0!important;color:var(--mm-text-faint)}
   .lab-combo-desc{margin:0 0 var(--mm-space-4);color:var(--mm-text-faint)}
   `} />

@@ -1,0 +1,76 @@
+---
+// Experiment: the existing fluted-glass artwork as a full-bleed editorial cover.
+import { Image } from 'astro:assets';
+import type { Post } from '@/lib/blog';
+import estimateCover from './fluted-estimate.webp';
+import B from './B.astro';
+import Copy from './Copy.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+{post.slug === 'small-business-website-cost' ? (
+  <a class="v2-blog-feature has-cover editorial-feature" href={`/blog/${post.slug}`} data-feature>
+    <Copy post={post} />
+    <span class="v2-blog-feature-cover editorial-art" aria-hidden="true">
+      <Image
+        src={estimateCover}
+        alt=""
+        widths={[400, 640, 900, 1120]}
+        sizes="min(calc(100vw - 56px), 1120px)"
+        format="webp"
+        quality={85}
+        loading="eager"
+      />
+    </span>
+  </a>
+) : <B post={post} />}
+
+<style is:inline>
+  .editorial-feature .v2-blog-feature-h {
+    max-width: 27ch;
+    font-size: var(--mm-type-h3);
+    font-weight: var(--mm-type-h3-w);
+    line-height: var(--mm-type-h3-lh);
+    letter-spacing: var(--mm-type-h3-ls);
+  }
+  .v2-blog-feature.has-cover.editorial-feature .v2-blog-feature-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mm-space-5);
+    margin-top: var(--mm-space-6);
+    padding-top: 0;
+  }
+  .editorial-feature .editorial-art {
+    display: block;
+    overflow: hidden;
+    border: 0;
+    mask-image: linear-gradient(to top, transparent, var(--mm-c-black) 32%);
+  }
+  .editorial-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 768px) {
+    .v2-blog-feature.has-cover.editorial-feature {
+      position: relative;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      min-block-size: 477px;
+    }
+    .editorial-feature .v2-blog-feature-copy {
+      position: relative;
+      z-index: 1;
+      justify-content: center;
+    }
+    .editorial-feature .editorial-art {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      mask-image: linear-gradient(to right, transparent 20%, var(--mm-hair) 46%, var(--mm-c-black) 76%);
+    }
+  }
+</style>

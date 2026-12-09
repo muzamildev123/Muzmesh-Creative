@@ -7,6 +7,8 @@
 // (LabPill.astro) can swap versions and dials in place. `only` renders one
 // version alone (the lab pages), still inside the wrapper so dials apply.
 import { LAB, type LabVersion, type LabDial, type LabCombo } from '@/lib/lab';
+import { decisionFor, statusLabel } from '@/lib/decisions';
+import { prune } from '@/lib/lab-removed';
 
 interface Props {
   id: string;
@@ -19,7 +21,11 @@ interface Props {
   dialCss?: string;
   only?: string;
 }
-const { id, title, versions, default: fallback, dials = [], combos = [], dialCss = '', only } = Astro.props;
+const { id, title, default: fallback, dialCss = '', only } = Astro.props;
+// Hide anything removed in the lab's Edit mode (src/lab/removed.json).
+const { versions, dials, combos, removedCount } = LAB
+  ? prune(id, { versions: Astro.props.versions, default: fallback, dials: Astro.props.dials, combos: Astro.props.combos })
+  : { versions: Astro.props.versions, dials: Astro.props.dials ?? [], combos: Astro.props.combos ?? [], removedCount: 0 };
 
 const pick = only ?? fallback;
 const html = LAB && !only
@@ -33,6 +39,8 @@ const data = {
   'data-lab-versions': JSON.stringify(versions.map(({ key, label }) => ({ key, label }))),
   'data-lab-dials': JSON.stringify(dials),
   'data-lab-combos': JSON.stringify(combos),
+  'data-lab-removed': String(removedCount),
+  'data-lab-decision': JSON.stringify((() => { const d = decisionFor(id); return d ? { status: d.status, label: statusLabel[d.status], pick: d.pick ?? '' } : null; })()),
 };
 ---
 

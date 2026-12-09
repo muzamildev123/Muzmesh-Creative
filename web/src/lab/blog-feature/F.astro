@@ -1,0 +1,78 @@
+---
+// Experiment: a physical cross-section of the work beneath a homepage.
+import { Image } from 'astro:assets';
+import type { Post } from '@/lib/blog';
+import artwork from './cross-section-art.webp';
+import B from './B.astro';
+import Copy from './Copy.astro';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+
+{post.slug === 'small-business-website-cost' ? (
+  <a class="v2-blog-feature has-cover cross-section-feature" href={`/blog/${post.slug}`} data-feature>
+    <Copy post={post} />
+    <span class="v2-blog-feature-cover cross-section-art">
+      <Image
+        src={artwork}
+        alt="An orange thread traces an inquiry through three layers: the homepage, a form, and an inbox."
+        widths={[400, 640, 960]}
+        sizes="(max-width: 767px) calc(100vw - 56px), min(44vw, 493px)"
+        format="webp"
+        quality={85}
+        loading="eager"
+      />
+    </span>
+  </a>
+) : <B post={post} />}
+
+<style is:inline>
+  .cross-section-feature .v2-blog-feature-h {
+    max-width: 27ch;
+    font-size: var(--mm-type-h3);
+    font-weight: var(--mm-type-h3-w);
+    line-height: var(--mm-type-h3-lh);
+    letter-spacing: var(--mm-type-h3-ls);
+  }
+  .v2-blog-feature.has-cover.cross-section-feature .v2-blog-feature-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mm-space-5);
+    margin-top: var(--mm-space-6);
+    padding-top: 0;
+  }
+  .cross-section-feature .cross-section-art {
+    display: block;
+    overflow: hidden;
+    background: var(--mm-c-black);
+    border: 0;
+    aspect-ratio: 1;
+    mask-image: linear-gradient(to top, transparent, var(--mm-c-black) 16%);
+  }
+  .cross-section-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) {
+    .v2-blog-feature.has-cover.cross-section-feature {
+      grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+      min-block-size: 477px;
+    }
+    .cross-section-feature .v2-blog-feature-copy {
+      justify-content: center;
+    }
+    .cross-section-feature .cross-section-art {
+      position: relative;
+      aspect-ratio: auto;
+      mask-image: linear-gradient(to right, transparent, var(--mm-c-black) 16%);
+    }
+    .cross-section-art img {
+      position: absolute;
+      inset: 0;
+    }
+  }
+</style>

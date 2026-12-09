@@ -1,6 +1,6 @@
 ---
 // v2 nav for pages other than the homepage (legal, contact): the wordmark,
-// links back to the homepage sections and one booking button.
+// a link to pricing and one booking button.
 import { heroV2 } from '@/data/home-v2';
 
 interface Props { booking: string; location: string }
@@ -15,7 +15,6 @@ const external = /^https?:/.test(booking);
     </a>
     <nav class="v2-links" aria-label="Main">
       <a href="/#pricing">Pricing</a>
-      <a href="/blog">Blog</a>
     </nav>
     <a
       class="mm-btn is-solid is-sm"

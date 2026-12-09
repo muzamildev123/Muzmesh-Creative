@@ -14,10 +14,6 @@ const { booking, t } = Astro.props;
 const h = heroV2;
 
 const external = /^https?:/.test(booking);
-const nav = [
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Blog', href: '/blog' },
-];
 ---
 
 <section class="v2-hero" id="hero" aria-labelledby="v2-hero-h">
@@ -31,7 +27,7 @@ const nav = [
         <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
       </a>
       <nav class="v2-links" aria-label="Main">
-        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="#pricing">Pricing</a>
       </nav>
       <a
         class="mm-btn is-solid is-sm"

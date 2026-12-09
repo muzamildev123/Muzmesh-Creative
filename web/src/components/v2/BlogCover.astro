@@ -14,5 +14,6 @@ const src = coverFor(slug);
 {src && (
   <span class:list={['v2-cover', className]} aria-hidden="true">
     <Image src={src} alt="" widths={widths} sizes={sizes} format="webp" quality={78} loading={eager ? 'eager' : 'lazy'} />
+    <slot />
   </span>
 )}

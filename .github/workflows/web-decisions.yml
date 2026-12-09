@@ -1,0 +1,26 @@
+name: Website decisions
+# Fails a website PR into main while a release-blocking decision in
+# web/src/lab/decisions.json is still open (exploring, waiting or picked).
+# The job summary shows the checklist. Make this check required on main to
+# block the Merge button.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/web-decisions.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Open decisions
+        working-directory: web
+        run: node scripts/decisions.mjs --check

@@ -2,9 +2,12 @@
 // B · Duotone cover: the post's photo in black and bone, developing into
 // colour on hover. Styles: the "blog covers" experiment block in v2.css.
 import BlogCover from '@/components/v2/BlogCover.astro';
+import { Image } from 'astro:assets';
 import { coverFor } from '@/lib/blog-covers';
 import type { Post } from '@/lib/blog';
+import { LAB } from '@/lib/lab';
 import Copy from './Copy.astro';
+import glass from './fluted-estimate.webp';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -12,5 +15,10 @@ const { post } = Astro.props;
 
 <a class:list={['v2-blog-feature', { 'has-cover': coverFor(post.slug) }]} href={`/blog/${post.slug}`} data-feature>
   <Copy post={post} />
-  <BlogCover slug={post.slug} class="v2-blog-feature-cover" widths={[400, 640, 900]} sizes="(max-width: 767px) calc(100vw - 32px), 380px" eager />
+  <BlogCover slug={post.slug} class="v2-blog-feature-cover" widths={[400, 640, 900, 1120]} sizes="(max-width: 767px) calc(100vw - 56px), 480px" eager>
+    {LAB && <>
+      <Image src={glass} alt="" data-edge-glass widths={[400, 640, 900, 1120]} sizes="min(calc(100vw - 56px), 1120px)" format="webp" quality={85} />
+      <canvas data-edge-fade data-edge-reference={post.slug === 'small-business-website-cost' ? '' : undefined} hidden />
+    </>}
+  </BlogCover>
 </a>

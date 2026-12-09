@@ -67,6 +67,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 </section>
 
 <script>
+  import { leadAttribution } from '@/lib/attribution';
   import { finalCtaV2 } from '@/data/home-v2';
 
   const copy = finalCtaV2.calendar;
@@ -369,7 +370,9 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
             const response = await fetch(`${calApi}/bookings`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'cal-api-version': '2026-02-25' },
-              body: JSON.stringify({ ...calEvent, start: time.toISOString(), attendee: { name, email, timeZone, language: 'en' } }),
+              body: JSON.stringify({ ...calEvent, start: time.toISOString(),
+                metadata: { muzmeshLeadId: crypto.randomUUID(), muzmeshCampaign: JSON.stringify(leadAttribution()) },
+                attendee: { name, email, timeZone, language: 'en' } }),
               signal: AbortSignal.timeout(20000),
             });
             if (response.status >= 500) throw new Error('Booking outcome unknown');

@@ -63,6 +63,28 @@ them in the lab instead of replacing the section:
   contain lab code.
 - When the user picks a winner, follow "Pick a winner" in the README.
 
+- Items the user removed with the Lab bar's Edit mode are listed by
+  `npm run decisions`. Delete their code as described in "Removing things
+  from the lab" in the README, then clear them from `src/lab/removed.json`.
+  Never remove items yourself through Edit mode, except in a test that sends
+  the header `x-lab-test: 1` and restores the file.
+
+## Decisions before going live
+`src/lab/decisions.json` lists every open choice that affects the live site,
+with its status (exploring, waiting, picked, locked, live, dropped). Read
+"Decisions" in `src/lab/README.md`.
+- Add an entry when you build options or an experiment the user must approve.
+- Only the user picks: with "Pick this" in the Lab bar (saved to the file
+  on the dev server) or in chat. Check `npm run decisions` for picks made in
+  the bar. Never press Pick this yourself, except in a test that sends the
+  header `x-lab-test: 1` and restores the file. Record a chat pick (`pick`, `pickLink`, `by`, `date`),
+  lock it into the code, set `locked`, then run
+  `npm run decisions -- --pr <number>` to update the PR checklist.
+- A PR into `main` can't pass the "Website decisions" check, and a live build
+  fails, while a blocking decision is open. Never set `blocksRelease: false`
+  or a status to get around that.
+- One area per PR, so finished work isn't held up by an open decision.
+
 ## Checks before handing off
 - `npx astro check` with 0 errors.
 - `npm run check:pages` with the dev server running (`npm run dev`). It

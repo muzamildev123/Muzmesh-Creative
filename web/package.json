@@ -5,13 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/check-lab.mjs && npm run build:studio",
+    "build": "astro check && astro build && node scripts/check-lab.mjs && node scripts/decisions.mjs --release-guard && npm run build:studio",
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
     "build:studio": "cd ../studio && npm ci --no-audit --no-fund && SANITY_STUDIO_BASEPATH=/studio npx sanity build ../web/dist/studio --yes --no-auto-updates",
     "check:pages": "node scripts/check-pages.mjs",
-    "check:map": "node scripts/check-map.mjs"
+    "check:map": "node scripts/check-map.mjs",
+    "decisions": "node scripts/decisions.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",

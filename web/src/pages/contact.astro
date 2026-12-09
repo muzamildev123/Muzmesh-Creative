@@ -122,6 +122,7 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
 </V2Layout>
 
 <script>
+  import { leadAttribution, analyticsEvent } from '@/lib/attribution';
   import { leadEndpoint } from '@/lib/lead-endpoint';
 
   // One door at a time: the switch shows the calendar or the message form.
@@ -205,7 +206,7 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            request_id: requestId,
+            attribution: leadAttribution(), form: 'contact', request_id: requestId,
             company_url: value('company_url'),
             name: value('name'),
             email: value('email'),
@@ -216,6 +217,7 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        analyticsEvent('generate_lead', { form: 'contact' });
         requestId = undefined;
         form.reset();
         done();
