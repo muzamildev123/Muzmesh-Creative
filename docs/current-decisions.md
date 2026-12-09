@@ -30,4 +30,5 @@ When a decision here conflicts with an older doc, this file wins until the older
 
 ## Brand
 
+- **2026-12-09: Post Template 2 is the approved reveal layout.** Use `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` with `layout: reveal` and its generated abstract background for this option. Keep the existing layouts available; see the social-posts skill and Brand v2 for details.
 - Brand v2 (orange) is current. Yellow v1 is retired. Rules: `docs/brand/ai/BRAND.md`.
