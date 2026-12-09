@@ -13,6 +13,10 @@ When a decision here conflicts with an older doc, this file wins until the older
 - Site shape: one broad homepage plus `/for/startups`, `/for/local-business`, `/for/b2b-tech`. `/start` asks the business type.
 - Full terms: `docs/positioning.md` v0.3 section 3. Some older docs and `web/src/data/home.ts` still say AI startups; fix them when touched, do not copy that wording into new work.
 
+## Worktrees
+
+- **2026-12-09: the worktree set is fixed.** Use the existing Orca worktrees and `Muzmesh-staging-review`. Do not create new worktrees; branch inside an existing one from `origin/main`. Every worktree must be kept at 0 behind main. Details: `docs/workflow.md`.
+
 ## Tools and hosting
 
 - **2026-12-09: Notion and Netlify are removed.** Do not use, link to or build on either in new work.
