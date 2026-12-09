@@ -19,6 +19,7 @@ When a decision here conflicts with an older doc, this file wins until the older
 
 ## Tools and hosting
 
+- **2026-12-09: use Codex image generation when it would help visual work.** Codex should use its image generation directly; Claude should request it through a Codex chat via Orca. Use generated assets when the user explicitly requests or approves them, with brand, privacy and publication rules still applying. See `AGENTS.md`.
 - **2026-12-09: Notion and Netlify are removed.** Do not use, link to or build on either in new work.
 - The website and the Tools Hub are hosted on Vercel (`muzmesh-creative` and `muzmesh-website-inbox`). Shared agent context, handoffs and planning live in the private MuzMesh Supabase workspace. Code and review evidence live in GitHub.
 - Old references may remain until touched: the Sales restore script and README line that describe a one-off Notion backup restore (`tools/internal-tools/scripts/sales-import.py`), and older docs that mention a Notion sync or Netlify deploys.
