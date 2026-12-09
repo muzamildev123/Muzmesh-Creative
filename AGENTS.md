@@ -95,9 +95,9 @@ Comments are not first messages, so they follow different rules. A useful commen
 
 1. Shows interest in one specific part of the post.
 2. Asks a real question, or adds one useful point.
-3. Pitches the offer in one line: "AI Starter Kit" (written exactly like that), what it includes (landing page, social, tracking and CRM, designed by people), and the site `muzmeshcreative.com`.
+3. Pitches the offer in one line: "AI Starter Kit" (written exactly like that), what it includes (landing page, social, tracking and CRM, AI-assisted and built on brand), and the site `muzmeshcreative.com`.
 
-Never include the price or the five-day promise until they're confirmed. Brand voice applies. Write 2 or 3 options and mark one as my pick.
+Never include the price or the five-day promise until they're confirmed. Never say "designed by people", "hand-designed" or "not made by AI": our work is AI-assisted and built on brand, and the copy must say so. Brand voice applies. Write 2 or 3 options and mark one as my pick.
 
 ### 5. Save (only after the user approves)
 
@@ -179,3 +179,4 @@ Don't change the role, scope or safety rules without the user asking.
 - 2026-12-02: Openers never correct anything in the first message, past clients included. Show interest in their work first, then ask a question.
 - 2026-12-02: Email and LinkedIn openers are always different messages with different hooks; added a format for each channel and where to store both.
 - 2026-12-02: Public comments on founder posts pitch the AI Starter Kit and give muzmeshcreative.com after the interest line. No price.
+- 2026-12-09: Dropped the "designed by people" claim. The true line is AI-assisted, built on brand. Never write "designed by people", "hand-designed" or "not made by AI" in openers, comments or bios.
