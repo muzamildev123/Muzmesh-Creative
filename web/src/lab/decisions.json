@@ -1,0 +1,8 @@
+{
+  "decisions": [
+    { "id": "blog-feature", "title": "Blog featured card", "status": "dropped", "blocksRelease": true, "by": "User", "date": "2026-12-07", "pick": "Remove the blogs link and related stuff" },
+    { "id": "blog-covers", "title": "Blog cover photos", "status": "dropped", "blocksRelease": true, "by": "User", "date": "2026-12-07", "pick": "Remove the blogs link and related stuff" },
+    { "id": "button-wipe", "title": "Button fill experiment", "status": "dropped", "blocksRelease": true, "by": "Codex", "date": "2026-12-07", "pick": "Use the standard Brand v2 button behavior for release" },
+    { "id": "v2-primary-buttons", "title": "Homepage primary buttons", "status": "locked", "blocksRelease": true, "by": "Codex", "date": "2026-12-07", "pick": "Use the outline guarantee CTA to satisfy the brand check" }
+  ]
+}
