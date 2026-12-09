@@ -1,0 +1,147 @@
+---
+// v2 homepage hero: nav, the offer in one two-tone headline, one orange button
+// with the guarantees and real urgency under it, and the 3-step plan along the
+// bottom (StoryBrand + $100M Offers). The copper light curtain is drawn by
+// src/scripts/v2/curtain.js into #v2-curtain.
+import { heroV2, receipt as r } from '@/data/home-v2';
+import { rich } from '@/lib/home';
+
+interface Props {
+  booking: string;
+  t: Record<string, string>;
+}
+const { booking, t } = Astro.props;
+const h = heroV2;
+
+const external = /^https?:/.test(booking);
+---
+
+<section class="v2-hero" id="hero" aria-labelledby="v2-hero-h">
+  <canvas id="v2-curtain" class="v2-curtain" width="150" height="56" aria-hidden="true"></canvas>
+  <div class="v2-shade" aria-hidden="true"></div>
+  <div class="v2-grain" aria-hidden="true"></div>
+
+  <header class="v2-nav">
+    <div class="v2-nav-in">
+      <a class="v2-logo" href="/" aria-label="muzmesh home">
+        <img src="/brand/muzmesh-wordmark-light.svg" alt="muzmesh" width="119" height="20" />
+      </a>
+      <nav class="v2-links" aria-label="Main">
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a
+        class="mm-btn is-solid is-sm"
+        href={booking}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener' : undefined}
+        data-track="cta_click"
+        data-location="nav"
+      >{h.primary}</a>
+    </div>
+  </header>
+
+  <div class="v2-hero-main">
+    <div class="mm-container v2-hero-grid">
+      <div class="v2-hero-copy">
+      <span class="mm-label v2-in" style="--d:0">{h.eyebrow}</span>
+      <h1 class="mm-display v2-hero-h v2-in" id="v2-hero-h" style="--d:1">
+        <span class="mm-dim">{h.line1}</span> {h.line2}<span class="v2-stop">.</span>
+      </h1>
+      <p class="mm-lead v2-hero-lead v2-in" style="--d:2" set:html={rich(h.lead, t)} />
+      <div class="v2-hero-ctas v2-in" style="--d:3">
+        <a
+          class="mm-btn is-primary"
+          href={booking}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener' : undefined}
+          data-track="cta_click"
+          data-location="hero"
+        >
+          {h.primary}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" /></svg>
+        </a>
+        <a class="mm-btn is-ghost" href={h.secondaryHref} data-track="cta_click" data-location="hero-kit">
+          {h.secondary}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9.5M3.5 8 8 12.5 12.5 8" /></svg>
+        </a>
+      </div>
+      <ul class="v2-promises v2-in" style="--d:4" aria-label="Our guarantees">
+        {h.promises.map((p) => (
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+            {p}
+          </li>
+        ))}
+      </ul>
+      <p class="mm-small v2-urgency v2-in" style="--d:5"><i class="mm-live" aria-hidden="true" />{h.urgency}</p>
+      {h.proof && <p class="mm-small v2-hero-proof v2-in" style="--d:4" set:html={rich(h.proof, t)} />}
+      </div>
+
+      <!-- The receipt: everything in the Launch Kit, printed line by line. -->
+      <figure class="v2-rcpt-wrap v2-in" style="--d:3" aria-labelledby="v2-rcpt-title">
+        <div class="v2-rcpt" data-theme="paper">
+          <div class="v2-rcpt-strip">
+            <span class="mm-micro" id="v2-rcpt-title">{r.title}</span>
+            <span class="mm-micro">{r.kind}</span>
+          </div>
+          <div class="v2-rcpt-body">
+            <p class="v2-rcpt-from">{r.from}</p>
+            <p class="mm-micro v2-rcpt-group">{r.kitLabel}</p>
+            <ul class="v2-rcpt-items">
+              {r.items.map((item, i) => (
+                <li style={`--i:${i}`}>
+                  <span>{item}</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>
+                </li>
+              ))}
+            </ul>
+            <p class="mm-micro v2-rcpt-group v2-rcpt-bonus-h">{r.bonusLabel}</p>
+            <p class="v2-rcpt-bonus-sum">
+              <span>{r.bonusSummary}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>
+            </p>
+            <ul class="v2-rcpt-items is-bonus">
+              {r.bonuses.map((b, i) => (
+                <li style={`--i:${r.items.length + i}`}>
+                  <span>{b.label}</span>
+                  {b.free ? (
+                    <span class="mm-micro v2-rcpt-free">{r.freeLabel}</span>
+                  ) : (
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" /></svg>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <dl class="v2-rcpt-totals" style={`--i:${r.items.length + r.bonuses.length}`}>
+              <div><dt class="mm-micro">{r.setupLabel}</dt><dd class="mm-num">{t.setup}</dd></div>
+              <div><dt class="mm-micro">{r.monthlyLabel}</dt><dd class="mm-num">{t.monthly}</dd></div>
+              <div><dt class="mm-micro">{r.readyLabel}</dt><dd>{r.ready}</dd></div>
+            </dl>
+            <p class="v2-rcpt-stamp" style={`--i:${r.items.length + r.bonuses.length + 1}`}>
+              <span class="mm-micro">{r.guaranteeLabel}</span>
+              {r.guarantee}
+            </p>
+            <p class="v2-rcpt-note" style={`--i:${r.items.length + r.bonuses.length + 2}`}>{r.note}</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="v2-days v2-in" style="--d:5">
+    <div class="mm-container">
+      <h2 class="mm-label is-quiet v2-days-h">{h.planLabel}</h2>
+      <ol class="v2-plan">
+        {h.plan.map((step, i) => (
+          <li>
+            <div class="v2-plan-head">
+              <span class="mm-micro v2-plan-num"><span class="v2-sr">Step </span>{step.label}</span>
+              {i < h.plan.length - 1 ? <i class="v2-plan-line" aria-hidden="true" /> : <i class="mm-live" aria-hidden="true" />}
+            </div>
+            <span class="v2-plan-text">{step.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

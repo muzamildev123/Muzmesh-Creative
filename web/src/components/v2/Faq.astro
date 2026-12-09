@@ -1,0 +1,30 @@
+---
+import { faqV2 as faq } from '@/data/home-v2';
+---
+
+<section class="mm-section v2-flow v2-faq" id="faq" aria-labelledby="v2-faq-h">
+  <div class="mm-container">
+    <i class="v2-thread" aria-hidden="true"></i>
+    <div class="mm-split v2-faq-split">
+      <div>
+        <span class="mm-label">{faq.eyebrow}</span>
+        <h2 class="mm-h2 v2-faq-h" id="v2-faq-h"><span class="mm-dim">{faq.line1}</span> {faq.line2}</h2>
+      </div>
+
+      <div class="v2-faq-list">
+        {faq.items.map(({ question, answer, open }) => (
+          <details name="v2-faq" open={open}>
+            <summary class="mm-body-lg">
+              <span>{question}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 8h8" />
+                <path class="v2-faq-plus" d="M8 4v8" />
+              </svg>
+            </summary>
+            <p class="mm-body-lg">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
