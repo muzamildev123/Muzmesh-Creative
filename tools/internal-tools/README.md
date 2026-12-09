@@ -24,7 +24,7 @@ The [live Tools Hub](https://muzmesh-website-inbox.vercel.app/) is hosted on Ver
 
 ## Public deployment
 
-The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks supports public edits and accepts the team code for private details. Chat log is read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
+The public Tools Hub, calendar, Goals & Tasks and Chat log open without sign-in. Goals & Tasks supports public edits. Chat log is read-only. The calendar supports public edits. Sales Prospects requires a Sales access code. The website card opens the public MuzMesh website.
 
 ### Vercel Git deploys
 
@@ -40,9 +40,9 @@ The Hub’s Brand guideline link opens `/brand-guideline/`. Replace `public/bran
 
 ## Goals & Tasks
 
-Anyone can edit the public board at `/goals/`. People are shown by initials. Tasks and milestones moved to Trash from the public board can be restored there. The board has no Team access button. A session already in team mode can still use **Exit team mode**.
+Anyone can edit the public board at `/goals/`. People are shown by initials. Tasks and milestones moved to Trash from the public board can be restored there. Private task details and earlier private Trash entries stay in Supabase.
 
-Apply `20261202000300_public_planning_edits.sql` before deploying the frontend. It adds a revision-checked command for public planning edits. The underlying workspace table keeps its access policy. To return the public board to read-only mode, run `revoke execute on function public.save_public_planning_change(integer, jsonb) from anon;` and reload.
+Apply `20261202000300_public_planning_edits.sql` before deploying the frontend. It adds a revision-checked command for public planning edits. The underlying workspace table keeps its access policy. To return the public board to read-only mode, run `revoke execute on function public.save_public_planning_change(integer, jsonb) from anon;` and reload. Migration `20261202000400_retire_planning_editor.sql` removes the former shared account’s planning grant.
 
 ## Content Calendar
 
