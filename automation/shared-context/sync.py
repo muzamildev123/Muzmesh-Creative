@@ -25,6 +25,8 @@ HOME = os.path.expanduser("~")
 OUT_DIR = os.path.join(HOME, ".muzmesh")
 DECISIONS = os.path.join(OUT_DIR, "current-decisions.md")
 REPORT = os.path.join(OUT_DIR, "worktree-status.md")
+# Git worktrees that are allowed without being Orca-managed (matched by folder name).
+ALLOWED_EXTRA = {"Muzmesh-staging-review"}
 LOG = os.path.join(OUT_DIR, "sync.log")
 LOCK = os.path.join(OUT_DIR, "sync.lock")
 SOURCE = "docs/current-decisions.md"
@@ -159,9 +161,11 @@ def main():
 
     orca = find_orca()
     orecs = orca_worktrees(orca)
-    actions, rows = [], []
+    actions, rows, extras = [], [], []
     for path, branch in worktrees(repo):
         if orecs and path not in orecs:
+            if os.path.basename(path) not in ALLOWED_EXTRA and path != repo:
+                extras.append((path, branch or "(detached)"))
             continue  # plain Git worktree that Orca does not manage
         behind_s = git(path, "rev-list", "--count", "HEAD..origin/main")[1]
         behind = int(behind_s) if behind_s.isdigit() else -1
@@ -199,6 +203,11 @@ def main():
              "`python3 ~/.muzmesh/sync.py --apply` (add `--dry-run` to preview).", "",
              "| Behind | State | Branch | Note | Path |", "|---|---|---|---|---|"]
     lines += [f"| {b} | {s} | {br} | {n} | {p} |" for b, p, br, s, n in rows]
+    if extras:
+        lines += ["", "## Unexpected worktrees", "",
+                  "These Git worktrees are not in the Orca sidebar and are not on the allowed list. "
+                  "The worktree set is fixed: remove them (`git worktree remove <path>`) or ask before adding any.", ""]
+        lines += [f"- {br}: {p}" for p, br in extras]
     write_atomic(REPORT, "\n".join(lines) + "\n")
     for line in actions:
         log(line)
@@ -210,6 +219,8 @@ def main():
             for b, p, br, s, n in rows:
                 if n:
                     print(f"  {n:34} {br}")
+        for p, br in extras:
+            print(f"WARNING: unexpected worktree {br} at {p}")
         if not orecs and not a.no_badge:
             print("note: Orca not reachable; sidebar badges skipped")
 
