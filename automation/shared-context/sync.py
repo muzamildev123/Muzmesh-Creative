@@ -161,6 +161,8 @@ def main():
     orecs = orca_worktrees(orca)
     actions, rows = [], []
     for path, branch in worktrees(repo):
+        if orecs and path not in orecs:
+            continue  # plain Git worktree that Orca does not manage
         behind_s = git(path, "rev-list", "--count", "HEAD..origin/main")[1]
         behind = int(behind_s) if behind_s.isdigit() else -1
         dirty = bool(git(path, "status", "--porcelain")[1])
