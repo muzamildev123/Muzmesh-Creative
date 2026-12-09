@@ -1,6 +1,7 @@
 # Changelog
 
 - 2026-12-09 · Codex · v1.8: added Post Template 2 (`reveal`), a dark grain-textured curve with an upper brief and large headline, following the user's selected design.
+- 2026-12-09 · Codex · v1.8: revised `reveal` after user feedback: heavier headline, dark interior and a fine-grain highlight following the curve.
 
 Newest first. One line each: date · agent · what changed · why.
 

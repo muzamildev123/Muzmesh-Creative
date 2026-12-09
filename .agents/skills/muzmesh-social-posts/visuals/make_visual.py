@@ -57,8 +57,8 @@ LAYOUT_CSS = {
 .post{padding:0}
 .reveal-art{position:absolute;inset:0;width:1080px;height:1350px}
 .label{position:absolute;top:70px;left:66px;font-size:25px}
-.brief{position:absolute;top:166px;left:66px;width:600px;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:400}
-.reveal-headline{position:absolute;top:610px;left:260px;width:700px;font-size:116px;line-height:1.02;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.brief{position:absolute;top:166px;left:66px;width:600px;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:500}
+.reveal-headline{position:absolute;top:604px;left:260px;width:700px;font-size:150px;line-height:.84;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .foot{position:absolute;bottom:64px;left:56px;margin:0}
 .foot .wm{width:165px;height:auto}
 """,
@@ -152,10 +152,13 @@ def body(f):
         if paper:
             raise SystemExit("reveal uses the black theme only")
         art = '''<svg class="reveal-art" viewBox="0 0 1080 1350" aria-hidden="true"><defs>
-<radialGradient id="light" cx="67%" cy="32%" r="44%"><stop stop-color="#77777C" stop-opacity=".55"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="690" cy="400" r="390" gradientTransform="translate(0 212) scale(1 .47)"><stop stop-color="#BDBDB8" stop-opacity=".58"/><stop offset=".23" stop-color="#77777C" stop-opacity=".46"/><stop offset=".7" stop-color="#2C2C35" stop-opacity=".2"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F4F4F1"/><stop offset=".72" stop-color="#F4F4F1"/><stop offset="1" stop-color="#2C2C35" stop-opacity="0"/></linearGradient>
+<radialGradient id="edge-glow" gradientUnits="userSpaceOnUse" cx="680" cy="415" r="370"><stop stop-color="#F4F4F1" stop-opacity=".9"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
 <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="outside"><rect width="1080" height="1350" fill="#F4F4F1"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330 L0 1350Z" fill="#000000"/></mask>
-</defs><rect width="1080" height="1350" fill="url(#light)"/><rect width="1080" height="1350" filter="url(#noise)" opacity=".09" mask="url(#outside)"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="#BDBDB8" stroke-opacity=".7" stroke-width="1"/></svg>'''
+<mask id="outside"><rect width="1080" height="1350" fill="#F4F4F1"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330 L280 1450 L0 1450Z" fill="#000000"/></mask>
+</defs><g mask="url(#outside)"><rect width="1080" height="1350" fill="url(#light)"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="url(#edge-glow)" stroke-width="14" filter="url(#soft)"/><rect width="1080" height="1350" filter="url(#noise)" opacity=".09"/></g><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="url(#edge)" stroke-opacity=".9" stroke-width="1.5"/></svg>'''
         brief = f["brief"]
         headline = f["headline"]
         brief_html = '<br>'.join(esc(line) for line in brief) if isinstance(brief, list) else esc(brief)
