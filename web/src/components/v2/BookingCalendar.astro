@@ -67,7 +67,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 </section>
 
 <script>
-  import { leadAttribution } from '@/lib/attribution';
+  import { leadAttribution, analyticsEvent } from '@/lib/attribution';
   import { finalCtaV2 } from '@/data/home-v2';
 
   const copy = finalCtaV2.calendar;
@@ -146,6 +146,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
           slots.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
           slot.setAttribute('aria-pressed', 'true');
           selectedTime = time;
+          if (calEvent) analyticsEvent('booking_slot_selected', {});
           summary.textContent = `${dateFormat.format(day)} · ${slot.textContent} · ${timeZone}`;
           bookingStatus.textContent = '';
           form.hidden = false;
@@ -259,6 +260,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         slots.replaceChildren();
         dateLabel.textContent = '';
         availability.textContent = copy.loadError;
+        if (calEvent) analyticsEvent('booking_error', { reason: 'availability' });
         refresh.hidden = false;
         return;
       } finally {
@@ -349,9 +351,11 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         const name = String(fields.get('name') ?? '').trim();
         const email = String(fields.get('email') ?? '').trim();
         if (!name || !email) {
+          analyticsEvent('booking_error', { reason: 'missing_details' });
           bookingStatus.textContent = copy.missingDetails;
           return;
         }
+        analyticsEvent('booking_submit', {});
         sending = true;
         submit.disabled = true;
         pickers.inert = true;
@@ -363,6 +367,7 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
           monthCache.delete(offset);
           const times = await timesFor(offset);
           if (!times.get(dateKey(time))?.some((slot) => slot.getTime() === time.getTime())) {
+            analyticsEvent('booking_error', { reason: 'slot_unavailable' });
             notice = copy.timeTaken;
           } else {
             bookingStatus.textContent = copy.booking;
@@ -378,15 +383,18 @@ const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
             if (response.status >= 500) throw new Error('Booking outcome unknown');
             if (!response.ok) {
               monthCache.delete(offset);
+              analyticsEvent('booking_error', { reason: 'rejected' });
               notice = copy.bookError;
             } else {
               const result = await response.json();
               if (result.status !== 'success' || !result.data?.uid) throw new Error('Booking outcome unknown');
               bookedTimes.add(time.getTime());
               pending = result.data.status !== 'accepted';
+              analyticsEvent(pending ? 'booking_pending' : 'booking_confirmed', {});
             }
           }
         } catch {
+          analyticsEvent('booking_error', { reason: bookingSent ? 'outcome_unknown' : 'availability' });
           bookingStatus.textContent = bookingSent ? copy.unverified : copy.loadError;
           refresh.hidden = bookingSent;
           return;

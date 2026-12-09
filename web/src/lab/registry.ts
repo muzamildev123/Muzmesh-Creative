@@ -2,10 +2,6 @@
 // for the lab pages (/lab/<id>). Add an entry when a section gets versions;
 // remove it once a winner is picked.
 import type { LabVersion, LabDial, LabCombo } from '@/lib/lab';
-import { getPosts } from '@/lib/blog';
-import BlogFeature from './blog-feature/Section.astro';
-import { versions as blogFeatureVersions, labDefault as blogFeatureDefault } from './blog-feature/versions';
-import { dials as blogFeatureDials, combos as blogFeatureCombos } from './blog-feature/dials';
 
 export type Lab = {
   id: string;
@@ -23,17 +19,4 @@ export type Lab = {
   frame: { main: string; inner: string };
 };
 
-export const labs: Lab[] = [
-  {
-    id: 'blog-feature',
-    title: 'Blog: featured post card',
-    page: '/blog',
-    versions: blogFeatureVersions,
-    default: blogFeatureDefault,
-    dials: blogFeatureDials,
-    combos: blogFeatureCombos,
-    component: BlogFeature,
-    load: async () => ({ post: (await getPosts())[0] }),
-    frame: { main: 'v2-blog', inner: 'mm-container v2-blog-body' },
-  },
-];
+export const labs: Lab[] = [];

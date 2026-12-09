@@ -16,9 +16,7 @@ export default defineConfig({
     // Dev server only: the Lab bar's "Pick this" button saves picks.
     labDevApi(),
     react(),
-    // Placeholder legal pages are noindex until real text exists; /v2 is the
-    // homepage restructure in progress. /lab pages exist only on previews.
-    sitemap({ filter: (page) => !/\/(privacy|terms|v2)$/.test(page) && !/\/lab(\/|$)/.test(page) }),
+    sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],

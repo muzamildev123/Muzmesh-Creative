@@ -34,7 +34,7 @@ export function seoTitle(title: string) {
 /** Description for search results: 160 characters at most. */
 export const seoDescription = (description: string) => fit(description, 160);
 
-const crumbNames: Record<string, string> = { blog: 'Blog', services: 'Services', industries: 'Industries' };
+const crumbNames: Record<string, string> = { services: 'Services', industries: 'Industries' };
 
 /** The graph every page carries, plus any page-specific nodes. */
 export function pageGraph(opts: {

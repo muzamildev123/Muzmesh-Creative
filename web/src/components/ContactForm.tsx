@@ -1,5 +1,6 @@
 import { useRef, useState, type SubmitEvent } from 'react';
 
+import { analyticsEvent, leadAttribution } from '@/lib/attribution';
 import { leadEndpoint } from '@/lib/lead-endpoint';
 
 const budgets = ['Under $1,500/mo', '$1,500 - $2,500/mo', '$2,500 - $4,000/mo', '$4,000+/mo', 'Not sure yet'];
@@ -40,6 +41,8 @@ export default function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          attribution: leadAttribution(),
+          form: 'contact',
           request_id: requestId.current,
           company_url: data.get('company_url'),
           name: data.get('name'),
@@ -56,6 +59,7 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
+      analyticsEvent('generate_lead', { form: 'contact' });
       form.reset();
     } catch {
       setStatus('error');
@@ -68,7 +72,8 @@ export default function ContactForm() {
     return (
       <div className="rounded-2xl border border-line bg-surface p-8">
         <h2 className="text-2xl font-bold">Thanks, we got it.</h2>
-        <p className="mt-2 text-muted">We reply within one business day with a link to book your 20-minute call.</p>
+        <p className="mt-2 text-muted">We’ll reply within one business day.</p>
+        <a className="underline" data-track="cta_click" data-location="contact-booking" href="/contact#book">Book a 15-minute call</a>
       </div>
     );
   }
@@ -97,7 +102,7 @@ export default function ContactForm() {
       </label>
       <label className="block">
         <span className="text-sm font-medium">Monthly budget *</span>
-        <select name="budget" required defaultValue="" className={field}>
+        <select name="budget" required defaultValue="" className={`${field} form-select`}>
           <option value="" disabled>
             Choose one
           </option>
@@ -118,7 +123,7 @@ export default function ContactForm() {
       </fieldset>
       <label className="block md:col-span-2">
         <span className="text-sm font-medium">Timeline *</span>
-        <select name="timeline" required defaultValue="" className={field}>
+        <select name="timeline" required defaultValue="" className={`${field} form-select`}>
           <option value="" disabled>
             Choose one
           </option>

@@ -11,17 +11,10 @@ a page file is missing from this table or listed here but deleted.
 
 | Page | File | Built from | Copy and content |
 |---|---|---|---|
-| `/v2` (new homepage) | `pages/v2.astro` | `components/v2/` Hero, Proof, Kit, Week, Guarantee, Pricing, Faq, FinalCta, Footer; `scripts/v2/curtain.js` | `data/home-v2.ts`, plus Sanity `homePage` via `lib/home.ts` |
-| `/blog` | `pages/blog/index.astro` | PageNav, BlogClose, BlogCover, `lab/blog-feature/` (featured card) | `data/blog-v2.ts`; posts from Sanity via `lib/blog.ts` |
-| `/blog/<slug>` | `pages/blog/[slug].astro` | PageNav, BlogClose, Footer | `data/blog-v2.ts`; post body from Sanity; covers `assets/blog/<slug>.jpg` (`lib/blog-covers.ts`) |
 | `/contact` | `pages/contact.astro` | PageNav, BookingCalendar, Footer | `data/contact-v2.ts`; lead form posts to `lib/lead-endpoint.ts` |
 | `/privacy`, `/terms` | `pages/privacy.astro`, `pages/terms.astro` | `components/v2/Legal.astro`, Footer | `data/legal-v2.ts` |
-| `/lab/...` | `pages/lab/[...path].astro` | `components/lab/`, `lab/registry.ts` | each section's `lab/<id>/versions.ts` |
 | `/llms.txt` | `pages/llms.txt.ts` | | `data/site.ts`, `lib/home.ts` |
-| `/` (old homepage, to be replaced by /v2) | `pages/index.astro` | `layouts/HomeLayout.astro`, `components/home/` | `data/home.ts`, Sanity |
-| `/about`, `/how-we-work`, `/referral` (old, to be retired) | `pages/about.astro`, `pages/how-we-work.astro`, `pages/referral.astro` | `layouts/BaseLayout.astro`, `components/` | `data/site.ts` |
-| `/services`, `/services/<pillar>` (old, to be retired) | `pages/services/index.astro`, `pages/services/[pillar].astro` | `layouts/BaseLayout.astro`, `components/` | `data/site.ts` |
-| `/industries`, `/industries/<slug>` (old, to be retired) | `pages/industries/index.astro`, `pages/industries/[slug].astro` | `layouts/BaseLayout.astro`, `components/` | `content/industries` |
+| `/` | `pages/index.astro` | `layouts/V2Layout.astro`, `components/v2/` | `data/home-v2.ts`, Sanity |
 | 404 (old style) | `pages/404.astro` | `layouts/HomeLayout.astro` | `lib/home.ts` |
 
 Shared pieces:

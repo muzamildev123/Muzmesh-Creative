@@ -144,12 +144,14 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => {
         open(tab.dataset.tab!);
+        analyticsEvent('contact_option_selected', { option: tab.dataset.tab! });
         history.replaceState(null, '', tab.dataset.tab === 'message' ? '#message' : location.pathname);
       });
       tab.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
         const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
         open(next.dataset.tab!, true);
+        analyticsEvent('contact_option_selected', { option: next.dataset.tab! });
       });
     });
     open(location.hash === '#message' ? 'message' : 'book');
@@ -164,6 +166,7 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
   let sending = false;
 
   if (form && sent && error && send) {
+    form.addEventListener('input', () => analyticsEvent('lead_form_start', { form: 'contact' }), { once: true });
     const show = (message: string) => { error.textContent = message; };
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
 
@@ -180,11 +183,13 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
       for (const name of ['name', 'email', 'business']) field(name).removeAttribute('aria-invalid');
       const missing = ['name', 'email', 'business'].filter((name) => !value(name));
       if (missing.length) {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'missing_fields' });
         missing.forEach((name) => field(name).setAttribute('aria-invalid', 'true'));
         field(missing[0]).focus();
         return show(form.dataset.missing ?? '');
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'invalid_email' });
         field('email').setAttribute('aria-invalid', 'true');
         field('email').focus();
         return show(form.dataset.badEmail ?? '');
@@ -192,8 +197,9 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
 
       const endpoint = leadEndpoint(location.origin);
       const failed = `${form.dataset.errorText} ${form.dataset.email}.`;
-      if (!endpoint) return show(failed);
+      if (!endpoint) { analyticsEvent('lead_form_error', { form: 'contact', reason: 'unavailable' }); return show(failed); }
 
+      analyticsEvent('lead_form_submit', { form: 'contact' });
       sending = true;
       show('');
       send.textContent = send.dataset.busy ?? '';
@@ -222,6 +228,7 @@ const showCalendar = Boolean(calEvent) || (import.meta.env.DEV && !external);
         form.reset();
         done();
       } catch {
+        analyticsEvent('lead_form_error', { form: 'contact', reason: 'submission_failed' });
         show(failed);
       } finally {
         sending = false;

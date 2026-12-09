@@ -1,10 +1,8 @@
 ---
-// Layout for the v2 homepage while it is built at /v2. Brand v2 only:
+// Production website layout. Brand v2 only:
 // Inter Tight and JetBrains Mono, tokens and components in styles/v2.css.
 import '@/styles/v2.css';
 import Tracking from '@/components/Tracking.astro';
-import LabPill from '@/components/lab/LabPill.astro';
-import { LAB } from '@/lib/lab';
 import { seoTitle, seoDescription, pageGraph, jsonLd } from '@/lib/seo';
 
 interface Props {
@@ -57,6 +55,5 @@ const ogImage = new URL('/og-image.png', Astro.site);
   </head>
   <body class="mm">
     <slot />
-    {LAB && <LabPill />}
   </body>
 </html>

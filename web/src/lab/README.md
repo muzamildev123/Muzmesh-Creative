@@ -3,8 +3,8 @@
 Try several versions of a page section without touching the live site.
 
 - **On** in `npm run dev` and on Vercel PR previews. **Off** in production: only each section's default renders, `/lab` is not built, and `scripts/check-lab.mjs` fails the build if any lab code gets through. `PUBLIC_LAB=1 npx astro build` turns it on for a local build.
-- **On the page:** a "Lab" bar, bottom left, switches versions in place. The URL keeps the choice (`/blog?v=blog-feature:c`), so you can send that link from a PR preview.
-- **Style dials:** a section can have dials (image style, heading size, card…) that mix with any version. Open them with "Style" in the Lab bar. The URL keeps them too: `/blog?v=blog-feature:c&s=blog-feature.heading:medium`.
+- **On the page:** a "Lab" bar, bottom left, switches versions in place. The URL keeps the choice (`/?v=section-id:c`), so you can send that link from a PR preview.
+- **Style dials:** a section can have dials (image style, heading size, card…) that mix with any version. Open them with "Style" in the Lab bar. The URL keeps them too: `/?v=section-id:c&s=section-id.heading:medium`.
 - **Combos:** named mixes of a version and dial settings ("Editorial"), one click in the bar. "Copy mix" copies a link plus a line to paste into the section's `dials.ts`.
 - **Side by side:** `/lab` lists sections; `/lab/<id>` has three views, each at desktop or phone width:
   - **Versions:** every version with its idea, using the dial settings picked at the top.

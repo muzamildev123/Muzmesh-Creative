@@ -305,7 +305,6 @@ export const footerV2 = {
     { label: 'FAQ', href: '#faq' },
   ],
   siteLinks: [
-    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
   legalLinks: [

@@ -8,16 +8,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Services', href: '/services' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'How we work', href: '/how-we-work' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Home', href: '/' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const footerNav = [
-  { label: 'About', href: '/about' },
-  { label: 'Referral', href: '/referral' },
-  { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
 ];

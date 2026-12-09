@@ -1,0 +1,28 @@
+# MuzMesh current decisions
+
+Single source of truth for decisions that every agent and worktree must know. Newest first. Change it through a PR, then every Mac picks it up within five minutes (see `automation/shared-context/README.md`). Keep it short and public-safe: no credentials, client records or private pricing history.
+
+When a decision here conflicts with an older doc, this file wins until the older doc is updated.
+
+## Audience and offer
+
+- **2026-12-06: audience is all businesses**, not AI startups only. Replaces the earlier AI-startups-first decision.
+- **The offer is the "5-Day Launch Kit".** "AI Starter Kit" and "Starter" are retired names. Say "Launch Kit".
+- One price for everyone: $500 setup + $200/month. $500 is a founding price for the first 10 launches. Capacity is 6 launches a month.
+- We write the client's copy. Three guarantees: live in 5 days or the first month is free; love it or we redesign, then refund setup; cancel any time and keep everything.
+- Site shape: one broad homepage plus `/for/startups`, `/for/local-business`, `/for/b2b-tech`. `/start` asks the business type.
+- Full terms: `docs/positioning.md` v0.3 section 3. Some older docs and `web/src/data/home.ts` still say AI startups; fix them when touched, do not copy that wording into new work.
+
+## Tools and hosting
+
+- **2026-12-09: Notion and Netlify are removed.** Do not use, link to or build on either in new work.
+- The website and the Tools Hub are hosted on Vercel (`muzmesh-creative` and `muzmesh-website-inbox`). Shared agent context, handoffs and planning live in the private MuzMesh Supabase workspace. Code and review evidence live in GitHub.
+- Old references may remain until touched: the Sales restore script and README line that describe a one-off Notion backup restore (`tools/internal-tools/scripts/sales-import.py`), and older docs that mention a Notion sync or Netlify deploys.
+
+## Voice
+
+- **2026-12-09: do not claim "designed by people".** The honest line is AI-assisted and built on brand. Exact wording is still to be confirmed with the user. This overrides the "human line" in Brand v2 and the global instructions until `docs/brand/ai/BRAND.md` is updated.
+
+## Brand
+
+- Brand v2 (orange) is current. Yellow v1 is retired. Rules: `docs/brand/ai/BRAND.md`.

@@ -56,7 +56,6 @@ button, select, input { font: inherit; color: inherit; }
 .brand .sep { width: 1px; height: 20px; background: var(--hair); }
 .brand .micro { color: var(--muted); }
 .sync { display: flex; align-items: center; gap: 10px; color: var(--faint); }
-.top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); display: inline-block; }
 .dot.on { background: var(--accent); animation: pulse 2s ease-in-out infinite; }
 .dot.err { background: var(--danger); }

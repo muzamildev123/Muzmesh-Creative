@@ -1,37 +1,8 @@
 {
   "decisions": [
-    {
-      "id": "blog-feature",
-      "title": "Blog: featured post card",
-      "question": "Which version and style dials go live on the blog's featured card?",
-      "lab": "blog-feature",
-      "preview": "/lab/blog-feature",
-      "status": "exploring",
-      "blocksRelease": true
-    },
-    {
-      "id": "blog-covers",
-      "title": "Blog cover photos",
-      "question": "Approve the generated mood photos in the black-and-bone duotone (BRAND.md section 8)?",
-      "preview": "/blog",
-      "status": "waiting",
-      "blocksRelease": true
-    },
-    {
-      "id": "button-wipe",
-      "title": "Button fill animation",
-      "question": "Approve the fill-wipe hover on buttons (orange to bone on primary, bone flood on outline)?",
-      "preview": "/v2",
-      "status": "waiting",
-      "blocksRelease": true
-    },
-    {
-      "id": "v2-primary-buttons",
-      "title": "/v2: one too many orange buttons",
-      "question": "/v2 has 4 primary buttons (nav, hero, guarantees, pricing); the brand allows 3. Which one becomes the outline style?",
-      "preview": "/v2",
-      "status": "waiting",
-      "blocksRelease": true
-    }
+    { "id": "blog-feature", "title": "Blog featured card", "status": "dropped", "blocksRelease": true, "by": "User", "date": "2026-12-07", "pick": "Remove the blogs link and related stuff" },
+    { "id": "blog-covers", "title": "Blog cover photos", "status": "dropped", "blocksRelease": true, "by": "User", "date": "2026-12-07", "pick": "Remove the blogs link and related stuff" },
+    { "id": "button-wipe", "title": "Button fill experiment", "status": "dropped", "blocksRelease": true, "by": "Codex", "date": "2026-12-07", "pick": "Use the standard Brand v2 button behavior for release" },
+    { "id": "v2-primary-buttons", "title": "Homepage primary buttons", "status": "locked", "blocksRelease": true, "by": "Codex", "date": "2026-12-07", "pick": "Use the outline guarantee CTA to satisfy the brand check" }
   ]
 }
