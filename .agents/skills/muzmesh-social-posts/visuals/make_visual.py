@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build a MuzMesh brand v2 post visual (1080x1350) as standalone HTML from a few text fields.
+"""Build a MuzMesh brand v2 post visual (1080x1350) as HTML from a few text fields.
 
 usage: make_visual.py <fields.json> <out.html>   then: render.sh <out.html>
 
 Add "theme": "paper" for the Paper version (strike, callouts and list). Image paths are relative to the fields file.
+The reveal layout writes its background PNG beside the output HTML; keep both files together.
 The "spec" field in screen is HTML (use <b>→</b> for the bright arrow); every other field is plain text.
 
 fields.json needs "layout", one of:
@@ -15,7 +16,7 @@ fields.json needs "layout", one of:
   reveal     Post Template 2. label, brief, headline (short, ending in a full stop)
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
-import base64, html, json, mimetypes, pathlib, sys
+import base64, html, json, mimetypes, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 WORDMARK = (HERE / "muzmesh-wordmark-light.svg").read_text()  # bone, for black
@@ -56,7 +57,7 @@ LAYOUT_CSS = {
 "reveal": """
 .post{padding:0}
 .reveal-art{position:absolute;inset:0;width:1080px;height:1350px}
-.label{position:absolute;top:70px;left:66px;font-size:25px}
+.label{position:absolute;top:70px;left:66px;font-size:25px;z-index:1}
 .brief{position:absolute;top:166px;left:66px;width:600px;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .reveal-headline{position:absolute;top:604px;left:260px;width:700px;font-size:150px;line-height:.84;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .foot{position:absolute;bottom:64px;left:56px;margin:0}
@@ -151,14 +152,7 @@ def body(f):
     if lay == "reveal":
         if paper:
             raise SystemExit("reveal uses the black theme only")
-        art = '''<svg class="reveal-art" viewBox="0 0 1080 1350" aria-hidden="true"><defs>
-<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="690" cy="400" r="390" gradientTransform="translate(0 212) scale(1 .47)"><stop stop-color="#BDBDB8" stop-opacity=".58"/><stop offset=".23" stop-color="#77777C" stop-opacity=".46"/><stop offset=".7" stop-color="#2C2C35" stop-opacity=".2"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F4F4F1"/><stop offset=".72" stop-color="#F4F4F1"/><stop offset="1" stop-color="#2C2C35" stop-opacity="0"/></linearGradient>
-<radialGradient id="edge-glow" gradientUnits="userSpaceOnUse" cx="680" cy="415" r="370"><stop stop-color="#F4F4F1" stop-opacity=".9"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
-<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<mask id="outside"><rect width="1080" height="1350" fill="#F4F4F1"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330 L280 1450 L0 1450Z" fill="#000000"/></mask>
-</defs><g mask="url(#outside)"><rect width="1080" height="1350" fill="url(#light)"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="url(#edge-glow)" stroke-width="14" filter="url(#soft)"/><rect width="1080" height="1350" filter="url(#noise)" opacity=".09"/></g><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="url(#edge)" stroke-opacity=".9" stroke-width="1.5"/></svg>'''
+        art = '<img class="reveal-art" src="muzmesh-reveal-background.png" alt="">'
         brief = f["brief"]
         headline = f["headline"]
         brief_html = '<br>'.join(esc(line) for line in brief) if isinstance(brief, list) else esc(brief)
@@ -246,7 +240,10 @@ def main():
 <style>{CSS}{LAYOUT_CSS[lay]}</style></head>
 <body class="{theme}">{inner}</body></html>
 '''
-    pathlib.Path(sys.argv[2]).write_text(doc)
+    output = pathlib.Path(sys.argv[2])
+    if lay == "reveal":
+        shutil.copyfile(HERE / "reveal-background.png", output.parent / "muzmesh-reveal-background.png")
+    output.write_text(doc)
     print(sys.argv[2])
 
 
