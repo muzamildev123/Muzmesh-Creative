@@ -12,6 +12,7 @@ fields.json needs "layout", one of:
   callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question; optional media: clip | trace
   list       Checklist posts. label, setup, payoff, items (3 to 7 short strings), question
   choice     Any format. label, setup, payoff, a, b, question
+  reveal     Post Template 2. label, brief, headline (short, ending in a full stop)
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
 import base64, html, json, mimetypes, pathlib, sys
@@ -52,6 +53,15 @@ h1{font-weight:500;text-wrap:balance}
 """
 
 LAYOUT_CSS = {
+"reveal": """
+.post{padding:0}
+.reveal-art{position:absolute;inset:0;width:1080px;height:1350px}
+.label{position:absolute;top:70px;left:66px;font-size:25px}
+.brief{position:absolute;top:166px;left:66px;width:600px;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:400}
+.reveal-headline{position:absolute;top:610px;left:260px;width:700px;font-size:116px;line-height:1.02;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.foot{position:absolute;bottom:64px;left:56px;margin:0}
+.foot .wm{width:165px;height:auto}
+""",
 "strike": """
 .body{margin:auto 0;display:flex;flex-direction:column}
 .foot{margin-top:0}
@@ -138,7 +148,21 @@ def body(f):
     lay = f["layout"]
     paper = f.get("theme") == "paper"
     label = f'<div class="mono label"><span class="sq"></span>{esc(f["label"])}</div>'
-    if lay == "strike":
+    if lay == "reveal":
+        if paper:
+            raise SystemExit("reveal uses the black theme only")
+        art = '''<svg class="reveal-art" viewBox="0 0 1080 1350" aria-hidden="true"><defs>
+<radialGradient id="light" cx="67%" cy="32%" r="44%"><stop stop-color="#77777C" stop-opacity=".55"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<mask id="outside"><rect width="1080" height="1350" fill="#F4F4F1"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330 L0 1350Z" fill="#000000"/></mask>
+</defs><rect width="1080" height="1350" fill="url(#light)"/><rect width="1080" height="1350" filter="url(#noise)" opacity=".09" mask="url(#outside)"/><path d="M0 725 C244 508 560 376 770 418 C1068 477 1075 682 920 922 C788 1125 608 1250 425 1330" fill="none" stroke="#BDBDB8" stroke-opacity=".7" stroke-width="1"/></svg>'''
+        brief = f["brief"]
+        headline = f["headline"]
+        brief_html = '<br>'.join(esc(line) for line in brief) if isinstance(brief, list) else esc(brief)
+        headline_html = '<br>'.join(esc(line) for line in headline[:-1]) + ('<br>' if len(headline) > 1 else '') + stopped(headline[-1]) if isinstance(headline, list) else stopped(headline)
+        main = f'''{art}<div class="brief">{brief_html}</div><h1 class="reveal-headline">{headline_html}</h1>'''
+        extra = ""
+    elif lay == "strike":
         main = f'''<div class="body">
   <div class="mono kick">{esc(f["before_kicker"])}</div>
   <div class="before"><s>{esc(f["before"])}</s></div>
@@ -199,7 +223,7 @@ def body(f):
     else:
         raise SystemExit(f"unknown layout {lay}")
     wm = (WORDMARK_INK if paper else WORDMARK).replace("<svg ", '<svg class="wm" ', 1)
-    foot = f'<div class="foot">{wm}<span class="mono ask">{esc(f["question"])}</span></div>'
+    foot = f'<div class="foot">{wm}</div>' if lay == "reveal" else f'<div class="foot">{wm}<span class="mono ask">{esc(f["question"])}</span></div>'
     return lay, f'<main class="post"><div class="grain"></div>{extra}\n{label}\n{main}\n{foot}\n</main>'
 
 

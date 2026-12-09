@@ -5,7 +5,7 @@ description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, F
 
 # MuzMesh social posts
 
-Version 1.7 · updated 2026-12-03 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.8 · updated 2026-12-09 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -26,7 +26,7 @@ Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths b
 - **No price and no delivery time** (Chat log decision, 30 Nov 2026). Leave the price out until a newer decision allows it.
 - **No invented facts.** Every number, news item, quote and "I used to think" must be true. Use `[brackets]` for anything the poster has to fill in or check. Check news against 2 sources and put the sources in the first comment.
 - **No case studies or client results** until the client approves them. Never criticize a real company or person. Only say what they did right.
-- **No emoji.** Never use: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect. Write "designed by people" word for word, and never "built by humans".
+- **No emoji.** Never use: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect. Follow the current decisions for the AI-assisted brand voice; do not claim "designed by people".
 - **Links go in the first comment**, not the body. Use 0–3 hashtags.
 - **End with an easy question** that can be answered in under 10 words, ideally either/or or yes/no.
 - **Visuals look native:** a real screen recording or screenshot, or a simple brand v2 card (diagram, then/now, data list). Never an ad poster with a price or a button. Run `node docs/brand/ai/check-brand.mjs <file>` on every card, and look at it rendered.
@@ -97,7 +97,7 @@ Score each draft 0–10 on these 8 criteria:
 
 ## 5. Make the visual
 
-Each format has one layout. `visuals/make_visual.py` builds it from a few text fields, and `visuals/render.sh` exports it. Examples are in `visuals/examples/`, and the 3 Dec 2026 set is on the team page https://claude.ai/artifact/T33ChKwARRx8wRMDGLAVzh.
+`visuals/make_visual.py` builds layouts from a few text fields, and `visuals/render.sh` exports them. Examples are in `visuals/examples/`, and the 3 Dec 2026 set is on the team page https://claude.ai/artifact/T33ChKwARRx8wRMDGLAVzh.
 
 | Format | Layout | Fields | Theme |
 |---|---|---|---|
@@ -105,6 +105,9 @@ Each format has one layout. `visuals/make_visual.py` builds it from a few text f
 | B | `screen`: a real screenshot in a browser window with its real URL, a two-tone headline and a stack line | label, setup, payoff, url, image, spec, question | black |
 | C | `callouts`: a plain page diagram with 4 numbered labels level with each part (headline, button, media, proof row) | label, setup, payoff, points (4), question; optional `media`: `clip` (play icon) or `trace` (text lines, for a page that shows the product working as text) | black or paper |
 | Checklist (company page) | `list`: a two-tone headline over 3 to 7 numbered rows | label, setup, payoff, items (3 to 7), question | black or paper |
+| **Post Template 2** | `reveal`: brief above a large headline, framed by a dark sweeping curve with fine grain; orange label square and headline stop | label, brief, headline | black |
+
+Template 2 was selected on 9 Dec 2026. Keep the layout clean: no connector line, no extra orange square under the headline and no overlapping ribbons at the bottom. Use a small orange full stop after the headline. The abstract curve is a brand visual, not a client result. Generated concept images are references only; build the actual post with the reusable layout. The example copy is fictional. `brief` and `headline` accept a string or an array of lines for deliberate line breaks. Shorten copy if it overflows; do not imply a client result without approval. Template 2 does not require a question on the image; the caption still ends with a question.
 
 ```
 python3 visuals/make_visual.py fields.json out.html   # add "theme": "paper" for Paper

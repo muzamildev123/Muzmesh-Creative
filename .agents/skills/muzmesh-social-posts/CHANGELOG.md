@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-09 · Codex · v1.8: added Post Template 2 (`reveal`), a dark grain-textured curve with an upper brief and large headline, following the user's selected design.
+
 Newest first. One line each: date · agent · what changed · why.
 
 - 2026-12-03 · Claude Code · v1.7: real screens are shown as real material side by side (prompt vs what the AI wrote back), with no badges, markers or keys; example b-prompt-echo.py replaces b-annotated-closeup.py · The user said the annotated close-up still looked like AI slop.
