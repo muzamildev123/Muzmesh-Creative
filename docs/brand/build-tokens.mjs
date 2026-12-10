@@ -2,7 +2,7 @@
 // Run `node docs/brand/build-tokens.mjs` after changing anything here. It writes:
 //   docs/brand/muzmesh-tokens.json   (W3C design-tokens format, for Figma / Tokens Studio / other tools)
 //   docs/brand/tokens.css            (CSS custom properties, both themes)
-//   web/src/styles/tokens.css        (the same file, imported by the Astro site)
+//   web/src/styles/brand/tokens.css        (the same file, imported by the Astro site)
 //   docs/brand/tailwind-theme.css    (Tailwind v4 @theme block that points at the CSS variables)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -245,12 +245,12 @@ ${Object.keys(radius).map((k) => `  --radius-mm-${k}: var(--mm-radius-${k});`).j
 const out = (p, s) => { const f = resolve(root, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); console.log('wrote', p); };
 out('docs/brand/muzmesh-tokens.json', JSON.stringify(json, null, 2) + '\n');
 out('docs/brand/tokens.css', css);
-out('web/src/styles/tokens.css', css);
+out('web/src/styles/brand/tokens.css', css);
 out('docs/brand/tailwind-theme.css', tw);
 
 // brand.css lives with the site; keep a copy next to the guideline so docs/brand/ is self-contained.
 
-out('docs/brand/brand.css', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'));
+out('docs/brand/brand.css', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'));
 
 
 // icon files: one SVG per icon, plus an Astro component for the site
@@ -443,10 +443,10 @@ out('docs/brand/ai/BRAND.md', brandMd);
 out('docs/brand/ai/system-prompt.txt', systemPrompt + '\n');
 out('docs/brand/ai/brand-allowlist.json', JSON.stringify(allow, null, 2) + '\n');
 out('docs/brand/ai/tokens.css', css);
-out('docs/brand/ai/brand.css', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'));
+out('docs/brand/ai/brand.css', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'));
 for (const f of ['muzmesh-wordmark.svg', 'muzmesh-wordmark-light.svg', 'muzmesh-avatar.svg']) out('docs/brand/ai/' + f, readFileSync(resolve(here, f), 'utf8'));
 const starter = readFileSync(resolve(here, 'ai/starter.src.html'), 'utf8')
-  .replace('{{TOKENS}}', css).replace('{{BRAND}}', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'))
+  .replace('{{TOKENS}}', css).replace('{{BRAND}}', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'))
   .replace(/\{\{ICON:([a-z-]+)\}\}/g, (m, k) => iconSvg(k))
   .replace('{{WORDMARK_SVG}}', readFileSync(resolve(here, 'muzmesh-wordmark-light.svg'), 'utf8').replace(/<\?xml[^>]*>/, '').replace('<svg', '<svg role="img" aria-label="muzmesh" height="22"'));
 out('docs/brand/ai/starter.html', starter);
@@ -471,9 +471,10 @@ const promptLib = (() => {
 </div>`;
 })();
 const fills = {
-  TOKENS: css, BRAND: readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'),
+  TOKENS: css, BRAND: readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'),
   WORDMARK: dataUri('muzmesh-wordmark.svg'), WORDMARK_LIGHT: dataUri('muzmesh-wordmark-light.svg'),
   AVATAR: dataUri('muzmesh-avatar.svg'), FAVICON: dataUri('muzmesh-favicon.svg'),
+  REVEAL_POST: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png')).toString('base64'),
   SWATCHES_LAUNCH: launchSw, SWATCHES_PAPER: paperSw, CONTRAST_ROWS: contrastRows, TYPE_ROWS: typeRows, TRACK_DEMO: trackDemo, FEATURE_ROWS: featureRows,
   SPACE_ROWS: spaceRows, ICON_GRID: iconGrid,
   ICON: Object.fromEntries(Object.keys(icons).map((k) => [k, iconSvg(k)])),
