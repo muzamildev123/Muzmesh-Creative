@@ -13,7 +13,7 @@ fields.json needs "layout", one of:
   callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question; optional media: clip | trace
   list       Checklist posts. label, setup, payoff, items (3 to 7 short strings), question
   choice     Any format. label, setup, payoff, a, b, question
-  reveal     Post Template 2. label, brief, headline (short, ending in a full stop)
+  reveal     Post Template 2. label, brief, headline (short, ending in a full stop); optional variant: mono (default) | ember
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
 import base64, html, json, mimetypes, pathlib, shutil, sys
@@ -21,6 +21,7 @@ import base64, html, json, mimetypes, pathlib, shutil, sys
 HERE = pathlib.Path(__file__).resolve().parent
 WORDMARK = (HERE / "muzmesh-wordmark-light.svg").read_text()  # bone, for black
 WORDMARK_INK = (HERE / "muzmesh-wordmark.svg").read_text()  # ink, for paper
+REVEAL_BACKGROUNDS = {"mono": "reveal-background.png", "ember": "reveal-background-ember.png"}
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -242,7 +243,12 @@ def main():
 '''
     output = pathlib.Path(sys.argv[2])
     if lay == "reveal":
-        shutil.copyfile(HERE / "reveal-background.png", output.parent / "muzmesh-reveal-background.png")
+        variant = fields.get("variant", "mono")
+        if variant not in REVEAL_BACKGROUNDS:
+            raise SystemExit("reveal variant must be mono or ember")
+        art = "muzmesh-reveal-background.png" if variant == "mono" else f"muzmesh-reveal-background-{variant}.png"
+        doc = doc.replace('src="muzmesh-reveal-background.png"', f'src="{art}"')
+        shutil.copyfile(HERE / REVEAL_BACKGROUNDS[variant], output.parent / art)
     output.write_text(doc)
     print(sys.argv[2])
 
