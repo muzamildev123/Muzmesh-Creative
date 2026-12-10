@@ -388,7 +388,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 /* iconography */
 .g-promise-art { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 .g-promise-art figure { margin:0; text-align:center; border:1px solid var(--mm-border-solid); border-radius:var(--mm-radius-lg); background:var(--mm-bg); padding:24px; }
-.g-promise-art img { display:block; width:100%; max-width:250px; height:auto; margin:auto; }
+.g-promise-art img { display:block; width:100%; max-width:250px; height:auto; margin:auto; mask-image:radial-gradient(ellipse 65% 65% at 50% 50%, #000 55%, transparent 100%); }
+.g-promise-intro .mm-h3 { margin: 20px 0 16px; }
 .g-promise-art figcaption { color:var(--mm-text-muted); font-size:var(--mm-type-small); }
 @media (max-width:600px) { .g-promise-art { grid-template-columns:1fr; } }
 .g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); overflow: hidden; }
@@ -882,7 +883,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <div class="g-icons">{{ICON_GRID}}</div>
       <div class="g-stage" style="margin-top:44px">
         <div class="g-demo col" style="align-items:stretch;gap:24px">
-          <div><span class="mm-label">Promise illustrations</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Clock, heart and open lock for the three promise cards. A fine orange upper edge and soft copper light fade into black. Keep the interior dark and the artwork clear of text.</p></div>
+          <div class="g-promise-intro"><span class="mm-label">Promise illustrations</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Clock, heart and open lock for the three promise cards. A fine orange upper edge and soft copper light fade into black. Keep the interior dark and the artwork clear of text.</p></div>
           <div class="g-promise-art"><figure><img src="{{PROMISE_CLOCK}}" alt="Orange edge-lit clock"><figcaption>Live in 5 days</figcaption></figure><figure><img src="{{PROMISE_HEART}}" alt="Orange edge-lit heart"><figcaption>Love the design</figcaption></figure><figure><img src="{{PROMISE_LOCK}}" alt="Orange edge-lit open lock"><figcaption>Stop any time</figcaption></figure></div>
           <p class="g-p">Approved for promise cards on black. Utility icons retain their grid and remain the choice for controls, navigation and small labels. Horizon’s other uses remain unchanged.</p>
         </div><div class="g-cap"><span>Illustrative artwork · promise cards</span><span>Clock · heart · open lock</span></div>
