@@ -269,6 +269,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-carousel ol li b { font-family: var(--mm-font-mono); font-weight: 400; font-size: 4.6cqi; color: var(--mm-c-signal); padding-top: .5cqi; }
 .g-carousel .pill { align-self: start; display: inline-flex; align-items: center; height: 13cqi; padding: 0 7cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 5.6cqi; font-weight: 600; }
 .g-social-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.g-variants { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-variants[hidden], .g-social-row[hidden] { display: none; }
 .g-reveal-notes { display: grid; align-content: start; gap: 0; border-top: 1px solid var(--mm-hair); }
 .g-reveal-notes > div { padding: 20px 0; border-bottom: 1px solid var(--mm-hair); }
 .g-reveal-notes h4 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
@@ -1160,7 +1162,11 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       </header>
 
       <h3>Post Template 2 · Reveal</h3>
-      <div class="g-social-row">
+      <div class="g-variants" role="group" aria-label="Reveal colour variation" hidden>
+        <button class="mm-chip" type="button" aria-pressed="true" aria-controls="g-reveal-mono">Monochrome</button>
+        <button class="mm-chip" type="button" aria-pressed="false" aria-controls="g-reveal-ember">Ember edge</button>
+      </div>
+      <div class="g-social-row" id="g-reveal-mono">
         <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
         <div class="g-reveal-notes" aria-label="Reveal template design elements">
           <div><span class="mm-label is-quiet">01 · Shape</span><h4>One sweeping curve.</h4><p>A single dark form frames the message. Its fine bright edge separates it from the black background.</p></div>
@@ -1170,8 +1176,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         </div>
       </div>
 
-      <h3>Post Template 2 · Ember edge</h3>
-      <div class="g-social-row">
+      <div class="g-social-row" id="g-reveal-ember">
         <div class="g-stage"><img src="{{REVEAL_POST_EMBER}}" alt="Ember edge variation of Post Template 2: black post whose curved edge glows deep orange, large bone headline and orange full stop" style="display:block;width:100%;height:auto"><div class="g-cap"><span>Approved variation</span><span>1080 × 1350 · 4:5</span></div></div>
         <div class="g-reveal-notes" aria-label="Ember edge variation rules">
           <div><span class="mm-label is-quiet">01 · What changes</span><h4>The light turns orange.</h4><p>The edge line and its glow are deep orange. Layout, type, curve and grain are the same as the monochrome version.</p></div>
@@ -1449,6 +1454,24 @@ landing.html
     raf = requestAnimationFrame(loop);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
   }
+})();
+</script>
+
+<script>
+/* Post Template 2: switch between colour variations. Without JavaScript both stay visible. */
+(function () {
+  var group = document.querySelector('.g-variants'); if (!group) return;
+  var chips = Array.prototype.slice.call(group.querySelectorAll('button'));
+  function show(chip) {
+    chips.forEach(function (c) {
+      var on = c === chip;
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById(c.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { show(c); }); });
+  group.hidden = false;
+  show(chips[0]);
 })();
 </script>
 
