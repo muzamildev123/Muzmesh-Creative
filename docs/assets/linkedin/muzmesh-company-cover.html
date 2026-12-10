@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MuzMesh LinkedIn company page cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  /* MuzMesh brand v2. LinkedIn company page cover 1128x191. The page logo overlaps the bottom left, so text starts 30% in. */
+  html,body { margin:0; padding:0; background:#000000; }
+  .b { position:relative; width:1128px; height:191px; overflow:hidden; background:#000000; color:#F4F4F1; font-family:'Inter Tight',sans-serif; }
+  .dots { position:absolute; inset:0; background-image:radial-gradient(rgba(244,244,241,.12) 1px, transparent 1.4px); background-size:16px 16px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%, transparent 28%); mask-image:linear-gradient(90deg,#000 0%, transparent 28%); }
+  .curtain, .grain { position:absolute; inset:0; width:1128px; height:191px; }
+  .grain { opacity:.05; mix-blend-mode:screen; }
+  .label { position:absolute; left:340px; top:34px; display:flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:rgba(244,244,241,.74); white-space:nowrap; }
+  .label i { width:5px; height:5px; background:#F2580F; }
+  h1 { position:absolute; left:338px; top:70px; margin:0; font-weight:500; font-size:40px; line-height:1.08; letter-spacing:-.025em; white-space:nowrap; }
+  h1 .dim { color:#77777C; }
+  h1 .dot { color:#F2580F; }
+  .foot { position:absolute; left:340px; bottom:32px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:rgba(244,244,241,.74); white-space:nowrap; }
+  .mark { position:absolute; right:32px; bottom:28px; width:96px; }
+</style></head>
+<body>
+<div class="b">
+  <div class="dots"></div>
+  <canvas class="curtain" id="curtain" width="150" height="56" aria-hidden="true"></canvas>
+  <div style="position:absolute; inset:0; background:radial-gradient(42% 95% at 50% 50%, rgba(0,0,0,.9), rgba(0,0,0,.6) 65%, transparent 100%), radial-gradient(11% 30% at 93% 80%, rgba(0,0,0,.75), transparent 100%), linear-gradient(180deg, #000 0, rgba(0,0,0,.55) 22%, transparent 60%);"></div>
+  <script>
+  /* the cover light curtain from docs/brand/guideline.src.html, one still frame */
+  (function () {
+  var cv = document.getElementById('curtain'), cx = cv.getContext('2d'), W = cv.width, H = cv.height, img = cx.createImageData(W, H), d = img.data;
+  function nz(a) { return .5 + .3 * Math.sin(a * 1.7) + .2 * Math.sin(a * 3.3 + 1.3); }
+  function sm(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  var col = new Float32Array(W), top = new Float32Array(W);
+  function draw(t) {
+    var phone = false;
+    for (var x = 0; x < W; x++) {
+      var u = x / W;
+      var warp = Math.sin(x * .09 + t * .2) * 2.2 + Math.sin(x * .027 - t * .09) * 3.1;
+      var p = .5 + .5 * Math.sin(x * .62 + warp + t * .3);
+      var amp = .35 + .65 * nz(x * .17 + t * .06);
+      col[x] = Math.pow(p, 2.2) * amp * (phone ? .6 : .3 + .7 * sm(.05, .75, u));
+      top[x] = .2 + .55 * nz(x * .045 + t * .07) + .2 * nz(x * .21 - t * .11);
+    }
+    for (var y = 0; y < H; y++) {
+      var v = y / (H - 1);
+      for (var x2 = 0; x2 < W; x2++) {
+        var reach = 1 - top[x2];
+        var k = Math.min(1, col[x2] * (.06 + .94 * sm(reach - .18, reach + .5, v)));
+        var i = (y * W + x2) * 4;
+        d[i] = 255 * Math.min(1, k * 1.15); d[i + 1] = 118 * Math.pow(k, 1.35); d[i + 2] = 34 * k * k; d[i + 3] = 255;
+      }
+    }
+    cx.putImageData(img, 0, 0);
+  }
+  draw(4);
+  })();
+  </script>
+  <svg class="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div class="label"><i></i>5-Day Launch Kit · AI-assisted, built on brand</div>
+  <h1><span class="dim">Your business online</span> in five days<span class="dot">.</span></h1>
+  <div class="foot">Logo · Brand · Website · Copy · First posts</div>
+  <img class="mark" src="muzmesh-wordmark-light.svg" alt="muzmesh">
+</div>
+</body></html>
