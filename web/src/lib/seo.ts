@@ -68,8 +68,8 @@ export function pageGraph(opts: {
       logo: `${SITE}/icon-512.png`,
       image: `${SITE}/og-image.png`,
       description:
-        'A design studio that makes the logo, website, words and social media pages for a new business in five working days, designed by people.',
-      slogan: 'Designed by people.',
+        'A design studio that makes the logo, website, words and social media pages for a new business in five working days. AI-assisted, built on brand.',
+      slogan: 'AI-assisted, built on brand.',
       knowsAbout: ['Brand identity', 'Logo design', 'Website design', 'Webflow', 'Copywriting', 'Social media design', 'SEO', 'Answer engine optimization'],
     },
     {
@@ -111,7 +111,7 @@ export function launchKitService(
   includes: string[],
   url: URL,
   name = '5-Day Launch Kit',
-  description = 'Your logo, website, words and social media pages, made in five working days and designed by people. If we are late, your first month is free.',
+  description = 'Your logo, website, words and social media pages, made in five working days. AI-assisted, built on brand. If we are late, your first month is free.',
 ) {
   return {
     '@type': 'Service',

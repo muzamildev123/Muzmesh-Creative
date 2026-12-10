@@ -49,7 +49,7 @@ Five LinkedIn posts shared on 3 Dec 2026:
 > - A hero section for a made-up AI startup, Figma frame to deployed in [real minutes]. Most of that was me arguing with it about spacing.
 > - A pricing table that reads from Sanity, so a founder can change a number without asking anyone.
 >
-> Layout, type and copy were designed by people first. The AI did the typing.
+> Layout, type and copy followed the brand first. The AI did the typing.
 >
 > (Yes, black and orange again. It's our brand and I'm not sorry.)
 >
