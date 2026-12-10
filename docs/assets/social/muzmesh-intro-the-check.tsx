@@ -8,6 +8,7 @@ import '@fontsource-variable/jetbrains-mono';
 const C = { black: '#000000', raise: '#0E0E10', card: '#141418', graphite: '#2C2C35', bone: '#F4F4F1', ash: '#77777C', signal: '#F2580F', onAccent: '#0E0E10' };
 const MONO = '"JetBrains Mono Variable", monospace';
 const SANS = '"Inter Tight Variable", sans-serif';
+const SLOW = 1.5; // same unhurried pace as the brief scene
 const k = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const move = Easing.bezier(0.45, 0, 0.2, 1);
 const soft = Easing.bezier(0.33, 1, 0.68, 1);
@@ -39,7 +40,7 @@ const Cursor: React.FC<{ x: number; y: number; down: boolean }> = ({ x, y, down 
 );
 
 export const Check: React.FC = () => {
-  const t = useCurrentFrame() / 60;
+  const t = useCurrentFrame() / 60 / SLOW;
   const typed = Math.round(interpolate(t, [0.4, 1.7], [0, HEAD_LEN], { ...k, easing: Easing.linear }));
   const lift = at(t, 2.0, 0.8, move);
   const headTop = 520 + (64 - 520) * lift, headS = 1 - 0.5 * lift;
@@ -167,7 +168,7 @@ export const Check: React.FC = () => {
         <g opacity={at(t, 10.2, 0.5)}><text x={60} y={1290} fontFamily={MONO} fontSize={16} letterSpacing="0.06em" fill={C.ash}>REVIEWED BY OUR TEAM BEFORE IT SHIPS</text></g>
         <g opacity={cursorO}><Cursor x={cx} y={cy} down={press} /></g>
       </svg>
-      {[2.4, 5.3, 7.3, 9.2].map((a) => <Sequence key={a} from={Math.round(a * 60)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.3} /></Sequence>)}
+      {[2.4, 5.3, 7.3, 9.2].map((a) => <Sequence key={a} from={Math.round(a * 60 * SLOW)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.3} /></Sequence>)}
     </AbsoluteFill>
   );
 };

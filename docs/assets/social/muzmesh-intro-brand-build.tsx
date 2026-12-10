@@ -10,6 +10,7 @@ import { WORDMARK_D } from './wordmark';
 const C = { black: '#000000', raise: '#0E0E10', card: '#141418', graphite: '#2C2C35', bone: '#F4F4F1', ash: '#77777C', signal: '#F2580F', onAccent: '#0E0E10' };
 const MONO = '"JetBrains Mono Variable", monospace';
 const SANS = '"Inter Tight Variable", sans-serif';
+const SLOW = 1.5; // same unhurried pace as the brief scene
 const k = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const move = Easing.bezier(0.45, 0, 0.2, 1);
 const soft = Easing.bezier(0.33, 1, 0.68, 1);
@@ -78,7 +79,7 @@ KF.push([8.5, 480, 1060], [9.35, WX, WB - mH - 10], [10.1, WX + WM, WB - mH / 2]
 KF.push([11.3, 1000, 1100]);
 
 export const Brand: React.FC = () => {
-  const t = useCurrentFrame() / 60;
+  const t = useCurrentFrame() / 60 / SLOW;
   // camera: whole board, then each tile, then back out
   const CT = [0, 1.1, 1.8, 3.6, 4.3, 6.0, 6.7, 8.4, 9.1, 10.9, 11.8];
   const cx = interpolate(t, CT, [540, 540, 307, 307, 772, 772, 307, 307, 772, 772, 540], { ...k, easing: move });
@@ -168,7 +169,7 @@ export const Brand: React.FC = () => {
         <Toolbar tool={tool} o={at(t, 0.2, 0.5) * (1 - at(t, 11.3, 0.4))} />
         <g opacity={cursorO}><Cursor x={cur.x} y={cur.y} down={down} /></g>
       </svg>
-      {[0.35, 1.95, 2.65, 4.55, 6.95, 7.61, 9.35, 10.2].map((a) => <Sequence key={a} from={Math.round(a * 60)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.35} /></Sequence>)}
+      {[0.35, 1.95, 2.65, 4.55, 6.95, 7.61, 9.35, 10.2].map((a) => <Sequence key={a} from={Math.round(a * 60 * SLOW)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.35} /></Sequence>)}
     </AbsoluteFill>
   );
 };
