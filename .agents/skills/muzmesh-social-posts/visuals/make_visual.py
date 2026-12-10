@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build a MuzMesh brand v2 post visual (1080x1350) as standalone HTML from a few text fields.
+"""Build a MuzMesh brand v2 post visual (1080x1350) as HTML from a few text fields.
 
 usage: make_visual.py <fields.json> <out.html>   then: render.sh <out.html>
 
 Add "theme": "paper" for the Paper version (strike, callouts and list). Image paths are relative to the fields file.
+The reveal layout writes its background PNG beside the output HTML; keep both files together.
 The "spec" field in screen is HTML (use <b>→</b> for the bright arrow); every other field is plain text.
 
 fields.json needs "layout", one of:
@@ -12,9 +13,10 @@ fields.json needs "layout", one of:
   callouts   Format C. label, setup, payoff, points (a list of 4 short strings), question; optional media: clip | trace
   list       Checklist posts. label, setup, payoff, items (3 to 7 short strings), question
   choice     Any format. label, setup, payoff, a, b, question
+  reveal     Post Template 2. label, brief, headline (short, ending in a full stop)
 Text in "after", "payoff" etc. may end in "." to get the single orange full stop.
 """
-import base64, html, json, mimetypes, pathlib, sys
+import base64, html, json, mimetypes, pathlib, shutil, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 WORDMARK = (HERE / "muzmesh-wordmark-light.svg").read_text()  # bone, for black
@@ -52,6 +54,15 @@ h1{font-weight:500;text-wrap:balance}
 """
 
 LAYOUT_CSS = {
+"reveal": """
+.post{padding:0}
+.reveal-art{position:absolute;inset:0;width:1080px;height:1350px}
+.label{position:absolute;top:70px;left:66px;font-size:25px;z-index:1}
+.brief{position:absolute;top:166px;left:66px;width:600px;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:500}
+.reveal-headline{position:absolute;top:604px;left:260px;width:700px;font-size:150px;line-height:.84;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+.foot{position:absolute;bottom:64px;left:56px;margin:0}
+.foot .wm{width:165px;height:auto}
+""",
 "strike": """
 .body{margin:auto 0;display:flex;flex-direction:column}
 .foot{margin-top:0}
@@ -138,7 +149,17 @@ def body(f):
     lay = f["layout"]
     paper = f.get("theme") == "paper"
     label = f'<div class="mono label"><span class="sq"></span>{esc(f["label"])}</div>'
-    if lay == "strike":
+    if lay == "reveal":
+        if paper:
+            raise SystemExit("reveal uses the black theme only")
+        art = '<img class="reveal-art" src="muzmesh-reveal-background.png" alt="">'
+        brief = f["brief"]
+        headline = f["headline"]
+        brief_html = '<br>'.join(esc(line) for line in brief) if isinstance(brief, list) else esc(brief)
+        headline_html = '<br>'.join(esc(line) for line in headline[:-1]) + ('<br>' if len(headline) > 1 else '') + stopped(headline[-1]) if isinstance(headline, list) else stopped(headline)
+        main = f'''{art}<div class="brief">{brief_html}</div><h1 class="reveal-headline">{headline_html}</h1>'''
+        extra = ""
+    elif lay == "strike":
         main = f'''<div class="body">
   <div class="mono kick">{esc(f["before_kicker"])}</div>
   <div class="before"><s>{esc(f["before"])}</s></div>
@@ -199,7 +220,7 @@ def body(f):
     else:
         raise SystemExit(f"unknown layout {lay}")
     wm = (WORDMARK_INK if paper else WORDMARK).replace("<svg ", '<svg class="wm" ', 1)
-    foot = f'<div class="foot">{wm}<span class="mono ask">{esc(f["question"])}</span></div>'
+    foot = f'<div class="foot">{wm}</div>' if lay == "reveal" else f'<div class="foot">{wm}<span class="mono ask">{esc(f["question"])}</span></div>'
     return lay, f'<main class="post"><div class="grain"></div>{extra}\n{label}\n{main}\n{foot}\n</main>'
 
 
@@ -219,7 +240,10 @@ def main():
 <style>{CSS}{LAYOUT_CSS[lay]}</style></head>
 <body class="{theme}">{inner}</body></html>
 '''
-    pathlib.Path(sys.argv[2]).write_text(doc)
+    output = pathlib.Path(sys.argv[2])
+    if lay == "reveal":
+        shutil.copyfile(HERE / "reveal-background.png", output.parent / "muzmesh-reveal-background.png")
+    output.write_text(doc)
     print(sys.argv[2])
 
 
