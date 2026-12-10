@@ -386,6 +386,11 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-misuse .wm { font-weight: 700; font-size: 26px; letter-spacing: -.015em; }
 
 /* iconography */
+.g-promise-art { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.g-promise-art figure { margin:0; text-align:center; border:1px solid var(--mm-border-solid); border-radius:var(--mm-radius-lg); background:var(--mm-bg); padding:24px; }
+.g-promise-art img { display:block; width:100%; max-width:250px; height:auto; margin:auto; }
+.g-promise-art figcaption { color:var(--mm-text-muted); font-size:var(--mm-type-small); }
+@media (max-width:600px) { .g-promise-art { grid-template-columns:1fr; } }
 .g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); overflow: hidden; }
 .g-ico { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 22px 8px 16px; box-shadow: inset -1px -1px 0 var(--mm-hair); color: var(--mm-text); transition: color var(--mm-dur-base), background var(--mm-dur-base); }
 .g-ico:hover { color: var(--mm-accent); background: var(--mm-surface); }
@@ -872,9 +877,16 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <header>
         <span class="mm-label">05 · Iconography</span>
         <h2 class="mm-h2"><span class="mm-dim">Thin lines,</span> drawn on one grid.</h2>
-        <p class="mm-lead">Icons are quiet line drawings that match Inter Tight’s stroke. They label and point; they never decorate. The set covers what our pages and posts need today, and new icons follow the same grid.</p>
+        <p class="mm-lead">Utility icons are quiet line drawings that label and point. The promise illustrations below use the Horizon edge light for a specific set of cards.</p>
       </header>
       <div class="g-icons">{{ICON_GRID}}</div>
+      <div class="g-stage" style="margin-top:44px">
+        <div class="g-demo col" style="align-items:stretch;gap:24px">
+          <div><span class="mm-label">Promise illustrations</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Clock, heart and open lock for the three promise cards. A fine orange upper edge and soft copper light fade into black. Keep the interior dark and the artwork clear of text.</p></div>
+          <div class="g-promise-art"><figure><img src="{{PROMISE_CLOCK}}" alt="Orange edge-lit clock"><figcaption>Live in 5 days</figcaption></figure><figure><img src="{{PROMISE_HEART}}" alt="Orange edge-lit heart"><figcaption>Love the design</figcaption></figure><figure><img src="{{PROMISE_LOCK}}" alt="Orange edge-lit open lock"><figcaption>Stop any time</figcaption></figure></div>
+          <p class="g-p">Approved for promise cards on black. Utility icons retain their grid and remain the choice for controls, navigation and small labels. Horizon’s other uses remain unchanged.</p>
+        </div><div class="g-cap"><span>Illustrative artwork · promise cards</span><span>Clock · heart · open lock</span></div>
+      </div>
       <div class="g-build">
         <div class="g-stage" style="padding:22px"><div class="g-keyline" role="img" aria-label="The ticket icon on a 16 by 16 grid with a 2px safe area"><svg viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="1.6" opacity=".22"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g stroke="currentColor" stroke-width=".07"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g fill="#F2580F"><circle cx="2.5" cy="4.5" r=".22"/><circle cx="13.5" cy="4.5" r=".22"/><circle cx="2.5" cy="11.5" r=".22"/><circle cx="13.5" cy="11.5" r=".22"/></g></svg><span style="left:4px;top:4px">16</span><span style="left:14%;top:14%">2px safe area</span><span style="right:6px;bottom:6px">stroke 1.6 · round</span></div></div>
         <div class="g-card" style="gap:0">
