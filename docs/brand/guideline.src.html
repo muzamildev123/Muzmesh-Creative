@@ -386,12 +386,19 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-misuse .wm { font-weight: 700; font-size: 26px; letter-spacing: -.015em; }
 
 /* iconography */
-.g-promise-art { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.g-promise-art figure { margin:0; text-align:center; border:1px solid var(--mm-border-solid); border-radius:var(--mm-radius-lg); background:var(--mm-bg); padding:24px; }
+.g-illustration-section { margin: 56px 0; border-top:1px solid var(--mm-hair); padding-top:44px; }
+.g-promise-art { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.g-promise-art figure { margin:0; text-align:center; background:var(--mm-bg); }
 .g-promise-art img { display:block; width:100%; max-width:250px; height:auto; margin:auto; mask-image:radial-gradient(ellipse 65% 65% at 50% 50%, #000 55%, transparent 100%); }
 .g-promise-intro .mm-h3 { margin: 20px 0 16px; }
+.g-ch .g-promise-intro h3 + .g-p { margin-top:16px; }
 .g-promise-art figcaption { color:var(--mm-text-muted); font-size:var(--mm-type-small); }
-@media (max-width:600px) { .g-promise-art { grid-template-columns:1fr; } }
+.g-illustration-rules { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin-top:44px; }
+.g-illustration-rules div { border-top:1px solid var(--mm-hair); padding-top:16px; }
+.g-illustration-rules b { display:block; margin-bottom:8px; }
+.g-illustration-rules p { margin:0; color:var(--mm-text-muted); font-size:var(--mm-type-small); line-height:1.55; }
+@media (max-width:760px) { .g-promise-art, .g-illustration-rules { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:420px) { .g-illustration-rules { grid-template-columns:1fr; } }
 .g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); overflow: hidden; }
 .g-ico { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 22px 8px 16px; box-shadow: inset -1px -1px 0 var(--mm-hair); color: var(--mm-text); transition: color var(--mm-dur-base), background var(--mm-dur-base); }
 .g-ico:hover { color: var(--mm-accent); background: var(--mm-surface); }
@@ -881,12 +888,10 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <p class="mm-lead">Utility icons are quiet line drawings that label and point. Our illustration style applies Horizon’s edge light to recognizable forms.</p>
       </header>
       <div class="g-icons">{{ICON_GRID}}</div>
-      <div class="g-stage" style="margin-top:44px">
-        <div class="g-demo col" style="align-items:stretch;gap:24px">
-          <div class="g-promise-intro"><span class="mm-label">Illustrative style</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Simple forms emerge from black with a fine orange upper edge, soft copper light and subtle grain. The glow and lower contour fade into darkness; the interior stays dark.</p></div>
-          <div class="g-promise-art"><figure><img src="{{PROMISE_CLOCK}}" alt="Orange edge-lit clock"><figcaption>Live in 5 days</figcaption></figure><figure><img src="{{PROMISE_HEART}}" alt="Orange edge-lit heart"><figcaption>Love the design</figcaption></figure><figure><img src="{{PROMISE_LOCK}}" alt="Orange edge-lit open lock"><figcaption>Stop any time</figcaption></figure></div>
-          <p class="g-p">These three promise icons are examples. Use the same treatment for other meaningful subjects across MuzMesh brand applications on black. Keep utility icons for controls, navigation and small labels; leave text and logos free of glow. Horizon’s existing uses remain unchanged.</p>
-        </div><div class="g-cap"><span>Illustrative style · examples</span><span>Clock · heart · open lock</span></div>
+      <div class="g-illustration-section">
+        <div class="g-promise-intro"><span class="mm-label">Illustrative style</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Recognizable forms emerge from black, shaped by a fine orange edge and soft copper light.</p></div>
+        <div class="g-promise-art"><figure><img src="{{PROMISE_CLOCK}}" alt="Orange edge-lit clock"><figcaption>Clock</figcaption></figure><figure><img src="{{PROMISE_HEART}}" alt="Orange edge-lit heart"><figcaption>Heart</figcaption></figure><figure><img src="{{PROMISE_LOCK}}" alt="Orange edge-lit open lock"><figcaption>Open lock</figcaption></figure><figure><img src="{{ILLUSTRATION_STAR}}" alt="Orange edge-lit star fading into black"><figcaption>Star · exploration</figcaption></figure></div>
+        <div class="g-illustration-rules"><div><b>Shape</b><p>Choose a simple, recognizable form. Keep its interior dark.</p></div><div><b>Light</b><p>Make the upper edge brightest; let the lower contour fade into black.</p></div><div><b>Texture</b><p>Use restrained copper glow and subtle grain with room around the form.</p></div><div><b>Use</b><p>For brand illustrations on black. Keep text, logos and utility icons free of glow.</p></div></div>
       </div>
       <div class="g-build">
         <div class="g-stage" style="padding:22px"><div class="g-keyline" role="img" aria-label="The ticket icon on a 16 by 16 grid with a 2px safe area"><svg viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="1.6" opacity=".22"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g stroke="currentColor" stroke-width=".07"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g fill="#F2580F"><circle cx="2.5" cy="4.5" r=".22"/><circle cx="13.5" cy="4.5" r=".22"/><circle cx="2.5" cy="11.5" r=".22"/><circle cx="13.5" cy="11.5" r=".22"/></g></svg><span style="left:4px;top:4px">16</span><span style="left:14%;top:14%">2px safe area</span><span style="right:6px;bottom:6px">stroke 1.6 · round</span></div></div>
