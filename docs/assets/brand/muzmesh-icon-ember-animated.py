@@ -29,7 +29,7 @@ def smooth(a, b, v):
 
 # Curtain weight: outside the dome, above the lower tile area, fading out right at the rim.
 curtain_w = smooth(R + 4, R + 40, dist) * smooth(780, 640, yy)
-disp_w = curtain_w * smooth(250, 360, yy)
+disp_w = curtain_w * smooth(250, 360, yy) * smooth(180, 250, xx) * smooth(1074, 1004, xx)
 # Rim band weight.
 rim_w = np.exp(-((dist - R) / 16.0) ** 2) * smooth(800, 700, yy)
 
@@ -93,21 +93,29 @@ def render(t):
 
     # curtain shimmer: vertical displacement + brightness, per column
     f = curtain_field(t)
-    disp = (f * 4.0)[None, :]  # px
+    def wave(kx, ky, cyc, ph):
+        a = 2 * math.pi * (xx / kx - yy / ky + ph)
+        return np.sin(a + 2 * math.pi * cyc * t / T) - np.sin(a)
+    # flames rising: two travelling waves, zero at t=0
+    w1 = wave(120.0, 340.0, 2, 0.1)
+    w2 = wave(61.0, 210.0, 3, 0.45)
+    flame = 0.6 * w1 + 0.4 * w2
+    disp = (f * 9.0)[None, :] + flame * 6.0  # px
     sy = np.clip(yy + disp * disp_w, 0, H - 1)
     y0 = np.floor(sy).astype(int)
     y1 = np.minimum(y0 + 1, H - 1)
     fr = (sy - y0)[..., None]
     shifted = base[y0, xx.astype(int)] * (1 - fr) + base[y1, xx.astype(int)] * fr
     out = shifted
-    gain = 1.0 + (0.12 * f)[None, :] * curtain_w
+    gain = 1.0 + ((0.28 * f)[None, :] + 0.30 * flame) * curtain_w
+    gain = np.clip(gain, 0.35, 1.9)
     out = out * gain[..., None]
 
     # rim breathe
     breathe = (1 - math.cos(2 * math.pi * t / T)) / 2  # 0 at t=0
     out = out * (1.0 + 0.16 * breathe * rim_w)[..., None]
     # slight whole-curtain swell
-    out = out * (1.0 + 0.06 * breathe * curtain_w)[..., None]
+    out = out * (1.0 + 0.14 * breathe * curtain_w)[..., None]
 
     # eyes: glance + blink
     glance = bump(t, 1.2, 3.0)
