@@ -41,8 +41,17 @@ const S = 760 / 9007;            // path units -> px at zoom 1
 const BASE = 720;                // baseline on screen
 const STOP = 1118 * S * 0.27;    // the full stop
 const STOP_GAP = 12;
-const SLOW = 1.8;                 // how much slower than the written timings
-const RATE = SLOW * 2;            // rendered at 60 fps for smooth motion
+// Time map: output frame (60 fps) -> written frame. The pen on the "m" gets more time (it covers the most
+// distance on screen, zoomed in), then the pace eases up evenly to the rest of the film.
+const TIMELINE = (() => {
+  const list = [0];
+  for (let i = 1; i < 600; i++) {
+    const p = Math.min(1, Math.max(0, (i / 60 - 2.3) / 1.2));
+    list.push(list[i - 1] + (11.8 + (17.5 - 11.8) * p * p * (3 - 2 * p)) / 60);
+  }
+  return list;
+})();
+const when = (t: number) => TIMELINE.findIndex((v) => v >= t);
 const START = 42, STEP = 8;      // letters 2..7
 const FROM = ['top', 'left', 'bottom', 'left', 'top', 'bottom'] as const; // the stroke direction each one builds in
 
@@ -71,7 +80,7 @@ const Toolbar: React.FC<{ tool: number; o: number }> = ({ tool, o }) => (
 );
 
 export const Studio: React.FC = () => {
-  const f = useCurrentFrame() / RATE; // timings below are written for 150 frames, played slower
+  const f = TIMELINE[Math.min(useCurrentFrame(), 599)]; // timings below are in written frames
   const pen = at(f, -3, 36, Easing.bezier(0.4, 0.05, 0.5, 0.95));
   const mFill = at(f, 33, 9, move);
 
@@ -186,8 +195,8 @@ export const Studio: React.FC = () => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: Y(0) + 64, textAlign: 'center', fontFamily: MONO, fontSize: 30, letterSpacing: '0.06em', color: C.bone, opacity: label, translate: `0px ${(1 - label) * 14}px` }}>CREATIVE · LIVE IN 5 DAYS</div>
 
       {/* no music: the track is supplied separately and mixed in after the render */}
-      {[1, 33, 96].map((t) => <Sequence key={t} from={Math.round(t * RATE)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.4} /></Sequence>)}
-      <Sequence from={Math.round(126 * RATE)}><Audio src={staticFile('sfx/mixkit-2070.wav')} volume={0.45} /></Sequence>
+      {[1, 33, 96].map((t) => <Sequence key={t} from={when(t)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.4} /></Sequence>)}
+      <Sequence from={when(126)}><Audio src={staticFile('sfx/mixkit-2070.wav')} volume={0.45} /></Sequence>
     </AbsoluteFill>
   );
 };
