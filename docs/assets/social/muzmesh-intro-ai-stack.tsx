@@ -1,4 +1,4 @@
-// Intro scene "the AI stack" (14 s, 60 fps), Brand v2. One prompt is typed and sent; the muzmesh tile feeds a hub that
+// Intro scene "the AI stack" (15 s, 60 fps), Brand v2. One prompt is typed and sent; the muzmesh tile feeds a hub that
 // branches out to the models we use, then the same lines carry the tools that ship the work. Draft.
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
@@ -76,56 +76,68 @@ export const Stack: React.FC = () => {
   const contentO = 1 - at(t, 7.1, 0.25);
   const pill = { l: 60 + (TILE.x - 60) * pc, top: 330 + (TILE.y - 330) * pc, w: 960 + (TILE.s - 960) * pc, h: 270 + (TILE.s - 270) * pc, r: 36 + (26 - 36) * pc };
 
-  // threads
-  const l1 = at(t, 8.1, 0.4, move), l2 = at(t, 8.7, 0.4, move), trunk = at(t, 9.0, 0.6, move);
-  const swap = at(t, 11.4, 0.9, move);
-  const ext = 360 + (240 - 360) * swap;
+  // threads and the hub that switches between models
+  const TR = (j: number) => 675 + (j - 2) * 130;
+  const l1 = at(t, 8.1, 0.4, move), l2 = at(t, 11.0, 0.4, move), trunk = at(t, 11.3, 0.6, move);
+  const ext = 260;
   const hubO = at(t, 8.2, 0.4), tileO = at(t, 7.8, 0.3);
+  const STEP = 0.34, cycT = 8.6, cycEnd = cycT + MODELS.length * STEP;
+  const ci = Math.min(MODELS.length - 1, Math.max(0, Math.floor((t - cycT) / STEP)));
+  const within = t - cycT - ci * STEP;
+  const cycleO = at(t, cycT - 0.1, 0.15) * (1 - at(t, cycEnd, 0.25));
+  const logoO = t >= cycT && t < cycEnd ? Math.min(1, within / 0.07) : 0;
+  const logoS = 0.85 + 0.15 * Math.min(1, within / 0.14);
+  const cur = MODELS[ci];
   const cursorKT = [5.6, 6.8, 7.1, 7.7];
   const cx = interpolate(t, cursorKT, [1050, 962, 962, 1060], { ...k, easing: move }), cy = interpolate(t, cursorKT, [820, 546, 546, 620], { ...k, easing: move });
   const cursorO = at(t, 5.6, 0.3) * (1 - at(t, 7.4, 0.3));
-
-  const flow = (i: number) => {
-    const u = at(t, 10.0 + i * 0.12, 1.1, move), y = ROWY(i), d1 = 90, d2 = Math.abs(y - 675), d3 = 90, d = u * (d1 + d2 + d3);
+  const flow = (j: number) => {
+    const u = at(t, 12.7 + j * 0.12, 1.1, move), y = TR(j), d1 = 90, d2 = Math.abs(y - 675), d3 = 90, d = u * (d1 + d2 + d3);
     if (d <= d1) return { x: 380 + d, y: 675 };
     if (d <= d1 + d2) return { x: TRUNK, y: 675 + Math.sign(y - 675) * (d - d1) };
     return { x: TRUNK + (d - d1 - d2), y };
   };
+  const logoSize = cur.logo === 'higgsfield' ? 70 : 58;
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
       <AbsoluteFill style={{ opacity: at(t, 2.0, 0.8), backgroundImage: `radial-gradient(${C.graphite} 1.6px, transparent 1.7px)`, backgroundSize: '48px 48px', backgroundPosition: '12px 3px' }} />
       <svg width={1080} height={1350} style={{ position: 'absolute', inset: 0 }}>
-        {/* threads */}
         <g stroke={LINE} strokeWidth={2} fill="none" strokeLinecap="round">
           <line x1={TILE.x + TILE.s} y1={675} x2={TILE.x + TILE.s + (HUB.x - TILE.x - TILE.s) * l1} y2={675} />
           <line x1={HUB.x + HUB.s} y1={675} x2={HUB.x + HUB.s + (TRUNK - HUB.x - HUB.s) * l2} y2={675} />
           <line x1={TRUNK} y1={675 - ext * trunk} x2={TRUNK} y2={675 + ext * trunk} />
-          {MODELS.map((_, i) => <line key={i} x1={TRUNK} y1={ROWY(i)} x2={TRUNK + (CX - TRUNK) * at(t, 9.3 + i * 0.08, 0.35, move)} y2={ROWY(i)} opacity={i === 0 || i === 6 ? 1 - swap : 1} />)}
+          {TOOLS.map((_, j) => <line key={j} x1={TRUNK} y1={TR(j)} x2={TRUNK + (CX - TRUNK) * at(t, 11.6 + j * 0.08, 0.35, move)} y2={TR(j)} />)}
         </g>
-        {MODELS.map((_, i) => <circle key={i} cx={CX - 4} cy={ROWY(i)} r={4.5} fill={C.signal} opacity={at(t, 9.6 + i * 0.08, 0.2) * (i === 0 || i === 6 ? 1 - swap : 1)} />)}
+        {TOOLS.map((_, j) => <circle key={j} cx={CX - 4} cy={TR(j)} r={4.5} fill={C.signal} opacity={at(t, 11.9 + j * 0.08, 0.2)} />)}
 
-        {/* muzmesh tile and hub */}
         <g opacity={tileO}>
           <rect x={TILE.x} y={TILE.y} width={TILE.s} height={TILE.s} rx={26} fill={C.black} stroke={C.bone} strokeWidth={2} />
           <g transform={`translate(${TILE.x + 22 - M_BOX.x1 * MS} ${TILE.y + 72}) scale(${MS})`}><path d={WORDMARK_D.split('Z')[0] + 'Z'} fill={C.bone} /></g>
           <rect x={TILE.x + 22 + 53} y={TILE.y + 72 - 9} width={9} height={9} fill={C.signal} />
           <text x={TILE.x + TILE.s / 2} y={TILE.y + TILE.s + 34} textAnchor="middle" fontFamily={MONO} fontSize={16} letterSpacing="0.06em" fill={C.ash}>MUZMESH</text>
         </g>
+
+        {/* the hub: one square that switches between the models */}
         <g opacity={hubO}>
           <rect x={HUB.x} y={HUB.y} width={HUB.s} height={HUB.s} rx={26} fill={C.card} stroke={C.graphite} />
-          <path transform={`translate(${HUB.x + 55} ${HUB.y + 55})`} d="M0 -28 C3 -9 9 -3 28 0 C9 3 3 9 0 28 C-3 9 -9 3 -28 0 C-9 -3 -3 -9 0 -28 Z" fill={C.bone} />
-          <text x={HUB.x + 55} y={HUB.y - 22} textAnchor="middle" fontFamily={MONO} fontSize={17} letterSpacing="0.06em" fill={C.ash} opacity={1 - at(t, 11.4, 0.4)}>ONE PROMPT</text>
-          <text x={HUB.x + 55} y={HUB.y - 22} textAnchor="middle" fontFamily={MONO} fontSize={17} letterSpacing="0.06em" fill={C.ash} opacity={at(t, 12.0, 0.4)}>THEN SHIP</text>
+          <rect x={HUB.x} y={HUB.y} width={HUB.s} height={HUB.s} rx={26} fill={C.bone} opacity={cycleO} />
+          <path transform={`translate(${HUB.x + 55} ${HUB.y + 55})`} d="M0 -28 C3 -9 9 -3 28 0 C9 3 3 9 0 28 C-3 9 -9 3 -28 0 C-9 -3 -3 -9 0 -28 Z" fill={C.bone} opacity={1 - cycleO} />
+          {logoO > 0 && (
+            <g opacity={logoO} transform={`translate(${HUB.x + 55} ${HUB.y + 55}) scale(${logoS}) translate(${-logoSize / 2} ${-logoSize / 2})`}>
+              <foreignObject width={logoSize} height={logoSize}><Logo id={cur.logo} size={logoSize} fill={C.black} r={16} /></foreignObject>
+            </g>
+          )}
+          <text x={HUB.x + 55} y={HUB.y - 24} textAnchor="middle" fontFamily={MONO} fontSize={17} letterSpacing="0.06em" fill={C.bone} opacity={at(t, cycT - 0.1, 0.15) * (1 - at(t, cycEnd, 0.2))}>{cur.name.toUpperCase()}</text>
+          <text x={HUB.x + 55} y={HUB.y - 24} textAnchor="middle" fontFamily={MONO} fontSize={17} letterSpacing="0.06em" fill={C.ash} opacity={at(t, cycEnd + 0.1, 0.3) * (1 - at(t, 12.6, 0.3))}>AI-ASSISTED</text>
+          <text x={HUB.x + 55} y={HUB.y - 24} textAnchor="middle" fontFamily={MONO} fontSize={17} letterSpacing="0.06em" fill={C.bone} opacity={at(t, 12.9, 0.3)}>LIVE IN 5 DAYS</text>
         </g>
 
-        {/* columns */}
-        <Label x={CX} y={246} text="01 · MODELS" o={at(t, 9.0, 0.4) * (1 - at(t, 11.4, 0.4))} />
-        <Label x={CX} y={246} text="02 · TOOLS THAT SHIP" o={at(t, 12.0, 0.4)} />
-        {MODELS.map((m, i) => <Card key={m.name} it={m} y={ROWY(i)} o={at(t, 9.5 + i * 0.1, 0.45) * (1 - at(t, 11.4 + (6 - i) * 0.05, 0.4))} />)}
-        {TOOLS.map((m, j) => <Card key={m.name} it={m} y={ROWY(j + 1)} o={at(t, 12.0 + j * 0.1, 0.45)} />)}
-        {MODELS.map((_, i) => { const p = flow(i); const o = at(t, 10.0 + i * 0.12, 0.1) * (1 - at(t, 10.9 + i * 0.12, 0.15)); return o > 0 ? <circle key={i} cx={p.x} cy={p.y} r={4.5} fill={C.signal} opacity={o} /> : null; })}
-        <Label x={60} y={1236} text="AI-ASSISTED, BUILT ON BRAND" o={at(t, 12.8, 0.5)} />
+        {/* the tools that ship the work */}
+        <Label x={CX} y={246 + 70} text="THE TOOLS WE SHIP WITH" o={at(t, 11.6, 0.4)} />
+        {TOOLS.map((m, j) => <Card key={m.name} it={m} y={TR(j)} o={at(t, 11.8 + j * 0.12, 0.45)} />)}
+        {TOOLS.map((_, j) => { const p = flow(j); const o = at(t, 12.7 + j * 0.12, 0.1) * (1 - at(t, 13.6 + j * 0.12, 0.15)); return o > 0 ? <circle key={j} cx={p.x} cy={p.y} r={4.5} fill={C.signal} opacity={o} /> : null; })}
+        <Label x={60} y={1236} text="AI-ASSISTED, BUILT ON BRAND" o={at(t, 13.5, 0.5)} />
       </svg>
 
       {/* headline */}
@@ -155,7 +167,7 @@ export const Stack: React.FC = () => {
       {/* prompt box */}
       <div style={{ position: 'absolute', left: pill.l, top: pill.top, width: pill.w, height: pill.h, borderRadius: pill.r, background: C.card, border: `1px solid ${C.graphite}`, overflow: 'hidden', opacity: pillIn * pillOut, transform: `translateY(${(1 - pillIn) * 20}px)` }}>
         <div style={{ opacity: contentO, width: 960, padding: '26px 30px', boxSizing: 'border-box' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontFamily: MONO, fontSize: 16, letterSpacing: '0.06em', color: C.ash }}><span style={{ width: 5, height: 5, background: C.signal, display: 'inline-block' }} />PROMPT</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontFamily: MONO, fontSize: 16, letterSpacing: '0.06em', color: C.ash }}><span style={{ width: 5, height: 5, background: C.signal, display: 'inline-block' }} />CLIENT BRIEF</div>
           <div style={{ display: 'flex', gap: 10, marginTop: 20, height: 46 }}>
             {CHIPS.map((m, i) => {
               const o = at(t, 3.9 + i * 0.2, 0.35);
@@ -176,7 +188,7 @@ export const Stack: React.FC = () => {
       </div>
 
       <svg width={1080} height={1350} style={{ position: 'absolute', inset: 0 }}><g opacity={cursorO}><Cursor x={cx} y={cy} down={press} /></g></svg>
-      {[0.4, 3.4, 6.9, 8.1, 9.5, 12.0].map((a) => <Sequence key={a} from={Math.round(a * 60)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.3} /></Sequence>)}
+      {[0.4, 3.4, 6.9, 8.1, 8.6, 11.8].map((a) => <Sequence key={a} from={Math.round(a * 60)}><Audio src={staticFile('sfx/mixkit-3124.wav')} volume={0.3} /></Sequence>)}
     </AbsoluteFill>
   );
 };
