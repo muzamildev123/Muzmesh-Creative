@@ -28,6 +28,8 @@ Scope: applies only to work for `muzamildev123/Muzmesh-Creative`, including its 
 
 ## Muzmesh Creative: put every image and asset on GitHub
 
+**MANDATORY. No exceptions.** A task that creates or changes an image or design asset is NOT complete until the files are committed, pushed to GitHub and linked in your reply. Before saying it is done, confirm the files are on the remote (`git fetch`, then `git ls-tree -r origin/<branch> -- docs/assets`). Never hand over only a local path, a temporary-folder file, a chat attachment or an expiring generator URL. If the push fails, say the task is incomplete and why.
+
 Applies to every agent (Claude, Codex and others) in any MuzMesh Creative folder. The team reviews assets on GitHub, so a file that only exists in a temporary folder or on one machine does not count as delivered. GitHub is the place for images; Supabase holds records and handoffs, not image files.
 
 - **What counts:** every image or design asset made for MuzMesh: banners, social posts, carousels, avatars, OG images, mockups, logos, icons, PDFs. Committing and pushing these is pre-approved. Code changes still need to be asked for.
