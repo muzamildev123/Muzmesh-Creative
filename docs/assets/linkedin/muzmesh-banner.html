@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MuzMesh LinkedIn banner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  /* MuzMesh brand v2 (docs/brand/ai/BRAND.md). LinkedIn banner 1584x396, text starts 30% from the left. */
+  html,body { margin:0; padding:0; background:#000000; }
+  .b { position:relative; width:1584px; height:396px; overflow:hidden; background:#000000; color:#F4F4F1; font-family:'Inter Tight',sans-serif; }
+  .dots { position:absolute; inset:0; background-image:radial-gradient(rgba(244,244,241,.12) 1.4px, transparent 1.8px); background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%, transparent 30%); mask-image:linear-gradient(90deg,#000 0%, transparent 30%); }
+  /* copper light curtain: soft, irregular streaks rising from the bottom */
+  .curtain { position:absolute; inset:0; width:1584px; height:396px; }
+  .grain { position:absolute; inset:0; opacity:.05; mix-blend-mode:screen; }
+  .label { position:absolute; left:500px; top:64px; display:flex; align-items:center; gap:14px; font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:.06em; text-transform:uppercase; color:rgba(244,244,241,.74); white-space:nowrap; }
+  .label i { width:9px; height:9px; background:#F2580F; }
+  h1 { position:absolute; left:497px; top:112px; margin:0; font-weight:500; font-size:72px; line-height:1.04; letter-spacing:-.035em; white-space:nowrap; }
+  h1 .dim { color:#77777C; }
+  h1 .dot { color:#F2580F; }
+  .foot { position:absolute; left:500px; bottom:44px; font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:.06em; text-transform:uppercase; color:rgba(244,244,241,.74); white-space:nowrap; }
+  .mark { position:absolute; right:48px; bottom:46px; width:136px; }
+</style></head>
+<body>
+<div class="b">
+  <div class="dots"></div>
+  <svg class="curtain" viewBox="0 0 1584 396">
+    <defs>
+      <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CC3D08" stop-opacity=".95"/><stop offset=".45" stop-color="#CC3D08" stop-opacity=".35"/><stop offset="1" stop-color="#CC3D08" stop-opacity="0"/></linearGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16 8"/></filter>
+    </defs>
+    <g fill="url(#fade)" filter="url(#soft)">
+      <rect x="1096" y="250" width="22" height="180" opacity=".30"/>
+      <rect x="1170" y="170" width="46" height="260" opacity=".34"/>
+      <rect x="1244" y="215" width="18" height="215" opacity=".55"/>
+      <rect x="1292" y="80" width="58" height="350" opacity=".46"/>
+      <rect x="1372" y="150" width="26" height="280" opacity=".72"/>
+      <rect x="1420" y="30" width="70" height="400" opacity=".50"/>
+      <rect x="1514" y="120" width="20" height="310" opacity=".68"/>
+      <rect x="1552" y="60" width="60" height="370" opacity=".40"/>
+    </g>
+  </svg>
+  <svg class="grain" width="1584" height="396"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div class="label"><i></i>5-Day Launch Kit</div>
+  <h1><span class="dim">Your business online</span><br>in five days<span class="dot">.</span></h1>
+  <div class="foot">AI-assisted, built on brand</div>
+  <img class="mark" src="muzmesh-wordmark-light.svg" alt="muzmesh">
+</div>
+</body></html>
