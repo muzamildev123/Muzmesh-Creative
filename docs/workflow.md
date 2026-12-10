@@ -15,8 +15,8 @@ How work moves from idea to production so worktrees stay current, nothing is los
 
 | Thing | What it does | Where |
 |---|---|---|
-| Shared decisions sync | Copies `docs/current-decisions.md` from `origin/main` to `~/.muzmesh/` every 5 minutes. Every worktree reads it. | `automation/shared-context/` |
-| `sync.py --apply` | Merges `origin/main` into every Orca worktree that is clean, not a release branch, idle and conflict-free. Writes a badge on each worktree's sidebar comment and `~/.muzmesh/worktree-status.md`. | `automation/shared-context/sync.py` |
+| Worktree auto-sync | Orca automation, every 5 minutes. Copies `docs/current-decisions.md` from `origin/main` to `~/.muzmesh/`, which every worktree reads. Its runs show as skipped in Orca; that is expected. | `automation/shared-context/` |
+| `sync.py --apply` | Run by that automation. Merges `origin/main` into every Orca worktree that is clean, not a release branch, idle and conflict-free. Writes a badge on each worktree's sidebar comment and `~/.muzmesh/worktree-status.md`. | `automation/shared-context/sync.py` |
 | `orca.yaml` setup hook | On worktree creation: fetch, catch up with `origin/main` if clean, check the mandatory docs exist, refresh the shared decisions. | `scripts/orca/setup.sh` |
 | `orca.yaml` archive hook | On removal: lists uncommitted files and commits that are not in `origin/main` and not backed up. It warns; the app still removes the worktree, so read it. | `scripts/orca/archive.sh` |
 | Branch backup | Every 5 minutes, pushes each worktree branch to `refs/backup/<branch>`. These are not branches, so GitHub and Vercel ignore them. | `automation/backup/project-git-push.py` |
@@ -35,8 +35,8 @@ Orca asks each person to approve `orca.yaml` once on their machine.
 
 ## Weekly housekeeping (10 minutes)
 
-- `python3 ~/.muzmesh/sync.py --apply` then read `~/.muzmesh/worktree-status.md`. A worktree that stays dirty or behind for more than a week is either unfinished work to commit or stale work to remove.
-- `orca worktree ps` and remove worktrees whose PR has merged.
+- Read `~/.muzmesh/worktree-status.md`. A worktree that stays dirty or behind for more than a week is either unfinished work to commit or stale work to drop.
+- `orca worktree ps`: switch worktrees whose PR has merged to a fresh branch from `origin/main`. Keep the worktrees.
 - `git branch -r --merged origin/main` lists remote branches that are safe to delete.
 - Triage branches with commits that are not on `main`: open a PR, or delete if it was squash-merged or abandoned.
 
@@ -56,4 +56,4 @@ Every pushed branch can start a Vercel preview build, and too many builds hit th
 ## Known gaps
 
 - `main` is not protected by a GitHub rule and the repository is on a plan that may not support one. Until it is, merge only through reviewed PRs.
-- Existing Orca worktrees created before `orca.yaml` have not had the setup hook run. Run `python3 ~/.muzmesh/sync.py --apply` for them.
+- Auto-sync only runs while Orca is open, skips worktrees with uncommitted work, and does not cover `Muzmesh-staging-review`.

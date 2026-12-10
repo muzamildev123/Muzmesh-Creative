@@ -11,7 +11,7 @@ invisible in the others. This script:
    The badge is the first line of the comment; anything else in the comment is kept.
 3. With --apply, merges origin/main into worktrees that are safe to update (see SAFE below).
 
-Default runs (what the LaunchAgent does) never modify a worktree, branch or memory.
+Runs without --apply never modify a worktree, branch or memory. The scheduled Orca automation uses --apply.
 
 SAFE to merge with --apply: a branch (not detached), not release/*, no tracked or untracked
 changes, no merge conflict, and no Orca activity in the last 10 minutes. The `main` worktree is
