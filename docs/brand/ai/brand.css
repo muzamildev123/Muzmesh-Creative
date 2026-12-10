@@ -132,36 +132,6 @@
 .mm-dots { background-image: radial-gradient(rgba(244, 244, 241, .1) 1px, transparent 1.2px); background-size: 24px 24px; }
 [data-theme="paper"] .mm-dots, .mm-dots[data-theme="paper"] { background-image: radial-gradient(rgba(29, 29, 31, .12) 1px, transparent 1.2px); }
 
-/* ---------- Ember edge (design direction) ----------
-   A black shape whose top edge catches orange light. The inside stays black, text stays bone.
-   One lit moment per view; a row of icons or cards counts as one. */
-.mm-ember-stage { position: relative; overflow: hidden; isolation: isolate; background: var(--mm-bg); }
-.mm-ember-stage > * { position: relative; }
-/* section or hero: a broad curve cresting behind the content */
-.mm-ember-stage > .mm-ember-arc {
-  position: absolute; z-index: -1; left: -18%; right: -6%; top: 58%; height: 150%; border-radius: 50%; transform: rotate(-9deg); background: var(--mm-bg);
-  box-shadow: 0 -1.5px 0 0 var(--mm-c-signal-hot), 0 -5px 14px -2px rgba(242, 88, 15, .75), 0 -18px 46px -6px rgba(242, 88, 15, .42), 0 -50px 110px -20px rgba(242, 88, 15, .30);
-}
-/* section divider: only the crest shows */
-.mm-ember-divider { position: relative; overflow: hidden; height: 96px; background: var(--mm-bg); }
-.mm-ember-divider::before {
-  content: ""; position: absolute; left: -20%; right: -20%; top: 52px; height: 420px; border-radius: 50%; background: var(--mm-bg);
-  box-shadow: 0 -1px 0 0 var(--mm-c-signal-hot), 0 -4px 14px -3px rgba(242, 88, 15, .7), 0 -16px 40px -10px rgba(242, 88, 15, .38);
-}
-/* icon holder: a black disc lit from above; the icon itself stays bone */
-.mm-ember-icon {
-  display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--mm-bg); color: var(--mm-text);
-  box-shadow: inset 0 0 0 1px var(--mm-hair), 0 -1.5px 0 0 var(--mm-c-signal-hot), 0 -5px 12px -3px rgba(242, 88, 15, .65), 0 -12px 28px -10px rgba(242, 88, 15, .45);
-}
-.mm-ember-icon svg { width: 22px; height: 22px; }
-/* card: the light sits on a curve inside the top of the card */
-.mm-ember-card { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--mm-radius-lg); background: var(--mm-bg); padding: 96px 28px 28px; }
-.mm-ember-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--mm-hair); pointer-events: none; }
-.mm-ember-card::before {
-  content: ""; position: absolute; z-index: -1; left: -30%; right: -10%; top: 46px; height: 320px; border-radius: 50%; transform: rotate(-8deg); background: var(--mm-bg);
-  box-shadow: 0 -1px 0 0 var(--mm-c-signal-hot), 0 -4px 12px -3px rgba(242, 88, 15, .7), 0 -14px 34px -10px rgba(242, 88, 15, .4);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mm-live { animation: none; }
   .mm-btn, .mm-chip, .mm-input, .mm-select { transition: none; }

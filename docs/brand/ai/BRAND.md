@@ -233,7 +233,7 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
 - **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve. The curve has a fine bright edge with a restrained soft monochrome glow; the surrounding dark surface carries fine grain rather than a cloudy blur. Use the approved generated abstract background at `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png`; the artwork is a template asset, not client work or a result. Keep text and wordmark editable. The 700-weight display headline is an exception for this template. No connector line or overlapping bottom ribbons. This curve, edge glow and texture are approved for this template; do not assume wider use. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.
-- **Post Template 2, Ember edge variation** (approved 10 Dec 2026): the same layout, type, curve and grain, with the edge light and its glow in deep orange instead of monochrome. The card and the inside of the curve stay black; text stays bone, with the usual orange label square and full stop. Add `"variant": "ember"` to the `reveal` fields; it uses `.agents/skills/muzmesh-social-posts/visuals/reveal-background-ember.png`. Reference: `.agents/skills/muzmesh-social-posts/visuals/examples/reveal-ember.png`. The orange stays on the edge light, never filling the curve or the background. Monochrome remains the default for Post Template 2. The same lit edge is also a website design direction (see Ember edge direction below).
+- **Post Template 2, Ember edge variation** (approved 10 Dec 2026): the same layout, type, curve and grain, with the edge light and its glow in deep orange instead of monochrome. The card and the inside of the curve stay black; text stays bone, with the usual orange label square and full stop. Add `"variant": "ember"` to the `reveal` fields; it uses `.agents/skills/muzmesh-social-posts/visuals/reveal-background-ember.png`. Reference: `.agents/skills/muzmesh-social-posts/visuals/examples/reveal-ember.png`. The orange stays on the edge light, never filling the curve or the background. Monochrome remains the default for Post Template 2.
 - **Post Template 2 motion** (approved 10 Dec 2026): a 7-second silent video of the Ember edge post, 1080×1350. The label and brief rise in, the orange light travels once along the curve, the headline rises line by line, then the wordmark; it holds, then fades to black to loop. The orange full stop arrives with the last headline line and has no move of its own: no pop, bounce or travelling dot. The travelling light is approved for this video only; elsewhere the motion rules still apply. The first frame is black, so upload the static post as the thumbnail. Make it with `.agents/skills/muzmesh-social-posts/visuals/animate_reveal.py`. Reference: `.agents/skills/muzmesh-social-posts/visuals/examples/reveal-ember-motion.mp4`.
 - **Orange sign-off footer** (approved Dec 2026): the one place a large orange area is allowed, at the very end of a website. The page's dashed thread comes down, turns along the line under the giant wordmark and ends in a small orange dot. The wordmark rises from behind that line, then the dot floods the whole footer signal orange `#F2580F`, growing as a circle from the dot. On the orange, all text, lines and the wordmark are `#0E0E10` (use `muzmesh-wordmark.svg`, never the bone file); lines at 55% opacity. With reduced motion or no JavaScript the footer is simply orange. One per page, websites only: never on social posts, decks, documents or any other section. Reference: the v2 homepage footer (`web/src/components/v2/Footer.astro`).
 
@@ -250,23 +250,6 @@ These are the related elements in the approved Post Template 2, documented indiv
 - **Orange punctuation:** use a single small signal-orange full stop directly after the headline, on the same baseline. It is an accent rather than an additional detached square or decorative shape.
 
 Reference: `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png` and `.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png`. The first is the background, the second shows the complete layout; neither is evidence of client work.
-
-### Ember edge direction
-
-Approved as a design direction on 10 Dec 2026, so new website sections, icons and cards can share the look of the Ember edge post. The idea: **a black shape whose edge catches orange light.**
-
-- **Surface** stays pure black and text stays bone. The inside of a lit shape is black.
-- **Shape** is a curve: a broad arc, a crest or a disc. Light sits on the edge facing up, brightest at the line and fading outward.
-- **One lit moment per view.** A row of matching icons or cards counts as one. Everything around it stays quiet.
-- **Section or hero:** `<section class="mm-ember-stage"><div class="mm-ember-arc" aria-hidden="true"></div>…</section>`. Keep headlines and body text clear of the bright edge.
-- **Section divider:** `<div class="mm-ember-divider" aria-hidden="true"></div>`.
-- **Icons:** `<span class="mm-ember-icon">` around an icon from the brand set. The icon stays bone with its usual 1.6px stroke.
-- **Cards:** `<div class="mm-ember-card">`, for a short set of three or so, not every card on a page.
-- **New elements** follow the same recipe: black form, fine `#FF6A20` edge line, soft `#F2580F` glow outward.
-- **Never:** orange fills, glowing text, a glowing wordmark or button, or light on paper theme. The copper curtain joins the curve only in the Horizon blends below.
-- **Motion:** these website pieces are still. The travelling light is approved for the Post Template 2 video only.
-
-The classes live in `web/src/styles/brand/brand.css`; live examples are in the visual guideline.
 
 ### Horizon (extension of v2)
 
