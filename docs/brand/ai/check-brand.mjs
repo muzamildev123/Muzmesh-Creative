@@ -17,12 +17,44 @@ if (!files.length) { console.log('usage: node check-brand.mjs <file> [...]'); pr
 
 const expand = (h) => { h = h.slice(1).toUpperCase(); if (h.length === 3 || h.length === 4) h = [...h.slice(0, 3)].map((c) => c + c).join(''); return '#' + h.slice(0, 6); };
 const lineOf = (src, i) => src.slice(0, i).split('\n').length;
+// Preserve offsets and line numbers while excluding non-rendered source.
+const blank = (s) => s.replace(/[^\n]/g, ' ');
+// Only the guideline may mark narrowly bounded teaching examples (such as
+// deliberately wrong logos or client-coloured mockups). Other files never
+// inherit these exceptions. Preserve line numbers and reject broken markers.
+const guidelineFiles = new Set([
+  resolve(here, '../guideline.src.html'),
+  resolve(here, '../brand-guidelines.html'),
+  resolve(here, '../../../tools/internal-tools/public/brand-guideline/index.html'),
+]);
+function maskGuidelineExamples(src, file) {
+  if (!guidelineFiles.has(resolve(file))) return src;
+  const marker = /(?:<!--\s*brand-check:(start|end)(?:\s+[^>]*?)?\s*-->|\/\*\s*brand-check:(start|end)(?:\s+[^*]*?)?\s*\*\/)/g;
+  let start = null, count = 0, match;
+  while ((match = marker.exec(src))) {
+    const kind = match[1] || match[2];
+    if (kind === 'start') {
+      if (start !== null) throw new Error('Nested brand-check example in ' + file);
+      start = match.index;
+    } else {
+      if (start === null) throw new Error('Unmatched brand-check example end in ' + file);
+      const end = marker.lastIndex;
+      src = src.slice(0, start) + blank(src.slice(start, end)) + src.slice(end);
+      start = null; count++;
+    }
+  }
+  if (start !== null) throw new Error('Unclosed brand-check example in ' + file);
+  if (count) console.log(`${file}: ${count} explicitly marked teaching examples excluded`);
+  return src;
+}
 let problems = 0;
 
 // ---------- drop-downs ----------
 const EDGE = 12, GAP = 8;
 const noUrls = (s) => s.replace(/url\((?:"[^"]*"|'[^']*'|[^)]*)\)/g, (m) => 'url()' + m.slice(5).replace(/[^\n]/g, ' ')).replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
-const rulesOf = (src) => [...noUrls(src).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].split(/[;>]\s*\n/).pop().trim(), body: m[2], at: m.index + m[1].length }));
+// The lookbehind starts a match only at the start of a selector; without it,
+// long brace-free runs (embedded images) make this quadratic.
+const rulesOf = (src) => [...noUrls(src).matchAll(/(?<![^{}])([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].split(/[;>]\s*\n/).pop().trim(), body: m[2], at: m.index + m[1].length }));
 const subjects = (sel) => sel.split(/,(?![^(]*\))/).map((p) => p.trim().split(/[\s>+~]+(?![^(]*\))/).pop());
 const classesIn = (s) => [...s.replace(/:not\([^)]*\)/g, '').matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
 // which drop-downs turn the browser's arrow off: every one ("select {}"), or only certain classes. Shared across all files passed in.
@@ -64,9 +96,10 @@ function checkDropdowns(src, out) {
 }
 
 for (const f of files) {
-  let src = readFileSync(f, 'utf8');
+  let src = maskGuidelineExamples(readFileSync(f, 'utf8'), f);
   // ignore embedded images and fonts
-  src = src.replace(/data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]+/g, (m) => ' '.repeat(m.length));
+  src = src.replace(/data:[a-z/+.-]+;base64,[A-Za-z0-9+/=]+/g, blank)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, blank);
   const out = [];
   for (const m of src.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
     if (![4, 5, 7, 9].includes(m[0].length)) continue;
@@ -106,14 +139,19 @@ for (const f of files) {
   for (const m of src.matchAll(/(?:\{|style=")([^{}"]*)/g)) {
     if (/font-family\s*:\s*(?:var\(--mm-font-mono\)|"?JetBrains Mono)/i.test(m[1]) && /letter-spacing\s*:\s*-/.test(m[1])) out.push([lineOf(src, m.index), 'mono text tracked negative: mono is 0 or positive']);
   }
-  for (const m of src.matchAll(/background(?:-color)?\s*:\s*(#F2580F|#FF6A20|var\(--mm-(?:c-signal|accent)\))[^}]*?color\s*:\s*(#fff\b|#ffffff|white)/gi)) out.push([lineOf(src, m.index), 'white text on orange: use #0E0E10']);
-  const text = src.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ');
+  for (const m of src.matchAll(/background(?:-color)?\s*:\s*(#F2580F|#FF6A20|var\(--mm-(?:c-signal|accent)\))[^}"<]*?\bcolor\s*:\s*(#ffffff\b|#fff\b|white\b)/gi)) out.push([lineOf(src, m.index), 'white text on orange: use #0E0E10']);
+  const text = src.replace(/<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/gi, blank);
   for (const m of text.matchAll(/\p{Extended_Pictographic}/gu)) out.push([lineOf(text, m.index), `emoji "${m[0]}"`]);
   const lower = text.toLowerCase();
   for (const w of allow.bannedWords) { let i = -1; while ((i = lower.indexOf(w, i + 1)) !== -1) out.push([lineOf(text, i), `banned phrase "${w}"`]); }
   checkDropdowns(src, out);
-  const pri = (src.match(/class="[^"]*\bis-primary/g) || []).length;
-  if (pri > 3) out.push([0, `${pri} primary buttons: keep one per view`]);
+  // Several sections can legitimately have their own CTA. Count within each
+  // section, excluding code samples; keep the old fallback for fragments.
+  const markup = src.replace(/<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>/gi, blank);
+  const sections = [...markup.matchAll(/<section\b[^>]*>[\s\S]*?<\/section\s*>/gi)];
+  const scopes = sections.length ? sections.map((m) => m[0]) : [markup];
+  const pri = Math.max(0, ...scopes.map((scope) => (scope.match(/<[^>]+class="[^"]*\bis-primary\b/g) || []).length));
+  if (pri > 3) out.push([0, `${pri} primary buttons in one section: keep one per view`]);
 
   out.sort((a, b) => a[0] - b[0]);
   if (out.length) { console.log(`\n${f}`); for (const [l, msg] of out) console.log(`  ${l ? 'line ' + l : 'file'}: ${msg}`); problems += out.length; }

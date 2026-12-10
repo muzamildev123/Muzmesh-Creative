@@ -35,6 +35,6 @@ It exits with an error and a list of lines to fix if anything is off-brand. The 
 ## Good prompts
 
 - “Using BRAND.md and starter.html, build a pricing page with three tiers. One primary button.”
-- “Write a 6-slide LinkedIn carousel on why AI startups look the same. Follow the carousel recipe in BRAND.md. Give me the copy per slide and the HTML for each 1080×1350 slide.”
+- “Write a 6-slide LinkedIn carousel on why so many websites look the same. Follow the carousel recipe in BRAND.md. Give me the copy per slide and the HTML for each 1080×1350 slide.”
 - “Turn this text into a one-page proposal in the Paper theme.”
 - “Check this page against BRAND.md and list every rule it breaks.”
