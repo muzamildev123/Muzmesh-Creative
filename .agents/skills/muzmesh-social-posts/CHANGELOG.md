@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-10 · Claude Code · v1.10: added `animate_reveal.py`, the approved 7 s video of the Ember edge post, with a quiet full stop · The user rejected a popping dot and chose the version where it arrives with the last line.
 - 2026-12-10 · Claude Code · v1.9: `reveal` takes `"variant": "ember"` (deep orange edge light on black) · The user approved the Ember edge variation of Post Template 2.
 - 2026-12-09 · Codex · v1.8: added Post Template 2 (`reveal`), a dark grain-textured curve with an upper brief and large headline, following the user's selected design.
 - 2026-12-09 · Codex · v1.8: revised `reveal` after user feedback: heavier headline, dark interior and a fine-grain highlight following the curve.
