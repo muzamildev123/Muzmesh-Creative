@@ -8,7 +8,7 @@ Brand version v2 · Nov 2026. Every colour, size and font below is generated fro
 
 ## 1. The idea in one paragraph
 
-MuzMesh is the design partner for AI startups: brand, landing page and launch kit, AI-assisted, built on brand, ready in five days. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
+MuzMesh launches businesses online in five days. The 5-Day Launch Kit: logo, brand, website, the words and your first posts. AI-assisted, built on brand. It is for all businesses: local businesses, startups and B2B tech. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
 
 Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 
@@ -19,7 +19,7 @@ Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 3. There is exactly one accent colour: signal orange `#F2580F`. Use it for the one primary button per view, the small square before a label, a live dot, a focus ring or a single full stop. Never as a large background (the one approved exception is the orange sign-off footer in section 7), never on body text, never as a gradient on text.
 4. Text and icons on an orange fill are always `#0E0E10` (dark), never white.
 5. One typeface for all text: **Inter Tight** (400, 500, 600, 700). **JetBrains Mono** (400, 500) only for UPPERCASE labels, data, numbers in tables and timestamps. No other fonts.
-6. Headlines are two-tone: the setup in a dim grey, the payoff in full bone. Example: Every AI startup looks the same. Yours won’t.
+6. Headlines are two-tone: the setup in a dim grey, the payoff in full bone. Example: Your business online in 5 days.
 7. Every section starts with a mono UPPERCASE label with a 5px orange square before it.
 8. Square = label or list item. Circle = something live (a status dot).
 9. No emoji, no sparkle or “AI” symbols, no stock 3D, no robots or glowing brains. Generated images follow the prompt library in section 8 and are never presented as real people or real work.
@@ -37,7 +37,7 @@ Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 | graphite | `#2C2C35` | Solid border on black, when a hairline needs to be opaque. |
 | bone | `#F4F4F1` | Text and white buttons on black. Warm off-white, never pure #fff for text. |
 | stone | `#BDBDB8` | Display-only grey for the giant footer wordmark and similar art. Not for text under 32px. |
-| ash | `#77777C` | Dimmed first line of a two-tone headline ("Every AI startup looks the same."). |
+| ash | `#77777C` | Dimmed first line of a two-tone headline ("Your business online"). |
 | paper | `#F3F0E8` | Page background in the Paper theme; the launch pass ticket. |
 | paper-2 | `#E8E4D9` | Header strip on paper, pressed paper. |
 | paper-card | `#FBFAF6` | Card on paper. |
@@ -275,10 +275,10 @@ text, letters, logos, watermarks, readable screens or UI, robots, glowing brains
 
 Ready prompts:
 
-**Founder at work** (4:5, Hero and social posts about the founder’s problem)
+**Owner at work** (4:5, Hero and social posts about the owner’s problem)
 
 ```
-A startup founder in their late twenties working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room. Documentary photograph, honest and unstaged. Natural window light with a warm desk lamp, muted colour (about 70% saturation), soft contrast, shadows that fall to near-black, shallow depth of field, 35mm lens, fine film grain. Real, slightly lived-in workspace. Leave calm dark space on one side for a headline. Aspect ratio 4:5. Avoid: text, letters, logos, watermarks, readable screens or UI, robots, glowing brains, circuit boards, holograms, neon, purple or blue gradients, 3D renders, lens flare, posed stock smiles, handshakes, extra fingers.
+A small business owner working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room. Documentary photograph, honest and unstaged. Natural window light with a warm desk lamp, muted colour (about 70% saturation), soft contrast, shadows that fall to near-black, shallow depth of field, 35mm lens, fine film grain. Real, slightly lived-in workspace. Leave calm dark space on one side for a headline. Aspect ratio 4:5. Avoid: text, letters, logos, watermarks, readable screens or UI, robots, glowing brains, circuit boards, holograms, neon, purple or blue gradients, 3D renders, lens flare, posed stock smiles, handshakes, extra fingers.
 ```
 
 **Hands sketching** (3:2, Process posts and sections about how we work)
@@ -350,13 +350,16 @@ We write like a founder talking to a founder: short sentences, real numbers, no 
 
 - **Headlines:** setup, then payoff. “One price. No surprises.”
 - **Numbers:** exact and true. “$500 to set up, $200 a month.” “Live in five business days.” Never invent stats, testimonials, client names or “10x”.
+- **The offer:** the “5-Day Launch Kit” (short: “Launch Kit”). Never “AI Starter Kit” or “Starter”. $500 to set up, a founding price for the first 10 launches, then $200 a month. 6 launches a month. We write the copy.
+- **Guarantees:** live in 5 days or the first month is free; love it or we redesign, then refund the setup; cancel any time (30 days’ notice) and keep everything.
+- **Proof:** made-up examples are labelled as examples. Never show an invented client, quote or case study as real.
 - **Words we use:** launch, kit, pass, founder, live, yours.
 - **Words we never use:** revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect, and emoji.
 - **The studio line:** “AI-assisted, built on brand”, word for word. Never claim “designed by people”, “made by people”, “human-led” or “handcrafted”.
 - **Names:** MuzMesh in text, muzmesh (lowercase) in the logo, MuzMesh Creative for the legal name. “Five days” in copy, “5 days” in labels.
 
 Write: “A designer draws your logo, sets your brand and designs your page in Figma.”
-Not: “Unlock your startup’s full potential with our AI-powered branding ✨”
+Not: “Unlock your business’s full potential with our AI-powered branding ✨”
 
 ## 10. Logo
 
