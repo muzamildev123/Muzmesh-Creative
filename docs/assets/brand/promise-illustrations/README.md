@@ -1,3 +1,3 @@
 # Promise illustrations
 
-Approved reference artwork for the clock, heart and open lock in the three promise cards. The PNG files are crops of the selected section reference in `reference-section.png`; the `@2x` files retain the reference crop's native pixels, and the 1x files are half-size derivatives. They are raster artwork, not editable vector masters. Preserve their black backgrounds and soft glow. Scope and usage are documented in the brand guideline.
+Reference examples of the MuzMesh illustrative style: a clock, heart and open lock from the promise cards. The style can be applied to other relevant subjects as described in the brand guideline. The PNG files are crops of the selected section reference in `reference-section.png`; the `@2x` files retain the reference crop's native pixels, and the 1x files are half-size derivatives. They are raster artwork, not editable vector masters. Preserve their black backgrounds and soft glow.
