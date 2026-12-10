@@ -162,8 +162,7 @@ function brandIssues(p) {
   for (const w of BANNED) if (new RegExp('(^|[^a-z])' + w.replace(/[-]/g, '\\-')).test(low)) out.push(`“${w === 'leverag' ? 'leverage' : w}” is on the never-use list.`);
   for (const w of WRONG_HUMAN) if (low.includes(w)) out.push(`Write “AI-assisted, built on brand”, not “${w}”.`);
   if (/\p{Extended_Pictographic}/u.test(all)) out.push('Remove the emoji.');
-  const kit = all.match(/ai starter (kit|pack)/gi) || [];
-  if (kit.some(x => x !== 'AI Starter Kit')) out.push('Write the offer as “AI Starter Kit”.');
+  if (/ai starter (kit|pack)/i.test(all)) out.push('“AI Starter Kit” is retired. Write “5-Day Launch Kit”.');
   const tags = (String(p.caption || '').match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).length;
   if (tags > 3) out.push(`${tags} hashtags. Use three at most.`);
   if (/\[[^\]]+\]/.test(all)) out.push('Fill in or remove the [bracketed] parts before posting.');
@@ -935,13 +934,13 @@ function redrawAll() { if (S.ed && S.ed.step === 'edit') schedulePreview(); if (
 
 /* ---------- writing with Claude ---------- */
 const BRAND_BRIEF = `ABOUT MUZMESH
-MuzMesh Creative is a three-person design studio (Muzamil, Usama and Malik). It makes the AI Starter Kit for AI startups: a landing page that does not look AI-generated, social media, AEO (getting cited by ChatGPT, Perplexity and Google AI answers), tracking, and a CRM that replies to every lead. Price: $500 to set up, then $200 a month to keep it running. Every page is designed in Figma first. The studio line is "AI-assisted, built on brand", word for word.
-Audience: founders of AI startups, from pre-launch to seed, 1 to 15 people, usually technical, with no designer or marketer.
+MuzMesh Creative is a three-person design studio (Muzamil, Usama and Malik). It makes the 5-Day Launch Kit for any business: logo, brand, a website the client can edit, the words (we write them) and first social posts. Price: $500 to set up, then $200 a month. $500 is a founding price for the first 10 launches. We take 6 launches a month. Guarantees: live in 5 days or the first month is free; love it or we redesign, then refund the setup; cancel any time and keep everything. The studio line is "AI-assisted, built on brand", word for word.
+Audience: owners and founders of all kinds of businesses, including startups, local businesses and B2B tech, who have no time or no designer to get online.
 
 VOICE
-- Founder to founder. Short, plain, specific sentences. Concrete nouns. Quietly confident, never hype.
+- Owner to owner. Short, plain, specific sentences. Concrete nouns. Quietly confident, never hype.
 - Never use these words: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect, get started, learn more, click here. No emoji. No exclamation marks.
-- Write "AI Starter Kit" with those capitals. Never write "designed by people", "built by humans", "made by people" or "handcrafted".
+- Write "5-Day Launch Kit" with those capitals, or "Launch Kit". Never "AI Starter Kit" or "Starter". Never write "designed by people", "built by humans", "made by people" or "handcrafted".
 - Sentence case. Curly quotes and apostrophes (’ “ ”).
 
 TRUTH
@@ -951,7 +950,7 @@ TRUTH
 
 NO CASE STUDIES
 - Never mention past clients, past projects, case studies, portfolio work, testimonials or client results, and never ask the team to supply one.
-- When an example helps, make it clearly hypothetical ("a typical AI startup page", "say your hero reads…").
+- When an example helps, make it clearly hypothetical ("a typical bakery homepage", "say your hero reads…").
 - Credibility comes from being useful and specific, not from proof of past work.`;
 
 const CAPTION_CRAFT = `CAPTION CRAFT
@@ -963,8 +962,8 @@ const CAPTION_CRAFT = `CAPTION CRAFT
 - X posts: under 270 characters in total, no hashtags.`;
 
 const GOAL_RULES = `GOALS
-- reach: made to be shared, saved and commented on. A sharp insight, a useful list or a clear opinion for AI-startup founders. No selling and no price. End with one specific question that invites comments.
-- orders: made to bring enquiries. Name one specific problem an AI-startup founder has right now, show what good looks like, and end with one soft call to action, such as “Reply ‘kit’ and we’ll send you what’s included” or “The AI Starter Kit is at muzmeshcreative.com”. The price ($500 to set up, $200 a month) may appear in orders posts only.`;
+- reach: made to be shared, saved and commented on. A sharp insight, a useful list or a clear opinion for business owners and founders. No selling and no price. End with one specific question that invites comments.
+- orders: made to bring enquiries. Name one specific problem a business owner has right now, show what good looks like, and end with one soft call to action, such as “Reply ‘kit’ and we’ll send you what’s included” or “The 5-Day Launch Kit is at muzmeshcreative.com”. The price ($500 to set up, $200 a month) may appear in orders posts only.`;
 
 function templateSpec() {
   return `TEMPLATES (each image post is drawn from its fields; keep image text short)
