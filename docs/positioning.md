@@ -14,7 +14,7 @@ This is the single source of truth for what we sell, how we say it, and how the 
 
 ## 1. The one-line positioning
 
-> **MuzMesh Creative launches businesses online in five days. The 5-Day Launch Kit: logo, brand, website, the words and your first posts, designed by people. Live in 5 business days or your first month is free. $500 to set up, $200 a month, cancel any time.**
+> **MuzMesh Creative launches businesses online in five days. The 5-Day Launch Kit: logo, brand, website, the words and your first posts. AI-assisted, built on brand. Live in 5 business days or your first month is free. $500 to set up, $200 a month, cancel any time.**
 
 *(v0.2 line, kept for reference: "MuzMesh Creative makes the AI Starter Kit: everything an AI startup needs to launch online.")*
 
@@ -24,7 +24,7 @@ What a visitor should understand in five seconds:
 
 1. We launch your business online: logo, brand, website, the words and your first posts.
 2. It's live in 5 business days, or the first month is free.
-3. It's designed by people, and you only spend one call on it. We do the writing.
+3. It's AI-assisted and built on your brand, and you only spend one call on it. We do the writing.
 4. The price is published: $500 once (founding price), then $200 a month, cancel any time.
 
 ### What we are not
@@ -90,9 +90,9 @@ After the 10th launch the setup price goes up `[CONFIRM: new price, set from the
 
 | Item | What exactly |
 |---|---|
-| **Logo** | A wordmark or simple mark, designed by people. Two directions, pick one. |
+| **Logo** | A wordmark or simple mark. Two directions, pick one. |
 | **Brand guidelines** | Colours, type, logo use, on one page. |
-| **Website you can edit** | Up to `[CONFIRM: 7]` sections, designed by people, on a CMS they edit themselves. |
+| **Website you can edit** | Up to `[CONFIRM: 7]` sections, built on their brand, on a CMS they edit themselves. |
 | **The words** | **We write the website copy and the posts** from the kickoff call. The client approves; they do not write. |
 | **Found on Google** | Search basics, sitemap, Search Console. Google Business Profile for local businesses. |
 | **Analytics and CRM** | Analytics with events on the main buttons; form to CRM on the client's account; instant lead alert to their phone or email. |
@@ -206,7 +206,7 @@ Draft copy, ready for Figma. Everything marked `[PLACEHOLDER]` must be replaced 
 
 - **Found by AI.** Show up when people ask ChatGPT and Perplexity about your category.
 - **Built for AI.** Your content is structured so chatbots and agents can use it later.
-- **Not made by AI.** Designed by people, so it doesn't look like every other AI startup.
+- **AI-assisted, built on brand.** Everything follows your brand, so it doesn't look like every other AI startup.
 
 ### Problem
 

@@ -251,7 +251,7 @@ export function Hub({ demo }: { demo: boolean }) {
         </section>
       </main>
       <footer className="hub-footer">
-        <span>MuzMesh Creative · designed by people</span>
+        <span>MuzMesh Creative · AI-assisted, built on brand</span>
         <div className="hub-footer-links">
           <a href="#log">Chat log</a>
           <span className="mm-micro">Brand v2</span>
