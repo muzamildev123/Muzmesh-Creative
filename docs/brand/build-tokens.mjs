@@ -19,7 +19,7 @@ const core = {
   graphite:     ['#2C2C35', 'Solid border on black, when a hairline needs to be opaque.'],
   bone:         ['#F4F4F1', 'Text and white buttons on black. Warm off-white, never pure #fff for text.'],
   stone:        ['#BDBDB8', 'Display-only grey for the giant footer wordmark and similar art. Not for text under 32px.'],
-  ash:          ['#77777C', 'Dimmed first line of a two-tone headline ("Every AI startup looks the same.").'],
+  ash:          ['#77777C', 'Dimmed first line of a two-tone headline ("Your business online").'],
   paper:        ['#F3F0E8', 'Page background in the Paper theme; the launch pass ticket.'],
   'paper-2':    ['#E8E4D9', 'Header strip on paper, pressed paper.'],
   'paper-card': ['#FBFAF6', 'Card on paper.'],
@@ -325,7 +325,7 @@ const contrastRows = pairs.map(([name, fg, bg, t, use]) => {
 }).join('');
 
 const samples = {
-  display: '<span class="mm-dim">You have the idea.</span> Build it in seconds.',
+  display: '<span class="mm-dim">Your business online</span> in 5 days.',
   h2: '<span class="mm-dim">One price.</span> No surprises.',
   h3: 'A website is one page of your launch.',
   h4: 'Five days, one kit.',
@@ -337,7 +337,7 @@ const samples = {
   ui: 'How it works · Pricing · FAQ',
   small: 'Starts the month after launch.',
   data: 'muzmesh.com/launch · 09:42:07 · build 1.4.2',
-  label: 'Every AI founder starts here.',
+  label: '5-Day Launch Kit',
   micro: 'Flight time · 5 business days',
   wordmark: 'muzmesh',
 };
@@ -379,7 +379,7 @@ const imagery = {
     'Never generate our logo, a client’s logo or UI. Add type and screens afterwards in the layout.',
   ],
   prompts: [
-    { id: 'founder', title: 'Founder at work', ar: '4:5', use: 'Hero and social posts about the founder’s problem', img: 'IMG_PEOPLE_MONO', subject: 'A startup founder in their late twenties working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room' },
+    { id: 'founder', title: 'Owner at work', ar: '4:5', use: 'Hero and social posts about the owner’s problem', img: 'IMG_PEOPLE_MONO', subject: 'A small business owner working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room' },
     { id: 'hands', title: 'Hands sketching', ar: '3:2', use: 'Process posts and sections about how we work', img: 'IMG_HANDS_MONO', subject: 'Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above' },
     { id: 'desk', title: 'Desk detail', ar: '1:1', use: 'Backgrounds for quotes, carousel covers, blog headers', img: 'IMG_DESK_MONO', subject: 'Top-down view of a dark wooden desk with an open notebook of website wireframe sketches, a pencil, a phone lying face down and a printed colour card with one small orange square, generous empty space around the objects' },
     { id: 'review', title: 'Design review', ar: '16:9', use: 'About page, case-study openers (as mood, not proof)', subject: 'Two people seen from behind reviewing printed pages of a website design pinned to a dark studio wall, one pointing at a detail, warm evening light from a side window' },
