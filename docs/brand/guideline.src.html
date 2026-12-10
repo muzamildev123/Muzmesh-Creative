@@ -20,6 +20,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .g-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--mm-bg); border-bottom: 1px solid var(--mm-hair); }
 .g-nav .g-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--mm-nav-h); }
 .g-nav img { height: 19px; width: auto; display: block; }
+@media (max-width: 420px) {
+  .g-nav .is-quiet { white-space: normal; text-align: right; }
+  #icons code { overflow-wrap: anywhere; }
+}
 .g-in { max-width: var(--mm-frame); margin: 0 auto; }
 .g-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; max-width: 1340px; margin: 0 auto; }
 .g-toc { position: sticky; top: calc(var(--mm-nav-h) + 32px); align-self: start; padding-top: 48px; display: grid; gap: 2px; }
@@ -119,7 +123,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-demo { padding: 36px 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; align-content: center; background: var(--mm-bg); }
 .g-demo.col { flex-direction: column; align-items: stretch; }
 .g-dots { background-color: var(--mm-bg); }
-.g-bar { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 24px; border-radius: 999px; background: rgba(6, 6, 7, .86); box-shadow: inset 0 0 0 1px rgba(244, 244, 241, .2), 0 30px 90px -20px rgba(0, 0, 0, .9); width: min(620px, 100%); }
+.g-bar { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 24px; border-radius: 999px; background: rgba(14, 14, 16, .86); box-shadow: inset 0 0 0 1px rgba(244, 244, 241, .2), 0 30px 90px -20px rgba(0, 0, 0, .9); width: min(620px, 100%); }
 .g-bar span { flex: 1; min-width: 0; font-size: 16px; color: var(--mm-text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em;}
 .g-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: min(340px, 100%); }
 .g-log li { display: grid; grid-template-columns: 14px 1fr; gap: 3px 12px; align-items: baseline; font-size: 15px; color: rgba(244, 244, 241, .82); }
@@ -272,7 +276,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-story .ttl { position: relative; margin: 0; font-size: 11cqi; font-weight: 500; line-height: 1.02; letter-spacing: -.02em; }
 .g-story .ttl span { color: rgba(244, 244, 241, .5); display: block; }
 .g-story .mm-label { font-size: 5cqi; position: relative; }
-.g-story .zone { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, rgba(255, 122, 89, .16) 0 4px, transparent 4px 9px); border-color: rgba(255, 122, 89, .55); border-style: dashed; border-width: 0; font-family: var(--mm-font-mono); font-size: 4.2cqi; letter-spacing: .06em; text-transform: uppercase; color: #ff9a80; display: flex; align-items: center; justify-content: center; }
+.g-story .zone { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, rgba(255, 122, 89, .16) 0 4px, transparent 4px 9px); border-color: rgba(255, 122, 89, .55); border-style: dashed; border-width: 0; font-family: var(--mm-font-mono); font-size: 4.2cqi; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-danger); display: flex; align-items: center; justify-content: center; }
 .g-story .zone.t { top: 0; height: 14%; border-bottom-width: 1px; }
 .g-story .zone.b { bottom: 0; height: 20%; border-top-width: 1px; }
 .g-story .stk { position: relative; align-self: start; display: inline-flex; align-items: center; gap: 2cqi; height: 12cqi; padding: 0 5cqi; border-radius: 999px; background: var(--mm-c-bone); color: #0e0e10; font-size: 5.4cqi; font-weight: 600; }
@@ -639,7 +643,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <header>
         <span class="mm-label">01 · The idea</span>
         <h2 class="mm-h2"><span class="mm-dim">Look launched,</span> not generated.</h2>
-        <p class="mm-lead">MuzMesh is the design partner for AI startups. Brand, landing page and launch kit, designed by people, ready in five days. Our own brand has to prove the point: if it looks like a prompt, nobody believes the pitch.</p>
+        <p class="mm-lead">MuzMesh is the design partner for AI startups. Brand, landing page and launch kit, AI-assisted, built on brand, ready in five days. Our own brand has to prove the point: if it looks like a prompt, nobody believes the pitch.</p>
       </header>
       <div class="g-cols">
         <div class="g-card"><span class="mm-label">One accent</span><b>Black, bone and one orange.</b><p>Orange is a signal, not a mood. It marks the one thing to press, the bullet on a label, a live dot. Everything else is black and off-white.</p></div>
@@ -702,7 +706,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <p class="mm-lead">Two themes share one orange. <b>Launch</b> is the default for the website, social and decks. <b>Paper</b> is for proposals, invoices, legal pages, long reads and anything printed.</p>
       </header>
       <div class="g-ratio" role="img" aria-label="Proportion: about 88% black, 9% bone, 3% orange">
-        <div style="flex:88;background:#000;color:#a1a1aa">black 88%</div>
+        <div style="flex:88;background:#000;color:var(--mm-text-muted)">black 88%</div>
         <div style="flex:9;background:#f4f4f1;color:#1d1d1f">bone</div>
         <div style="flex:3;background:#f2580f;color:#0e0e10">3%</div>
       </div>
@@ -1077,7 +1081,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-card"><span class="mm-label is-quiet">Headlines</span><b>Setup, then payoff.</b><p>“A website is one page of your launch. <span style="color:var(--mm-text)">We design the rest.</span>” “One price. <span style="color:var(--mm-text)">No surprises.</span>”</p></div>
         <div class="g-card"><span class="mm-label is-quiet">Buttons</span><b>Say what happens.</b><p>“Plan my launch”, “See what’s included”, “Build my idea”. First person on the main CTA. Never “Get started” or “Learn more”.</p></div>
         <div class="g-card"><span class="mm-label is-quiet">Numbers</span><b>Exact and true.</b><p>“$500 to set up, $200 a month.” “Live in five business days.” No invented stats, testimonials, client logos or “10x”.</p></div>
-        <div class="g-card"><span class="mm-label is-quiet">Words we use</span><b>launch · kit · pass · founder · live · yours</b><p>The human line is always “designed by people”. Words we avoid: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, and emoji.</p></div>
+        <div class="g-card"><span class="mm-label is-quiet">Words we use</span><b>launch · kit · pass · founder · live · yours</b><p>The studio line is always “AI-assisted, built on brand”. Words we avoid: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, and emoji.</p></div>
       </div>
       <div class="g-dd">
         <div class="g-do"><h4>Write</h4><ul>
@@ -1126,6 +1130,16 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <h2 class="mm-h2"><span class="mm-dim">Same voice,</span> every feed.</h2>
         <p class="mm-lead">Profiles, feed posts, carousels, stories and captions for LinkedIn, Instagram, X and Fiverr. Every template uses the type, colours and labels above, so a post looks like the homepage at a glance.</p>
       </header>
+
+      <h3>Post Template 2 · Reveal</h3>
+      <div class="g-social-row">
+        <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;max-width:400px;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
+        <div class="g-do"><h4>Use this layout</h4><ul>
+          <li>Black background, a small orange-square label, brief and bone headline with an orange full stop.</li>
+          <li>One dark sweeping curve with fine grain. Use the approved generated background; keep the text and wordmark editable.</li>
+          <li>The 700-weight headline is approved for this template. Leave out connector lines and overlapping bottom ribbons.</li>
+        </ul></div>
+      </div>
 
       <h3>Profiles</h3>
       <div class="g-social-row">
@@ -1318,7 +1332,7 @@ landing.html
         <div><span class="g-tag">Follow-up</span><span><b>Point home.css at the tokens.</b> Once the homepage PR is merged, its local <code>--y</code>, <code>--fg</code> and <code>--raise</code> variables can read from tokens.css. Values already match, apart from the hover and faint fixes above.</span></div>
         <div><span class="g-tag open">Open</span><span><b>Our own photos.</b> The example photos are stock (credited). Shoot a few real work sessions to replace them.</span></div>
         <div><span class="g-tag open">Open</span><span><b>Custom logo.</b> The outlined wordmark and “m.” avatar are the working logo. Commission a drawn mark later, or keep this one.</span></div>
-        <div><span class="g-tag fix">Decided</span><span><b>“Designed by people”.</b> This is the one human line, word for word, on the site, in social posts and in proposals. Not “made by people” or “human-led, AI-assisted”. The live site already uses it everywhere.</span></div>
+        <div><span class="g-tag fix">Decided</span><span><b>“AI-assisted, built on brand”.</b> This is the one studio line, word for word, on the site, in social posts and in proposals. It replaces “designed by people” (decided 9 December 2026).</span></div>
       </div>
     </section>
 

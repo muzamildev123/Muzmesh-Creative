@@ -2,7 +2,7 @@
 // Run `node docs/brand/build-tokens.mjs` after changing anything here. It writes:
 //   docs/brand/muzmesh-tokens.json   (W3C design-tokens format, for Figma / Tokens Studio / other tools)
 //   docs/brand/tokens.css            (CSS custom properties, both themes)
-//   web/src/styles/tokens.css        (the same file, imported by the Astro site)
+//   web/src/styles/brand/tokens.css        (the same file, imported by the Astro site)
 //   docs/brand/tailwind-theme.css    (Tailwind v4 @theme block that points at the CSS variables)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -245,12 +245,12 @@ ${Object.keys(radius).map((k) => `  --radius-mm-${k}: var(--mm-radius-${k});`).j
 const out = (p, s) => { const f = resolve(root, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); console.log('wrote', p); };
 out('docs/brand/muzmesh-tokens.json', JSON.stringify(json, null, 2) + '\n');
 out('docs/brand/tokens.css', css);
-out('web/src/styles/tokens.css', css);
+out('web/src/styles/brand/tokens.css', css);
 out('docs/brand/tailwind-theme.css', tw);
 
 // brand.css lives with the site; keep a copy next to the guideline so docs/brand/ is self-contained.
 
-out('docs/brand/brand.css', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'));
+out('docs/brand/brand.css', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'));
 
 
 // icon files: one SVG per icon, plus an Astro component for the site
@@ -331,7 +331,7 @@ const samples = {
   h4: 'Five days, one kit.',
   stat: '$500',
   lead: 'No tiers to compare and no “contact us”. Everything in the kit comes with the setup.',
-  'body-lg': 'Is it really designed by people?',
+  'body-lg': 'Do you use AI to build it?',
   body: 'A designer draws your logo, sets your brand and designs your page in Figma.',
   button: 'Plan my launch',
   ui: 'How it works · Pricing · FAQ',
@@ -380,7 +380,7 @@ const imagery = {
   ],
   prompts: [
     { id: 'founder', title: 'Founder at work', ar: '4:5', use: 'Hero and social posts about the founder’s problem', img: 'IMG_PEOPLE_MONO', subject: 'A startup founder in their late twenties working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room' },
-    { id: 'hands', title: 'Hands sketching', ar: '3:2', use: 'Process posts, “designed by people” sections', img: 'IMG_HANDS_MONO', subject: 'Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above' },
+    { id: 'hands', title: 'Hands sketching', ar: '3:2', use: 'Process posts and sections about how we work', img: 'IMG_HANDS_MONO', subject: 'Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above' },
     { id: 'desk', title: 'Desk detail', ar: '1:1', use: 'Backgrounds for quotes, carousel covers, blog headers', img: 'IMG_DESK_MONO', subject: 'Top-down view of a dark wooden desk with an open notebook of website wireframe sketches, a pencil, a phone lying face down and a printed colour card with one small orange square, generous empty space around the objects' },
     { id: 'review', title: 'Design review', ar: '16:9', use: 'About page, case-study openers (as mood, not proof)', subject: 'Two people seen from behind reviewing printed pages of a website design pinned to a dark studio wall, one pointing at a detail, warm evening light from a side window' },
     { id: 'launch', title: 'Launch moment', ar: '4:5', use: 'Launch announcements, “now live” posts', subject: 'A hand holding a phone at night, the screen glowing a soft blank warm white with nothing readable on it, blurred city lights far behind, the phone held low as if just about to share something' },
@@ -443,10 +443,10 @@ out('docs/brand/ai/BRAND.md', brandMd);
 out('docs/brand/ai/system-prompt.txt', systemPrompt + '\n');
 out('docs/brand/ai/brand-allowlist.json', JSON.stringify(allow, null, 2) + '\n');
 out('docs/brand/ai/tokens.css', css);
-out('docs/brand/ai/brand.css', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'));
+out('docs/brand/ai/brand.css', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'));
 for (const f of ['muzmesh-wordmark.svg', 'muzmesh-wordmark-light.svg', 'muzmesh-avatar.svg']) out('docs/brand/ai/' + f, readFileSync(resolve(here, f), 'utf8'));
 const starter = readFileSync(resolve(here, 'ai/starter.src.html'), 'utf8')
-  .replace('{{TOKENS}}', css).replace('{{BRAND}}', readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'))
+  .replace('{{TOKENS}}', css).replace('{{BRAND}}', readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'))
   .replace(/\{\{ICON:([a-z-]+)\}\}/g, (m, k) => iconSvg(k))
   .replace('{{WORDMARK_SVG}}', readFileSync(resolve(here, 'muzmesh-wordmark-light.svg'), 'utf8').replace(/<\?xml[^>]*>/, '').replace('<svg', '<svg role="img" aria-label="muzmesh" height="22"'));
 out('docs/brand/ai/starter.html', starter);
@@ -471,9 +471,10 @@ const promptLib = (() => {
 </div>`;
 })();
 const fills = {
-  TOKENS: css, BRAND: readFileSync(resolve(root, 'web/src/styles/brand.css'), 'utf8'),
+  TOKENS: css, BRAND: readFileSync(resolve(root, 'web/src/styles/brand/brand.css'), 'utf8'),
   WORDMARK: dataUri('muzmesh-wordmark.svg'), WORDMARK_LIGHT: dataUri('muzmesh-wordmark-light.svg'),
   AVATAR: dataUri('muzmesh-avatar.svg'), FAVICON: dataUri('muzmesh-favicon.svg'),
+  REVEAL_POST: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png')).toString('base64'),
   SWATCHES_LAUNCH: launchSw, SWATCHES_PAPER: paperSw, CONTRAST_ROWS: contrastRows, TYPE_ROWS: typeRows, TRACK_DEMO: trackDemo, FEATURE_ROWS: featureRows,
   SPACE_ROWS: spaceRows, ICON_GRID: iconGrid,
   ICON: Object.fromEntries(Object.keys(icons).map((k) => [k, iconSvg(k)])),

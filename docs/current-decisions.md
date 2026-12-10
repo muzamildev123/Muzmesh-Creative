@@ -26,10 +26,10 @@ When a decision here conflicts with an older doc, this file wins until the older
 
 ## Voice
 
-- **2026-12-09: do not claim "designed by people".** The honest line is AI-assisted and built on brand. Exact wording is still to be confirmed with the user. This overrides the "human line" in Brand v2 and the global instructions until `docs/brand/ai/BRAND.md` is updated.
+- **2026-12-10: the studio line is "AI-assisted, built on brand".** Use it word for word. Do not claim "designed by people". This overrides any older "human line" in global instructions or docs. Some website and internal-tool copy still has the old line; fix it when touched, do not copy it into new work.
 
 ## Brand
 
-- **2026-12-10: keep the brand guideline current when designs are finalized.** Review each approved design decision against `docs/brand/ai/BRAND.md` and update its source and affected brand references with any new elements and their approved scope. Follow the detailed instruction in `AGENTS.md`.
+- **2026-12-10: keep both brand guidelines current when designs are finalized.** Review each approved design decision against `docs/brand/ai/BRAND.md`, update its source and affected references, and update the visual guide at `/brand-guideline/` through the normal release flow. Follow the detailed instruction in `AGENTS.md`.
 - **2026-12-09: Post Template 2 is the approved reveal layout.** Use `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` with `layout: reveal` and its generated abstract background for this option. Keep the existing layouts available; see the social-posts skill and Brand v2 for details.
 - Brand v2 (orange) is current. Yellow v1 is retired. Rules: `docs/brand/ai/BRAND.md`.
