@@ -121,7 +121,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 
 /* components */
 .g-demo { padding: 36px 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; align-content: center; background: var(--mm-bg); }
-.g-demo.col { flex-direction: column; align-items: stretch; }
+.g-demo.col { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 .g-dots { background-color: var(--mm-bg); }
 .g-bar { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 24px; border-radius: 999px; background: rgba(14, 14, 16, .86); box-shadow: inset 0 0 0 1px rgba(244, 244, 241, .2), 0 30px 90px -20px rgba(0, 0, 0, .9); width: min(620px, 100%); }
 .g-bar span { flex: 1; min-width: 0; font-size: 16px; color: var(--mm-text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em;}
@@ -412,6 +412,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-ba figcaption { font-size: 13px; color: var(--mm-text-muted); }
 .g-ba figcaption b { color: var(--mm-text); font-weight: 500; display: block; }
 .g-work { padding: 34px; background: #000; display: grid; place-items: center; }
+/* brand-check:start client mockup and intentionally wrong example */
 .g-mini { width: 100%; aspect-ratio: 960 / 560; background: #f2eee5; color: #15332a; position: relative; container-type: inline-size; overflow: hidden; }
 .g-mini .n { display: flex; justify-content: space-between; align-items: center; padding: 3cqi 4.5cqi; font-size: 2.2cqi; }
 .g-mini .n b { font-size: 2.8cqi; font-weight: 600; letter-spacing: -.02em; }
@@ -427,6 +428,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-slop b { display: block; font-size: 5cqi; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(180deg, #fff 30%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .g-slop span { display: inline-block; margin-top: 2cqi; padding: 1.2cqi 3cqi; border-radius: 99px; font-size: 1.8cqi; font-weight: 600; background: linear-gradient(135deg, #8b5cf6, #3b82f6); box-shadow: 0 0 24px rgba(139, 92, 246, .6); }
 .g-slop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255, 122, 89, .9) 50%, transparent calc(50% + 1px)); }
+/* brand-check:end */
 .g-tex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .g-tex { grid-template-columns: minmax(0, 1fr); } }
 .g-tex > div { height: 150px; border-radius: 12px; position: relative; overflow: hidden; background-color: #000; box-shadow: var(--mm-shadow-ring); }
@@ -470,10 +472,10 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-nums .on .col, .g-nums .on .t { font-feature-settings: var(--mm-features-num); }
 .g-nums .on .col { color: var(--mm-text); }
 .g-kern .w { font-size: 40px; font-weight: 500; letter-spacing: -.025em; line-height: 1.1; white-space: nowrap; overflow: hidden; }
-.g-sizes { display: grid; gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); }
-.g-sizes span { padding: 14px 24px; border-bottom: 1px solid var(--mm-hair); font-size: 15px; color: var(--mm-text-muted); font-feature-settings: var(--mm-features-num); }
-.g-sizes span:last-child { border-bottom: 0; }
-.g-sizes b { display: inline-block; min-width: 92px; font-family: var(--mm-font-mono); font-size: 11.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-text-faint); }
+.g-sizelist { display: grid; gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); }
+.g-sizelist span { padding: 14px 24px; border-bottom: 1px solid var(--mm-hair); font-size: 15px; color: var(--mm-text-muted); font-feature-settings: var(--mm-features-num); }
+.g-sizelist span:last-child { border-bottom: 0; }
+.g-sizelist b { display: inline-block; min-width: 92px; font-family: var(--mm-font-mono); font-size: 11.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-text-faint); }
 .g-punct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .g-punct > div { border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); padding: 20px 22px; display: grid; gap: 6px; align-content: start; }
 .g-punct .bad, .g-punct .good { font-size: 22px; font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
@@ -593,7 +595,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
     <div class="g-cover-top"><span class="mm-label">MuzMesh brand guideline</span><span class="mm-label is-quiet">v2 · 11 Nov 2026 · Pakistan</span></div>
     <div class="g-cover-mid">
       <div>
-        <h1><span class="d">Every AI startup looks the same.</span><span class="y">Yours won’t</span></h1>
+        <h1><span class="d">Your business online</span><span class="y">in 5 days</span></h1>
         <p class="lead">How MuzMesh looks, sounds and builds: logo, colour, type, icons, imagery, components and voice, matched to the live homepage and generated from the same tokens.</p>
         <div class="acts"><a class="mm-btn is-primary" href="#idea">Read the guideline {{ICON:arrow-down}}</a><a class="mm-btn is-ghost" href="#tokens">Get the tokens</a></div>
       </div>
@@ -647,8 +649,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <span class="mm-micro">Replaces · v1 (yellow, Archivo)</span>
       </div>
       <div class="g-mosaic" aria-label="The brand at a glance">
-        <div class="g-m-hero"><div class="g-curtain" aria-hidden="true" style="height:75%"></div><span class="mm-label" style="position:relative">Every AI founder starts here.</span><p class="ttl"><span>You have the idea.</span>We design the launch.</p><span style="position:relative;display:flex;gap:10px;flex-wrap:wrap"><span class="mm-btn is-primary is-sm" style="height:38px">Plan my launch {{ICON:arrow-right}}</span><span class="mm-btn is-ghost is-sm" style="height:38px">See what’s included</span></span></div>
-        <div class="g-m-photo"><img src="{{IMG_PEOPLE_MONO}}" alt="A founder working at a desk, black-and-bone duotone"></div>
+        <div class="g-m-hero"><div class="g-curtain" aria-hidden="true" style="height:75%"></div><span class="mm-label" style="position:relative">5-Day Launch Kit</span><p class="ttl"><span>You have the idea.</span>We design the launch.</p><span style="position:relative;display:flex;gap:10px;flex-wrap:wrap"><span class="mm-btn is-primary is-sm" style="height:38px">Plan my launch {{ICON:arrow-right}}</span><span class="mm-btn is-ghost is-sm" style="height:38px">See what’s included</span></span></div>
+        <div class="g-m-photo"><img src="{{IMG_PEOPLE_MONO}}" alt="A person working at a desk, black-and-bone duotone"></div>
         <div class="g-m-av"><img src="{{AVATAR}}" alt="muzmesh avatar"></div>
         <div class="g-m-paper"><span>Setup, one time</span><b>$500</b><span>Then $200 / mo</span></div>
         <div class="g-m-or"><span>Launch pass</span><b>5 days</b></div>
@@ -663,7 +665,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <header>
         <span class="mm-label">01 · The idea</span>
         <h2 class="mm-h2"><span class="mm-dim">Look launched,</span> not generated.</h2>
-        <p class="mm-lead">MuzMesh is the design partner for AI startups. Brand, landing page and launch kit, AI-assisted, built on brand, ready in five days. Our own brand has to prove the point: if it looks like a prompt, nobody believes the pitch.</p>
+        <p class="mm-lead">MuzMesh launches businesses online in five days. The 5-Day Launch Kit: logo, brand, website, the words and your first posts. AI-assisted, built on brand. Our own brand has to prove the point: if it looks like a prompt, nobody believes the pitch.</p>
       </header>
       <div class="g-cols">
         <div class="g-card"><span class="mm-label">One accent</span><b>Black, bone and one orange.</b><p>Orange is a signal, not a mood. It marks the one thing to press, the bullet on a label, a live dot. Everything else is black and off-white.</p></div>
@@ -709,12 +711,14 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
           <li>Stretch, rotate or re-track it, or set it smaller than 72px wide.</li>
         </ul></div>
       </div>
+<!-- brand-check:start logo misuse examples -->
       <div class="g-misuse">
         <figure><div class="t"><span class="wm" style="color:#f2580f">muzmesh</span></div><figcaption>Not in orange</figcaption></figure>
         <figure><div class="t"><span class="wm" style="background:linear-gradient(90deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent">muzmesh</span></div><figcaption>No gradients or glows</figcaption></figure>
         <figure><div class="t"><span class="wm" style="color:#f4f4f1">✦ muzmesh</span></div><figcaption>No sparkle or AI symbol</figcaption></figure>
         <figure><div class="t"><span class="wm" style="color:#f4f4f1;transform:scaleX(1.4);letter-spacing:.08em">muzmesh</span></div><figcaption>No stretching or re-tracking</figcaption></figure>
       </div>
+<!-- brand-check:end -->
       <p class="g-p"><b>Status:</b> this wordmark is the working logo until a custom-drawn mark is commissioned. The files are named so a future logo can replace them without touching any page.</p>
     </section>
 
@@ -737,7 +741,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>Contrast, checked</h3>
       <div class="g-table-wrap"><table class="g-table">
         <thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>Use</th></tr></thead>
-        <tbody>{{CONTRAST_ROWS}}</tbody>
+        <tbody><!-- brand-check:start computed contrast swatches -->{{CONTRAST_ROWS}}<!-- brand-check:end --></tbody>
       </table></div>
       <div class="g-dd">
         <div class="g-do"><h4>Do</h4><ul>
@@ -817,7 +821,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 
       <h3>6 · Allowed sizes</h3>
       <p class="g-p">Fixed sizes come from one short list. Anything between two steps is a mistake, not a choice. Headline sizes are fluid (<code>clamp()</code>) and come only from the tokens.</p>
-      <div class="g-sizes">
+      <div class="g-sizelist">
         <span><b>Sans</b> 13 · 14 · 15 · 16 · 17 · 22 px, plus the display, H2, H3, stat and lead tokens</span>
         <span><b>Mono</b> 10.5 · 11.5 · 12 px</span>
         <span><b>Weights</b> 400 · 500 · 600 · 700 (wordmark)</span>
@@ -880,7 +884,9 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-stage"><div class="g-demo col" style="align-items:flex-start;gap:16px"><span class="mm-label is-quiet">In your kit</span><ul class="g-inctx" style="list-style:none;margin:0;padding:0">
           <li>{{ICON:check}}Logo and brand guidelines</li><li>{{ICON:check}}Landing page you can edit</li><li>{{ICON:check}}Social post kit and intro video</li></ul>
           <span style="display:flex;gap:10px;flex-wrap:wrap"><span class="mm-btn is-primary is-sm">Plan my launch {{ICON:arrow-right}}</span><span class="mm-btn is-ghost is-sm">Read the case study {{ICON:arrow-up-right}}</span></span></div><div class="g-cap"><span>Icons in context</span><span>check · arrow-right · arrow-up-right</span></div></div>
+<!-- brand-check:start instructional example -->
         <div class="g-stage"><div class="g-demo col" style="gap:20px"><div class="g-bad-ico" aria-hidden="true"><i style="background:linear-gradient(135deg,#8b5cf6,#3b82f6)">✨</i><i style="background:#1b1b20">🚀</i><i style="background:#1b1b20;color:#c4b5fd">✦</i><i style="background:linear-gradient(135deg,#f472b6,#fb923c);border-radius:50%">🧠</i></div><p class="g-p" style="font-size:15px">No emoji, sparkles, rockets, brains, robots, filled 3D icons or icons in gradient bubbles. They are the visual shorthand of the AI-made sites we sell against.</p></div><div class="g-cap"><span>Don’t</span><span>emoji · sparkle · gradient tiles</span></div></div>
+<!-- brand-check:end -->
       </div>
     </section>
 
@@ -889,24 +895,28 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <header>
         <span class="mm-label">06 · Imagery</span>
         <h2 class="mm-h2"><span class="mm-dim">Real work.</span> Real people.</h2>
-        <p class="mm-lead">Our pictures prove a person made this. We show three things: the finished work, the people and hands behind it, and the quiet textures of the homepage. Nothing staged to look techy. When we do generate an image, we use the prompt library below so it looks like the rest.</p>
+        <p class="mm-lead">Our imagery shows three things: the finished work, the people and hands behind it, and the quiet textures of the homepage. Nothing staged to look techy. When we do generate an image, we use the prompt library below so it looks like the rest.</p>
       </header>
       <h3>1 · The work</h3>
       <div class="g-cols-2">
-        <div class="g-stage"><div class="g-work"><div class="mm-window" style="width:100%"><div class="mm-window-bar"><i></i><i></i><i></i></div><div class="g-mini"><div class="n"><b>MediScribe</b><span>How it works · Pricing</span><i>Book a demo</i></div><div class="h"><div><h6>Look at your <em>patient</em>, not your screen.</h6><p>Notes that write themselves while you talk, signed off in one tap.</p></div><div class="card"><div><b>Visit note</b><span>09:42</span></div><div><span>S</span>Cough for 3 days</div><div><span>A</span>Viral URI</div><span>Signed · Dr. Amin</span></div></div></div></div></div><div class="g-cap"><span>Do · client work, framed in a window, in their own brand</span><span>.mm-window</span></div></div>
-        <div class="g-stage"><div class="g-work"><div class="mm-window" style="width:100%"><div class="mm-window-bar"><i></i><i></i><i></i></div><div class="g-slop"><div><b>✦ The Future of AI Notes</b><span>Get Started Free</span></div></div></div></div><div class="g-cap"><span>Don’t · generic “AI startup” mockups as our work</span><span>purple glow, sparkle</span></div></div>
+        <div class="g-stage"><div class="g-work"><div class="mm-window" style="width:100%"><div class="mm-window-bar"><i></i><i></i><i></i></div><div class="g-mini"><div class="n"><b>Example Clinic</b><span>How it works · Pricing</span><i>Book a demo</i></div><div class="h"><div><h6>Look at your <em>patient</em>, not your screen.</h6><p>Book a visit online, and see your notes the same day.</p></div><div class="card"><div><b>Visit note</b><span>09:42</span></div><div><span>S</span>Cough for 3 days</div><div><span>A</span>Viral URI</div><span>Sample data</span></div></div></div></div></div><div class="g-cap"><span>Do · work framed in a window, in its own brand (made-up example)</span><span>.mm-window</span></div></div>
+<!-- brand-check:start instructional example -->
+        <div class="g-stage"><div class="g-work"><div class="mm-window" style="width:100%"><div class="mm-window-bar"><i></i><i></i><i></i></div><div class="g-slop"><div><b>✦ The Future of AI Notes</b><span>Get Started Free</span></div></div></div></div><div class="g-cap"><span>Don’t · generic mockups as our work</span><span>purple glow, sparkle</span></div></div>
+<!-- brand-check:end -->
       </div>
       <p class="g-p">Show work at real size inside <code>.mm-window</code>, with a real URL in the bar. Crop to the hero and one proof block. Client fonts and colours stay inside the frame; everything around it stays MuzMesh.</p>
       <h3>2 · People and hands</h3>
       <div class="g-img3">
-        <div class="g-stage g-photo"><img src="{{IMG_PEOPLE_MONO}}" alt="A founder working at a laptop, duotone"><span class="tag mm-label">Duotone · on black</span></div>
+        <div class="g-stage g-photo"><img src="{{IMG_PEOPLE_MONO}}" alt="A person working at a laptop, duotone"><span class="tag mm-label">Duotone · on black</span></div>
         <div class="g-stage g-photo"><img src="{{IMG_HANDS}}" alt="A hand writing in a notebook by a window, natural colour"><span class="tag mm-label">Natural · 72% colour</span></div>
         <div class="g-stage g-photo"><img src="{{IMG_DESK_MONO}}" alt="Hands writing at a wooden desk, duotone"><span class="tag mm-label">Detail · hands at work</span></div>
       </div>
       <div class="g-ba">
         <figure><img src="{{IMG_DESK}}" alt="Desk photo in natural colour"><figcaption><b>Natural grade</b>Saturation down to about 72%, no filters, warm window light. For case studies and the founder’s own photos.</figcaption></figure>
         <figure><img src="{{IMG_DESK_MONO}}" alt="Desk photo in black-and-bone duotone"><figcaption><b>Duotone grade</b>Black #0A0A0C to bone #F4F4F1. For photos placed on black, behind text or beside orange.</figcaption></figure>
+<!-- brand-check:start instructional example -->
         <figure><div class="g-stage" style="aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#2b1055,#7597de);text-align:center;padding:14px;position:relative"><span style="font-size:13px;color:#fff;font-family:system-ui">AI render · robot hand · glowing brain</span><span style="position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,122,89,.9) 50%,transparent calc(50% + 1px))"></span></div><figcaption><b>Never</b>Sci-fi AI renders, robots, glowing brains, circuit boards, handshake stock, 3D blobs or neon gradients.</figcaption></figure>
+<!-- brand-check:end -->
       </div>
       <h3>3 · Texture</h3>
       <div class="g-tex">
@@ -961,11 +971,11 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-stage"><div class="g-demo" style="justify-content:center;padding:40px 20px;background:#000"><div class="g-ticket" aria-label="Launch pass example">
           <div class="h"><b>muzmesh</b><span>Launch pass</span></div>
           <div class="b"><span class="lbl">From · To</span><div class="route"><span>IDEA</span><i></i><span>LIVE</span></div>
-          <div class="row"><div><span class="lbl">Passenger</span>bookly</div><div><span class="lbl">Flight time</span>5 days</div><div><span class="lbl">Class</span>All included</div></div></div>
+          <div class="row"><div><span class="lbl">Passenger</span>your business</div><div><span class="lbl">Flight time</span>5 days</div><div><span class="lbl">Class</span>All included</div></div></div>
           <div class="tear"></div>
           <div class="f"><div><span class="lbl">Setup, one time</span></div><b>$500</b></div>
         </div></div><div class="g-cap"><span>The launch pass: pricing, offers, receipts</span><span>paper + signal</span></div></div>
-        <div class="g-stage" style="background:#000"><div class="g-demo col" style="position:relative;min-height:300px;justify-content:center;align-items:center;background:transparent;gap:20px"><div class="g-curtain" aria-hidden="true"></div><span class="mm-label" style="position:relative">Every AI founder starts here.</span><div class="g-bar" style="position:relative"><span>Describe your startup idea…</span><button class="mm-btn is-solid is-sm" type="button" style="height:44px;padding:0 20px">Build my idea</button></div></div><div class="g-cap"><span>Prompt bar + copper light curtain</span><span>hero only</span></div></div>
+        <div class="g-stage" style="background:#000"><div class="g-demo col" style="position:relative;min-height:300px;justify-content:center;align-items:center;background:transparent;gap:20px"><div class="g-curtain" aria-hidden="true"></div><span class="mm-label" style="position:relative">5-Day Launch Kit</span><div class="g-bar" style="position:relative"><span>Tell us about your business…</span><button class="mm-btn is-solid is-sm" type="button" style="height:44px;padding:0 20px">Build my idea</button></div></div><div class="g-cap"><span>Prompt bar + copper light curtain</span><span>hero only</span></div></div>
       </div>
       <p class="g-p"><b>The light curtain</b> (soft vertical copper streaks rising from the bottom) belongs to the homepage hero and to hero images for campaigns. Don’t repeat it on every section. <b>Grain</b> sits at 5% white noise on full-bleed dark areas only.</p>
     </section>
@@ -979,8 +989,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       </header>
       <div class="g-stage"><div class="g-demo"><button class="mm-btn is-primary" type="button">Plan my launch {{ICON:arrow-right}}</button><button class="mm-btn is-ghost" type="button">See what’s included</button><button class="mm-btn is-solid is-sm" type="button">Plan my launch</button><button class="mm-btn is-primary" type="button" disabled>Build my idea</button><a class="mm-link" href="#components">hello@muzmeshcreative.com</a></div><div class="g-cap"><span>.mm-btn.is-primary · .is-ghost · .is-solid.is-sm · disabled · .mm-link</span><span>52px / 34px pills</span></div></div>
       <div class="g-cols-2">
-        <div class="g-stage"><div class="g-demo"><button class="mm-chip" type="button">AI note-taker for doctors</button><button class="mm-chip" type="button" aria-pressed="true">ChatGPT for lawyers</button><button class="mm-chip" type="button">AI copilot for sales teams</button></div><div class="g-cap"><span>.mm-chip · pressed</span><span>30px</span></div></div>
-        <div class="g-stage"><div class="g-demo col"><label class="mm-micro" for="g-in1">Work email</label><input class="mm-input" id="g-in1" placeholder="you@startup.ai"><input class="mm-input" id="g-in2" value="founder@" aria-invalid="true" aria-describedby="g-err"><span class="mm-error" id="g-err">Add the rest of your email so we can send the plan.</span></div><div class="g-cap"><span>.mm-input · invalid · .mm-error</span><span>focus = orange ring</span></div></div>
+        <div class="g-stage"><div class="g-demo"><button class="mm-chip" type="button">Local business</button><button class="mm-chip" type="button" aria-pressed="true">Startup</button><button class="mm-chip" type="button">B2B tech</button></div><div class="g-cap"><span>.mm-chip · pressed</span><span>30px</span></div></div>
+        <div class="g-stage"><div class="g-demo col"><label class="mm-micro" for="g-in1">Work email</label><input class="mm-input" id="g-in1" placeholder="you@yourbusiness.com"><input class="mm-input" id="g-in2" value="owner@" aria-invalid="true" aria-describedby="g-err"><span class="mm-error" id="g-err">Add the rest of your email so we can send the plan.</span></div><div class="g-cap"><span>.mm-input · invalid · .mm-error</span><span>focus = orange ring</span></div></div>
       </div>
       <h3>Drop-downs</h3>
       <p class="g-p">An arrow pushed against the edge is a common sign of a generated page. <b>Never use the browser’s arrow</b>, because padding can’t move it. Draw our chevron <b>at least 12px from the right edge</b> and <b>8px from the text</b>. Long text stops before the arrow. This covers forms, filters, small pills, underlined fields and custom menus.</p>
@@ -989,8 +999,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-stage"><div class="g-demo col"><span class="mm-micro">Wrong</span><div class="g-badsel" role="img" aria-label="Wrong: the arrow touches the right edge"><span>Get 1 qualified opportunity: a call booked or a quote requested</span>{{ICON:chevron-down}}</div><div class="g-badsel is-sm" role="img" aria-label="Wrong: the arrow touches the right edge"><span>Not planned</span>{{ICON:chevron-down}}</div></div><div class="g-cap"><span>Arrow against the edge</span><span>never</span></div></div>
       </div>
       <div class="g-cols-2">
-        <div class="g-stage"><div class="g-demo col"><div class="mm-panel" style="display:grid;gap:12px"><span class="mm-label is-quiet">In your kit</span><span class="mm-h4">Five days, one kit.</span><span class="mm-small">Logo, brand guidelines, landing page, social post kit, product intro video, analytics, CRM and a site you can edit.</span></div></div><div class="g-cap"><span>.mm-panel on black</span><span>radius 16 · raise-1</span></div></div>
-        <div class="g-stage"><div class="g-demo col"><div class="mm-window"><div class="mm-window-bar"><i></i><i></i><i></i></div><div style="min-height:150px;display:grid;place-items:center;font-family:var(--mm-font-mono);font-size:12px;color:var(--mm-text-faint)">bookly.ai</div></div></div><div class="g-cap"><span>.mm-window: frames every screenshot of work</span><span>radius 12</span></div></div>
+        <div class="g-stage"><div class="g-demo col"><div class="mm-panel" style="display:grid;gap:12px"><span class="mm-label is-quiet">In your kit</span><span class="mm-h4">Five days, one kit.</span><span class="mm-small">Logo, brand guidelines, landing page, social post kit, intro video, analytics, CRM and a site you can edit.</span></div></div><div class="g-cap"><span>.mm-panel on black</span><span>radius 16 · raise-1</span></div></div>
+        <div class="g-stage"><div class="g-demo col"><div class="mm-window"><div class="mm-window-bar"><i></i><i></i><i></i></div><div style="min-height:150px;display:grid;place-items:center;font-family:var(--mm-font-mono);font-size:12px;color:var(--mm-text-faint)">yourbusiness.com</div></div></div><div class="g-cap"><span>.mm-window: frames every screenshot of work</span><span>radius 12</span></div></div>
       </div>
       <div class="g-stage" data-theme="paper" style="background:var(--mm-bg)"><div class="g-demo" style="background:var(--mm-bg)"><button class="mm-btn is-primary" type="button">Accept proposal</button><button class="mm-btn is-solid" type="button">Download PDF</button><button class="mm-btn is-ghost" type="button">Ask a question</button><span class="mm-label">Paper theme</span><a class="mm-link" href="#components">View terms</a></div><div class="g-cap on-paper"><span>Same classes inside data-theme="paper"</span><span>proposals, docs</span></div></div>
     </section>
@@ -1065,7 +1075,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 
         <div class="g-stage g-mo">
           <span class="mm-label is-quiet">6 · Live signal</span>
-          <div class="g-mo-c"><span class="g-livepill"><i class="mm-live"></i>3 launch slots left in December</span></div>
+          <div class="g-mo-c"><span class="g-livepill"><i class="mm-live"></i>We take 6 launches a month</span></div>
           <p>One soft ring every 2.4s, only on things that are actually live.</p>
         </div>
 
@@ -1109,20 +1119,28 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       </header>
       <div class="g-cols">
         <div class="g-card"><span class="mm-label is-quiet">Headlines</span><b>Setup, then payoff.</b><p>“A website is one page of your launch. <span style="color:var(--mm-text)">We design the rest.</span>” “One price. <span style="color:var(--mm-text)">No surprises.</span>”</p></div>
+<!-- brand-check:start instructional example -->
         <div class="g-card"><span class="mm-label is-quiet">Buttons</span><b>Say what happens.</b><p>“Plan my launch”, “See what’s included”, “Build my idea”. First person on the main CTA. Never “Get started” or “Learn more”.</p></div>
+<!-- brand-check:end -->
         <div class="g-card"><span class="mm-label is-quiet">Numbers</span><b>Exact and true.</b><p>“$500 to set up, $200 a month.” “Live in five business days.” No invented stats, testimonials, client logos or “10x”.</p></div>
+<!-- brand-check:start instructional example -->
         <div class="g-card"><span class="mm-label is-quiet">Words we use</span><b>launch · kit · pass · founder · live · yours</b><p>The studio line is always “AI-assisted, built on brand”. Words we avoid: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, and emoji.</p></div>
+<!-- brand-check:end -->
       </div>
       <div class="g-dd">
         <div class="g-do"><h4>Write</h4><ul>
           <li><q>A designer draws your logo, sets your brand and designs your page in Figma.</q></li>
-          <li><q>We shape and edit your words, but we don’t write them from scratch.</q></li>
+          <li><q>We write the words for your launch.</q></li>
           <li><q>Need more pages? We’ll quote it before we start, never after.</q></li>
         </ul></div>
         <div class="g-dont"><h4>Not</h4><ul>
-          <li><q>Unlock your startup’s full potential with our AI-powered branding.</q></li>
+<!-- brand-check:start instructional example -->
+          <li><q>Unlock your business’s full potential with our AI-powered branding.</q></li>
+<!-- brand-check:end -->
+<!-- brand-check:start instructional example -->
           <li><q>We craft pixel-perfect, world-class experiences ✨</q></li>
-          <li><q>90% of startups fail because of bad design.</q> (unsupported)</li>
+<!-- brand-check:end -->
+          <li><q>90% of businesses fail because of bad design.</q> (unsupported)</li>
         </ul></div>
       </div>
       <p class="g-p"><b>Names and spelling:</b> MuzMesh in text, muzmesh in the logo, MuzMesh Creative for the legal name and footer. Five days in copy, “5 days” in labels and the pass. Curly quotes and apostrophes. Sentence case everywhere except mono labels.</p>
@@ -1136,12 +1154,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <p class="mm-lead">Starting points for the things we make most. Documents are A4 or Letter in the Paper theme. The full social kit, with every size, is in the next chapter.</p>
       </header>
       <div class="g-apps">
-        <div class="g-stage"><div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>Your AI startup looks like the last 40 you saw.</span>Here’s how to fix it in five days.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><span class="mm-label is-quiet">1 / 6</span></div></div><div class="g-cap"><span>Social · Launch</span><span>1080×1350</span></div></div>
-        <div class="g-stage"><div class="g-post g-casepost"><img src="{{IMG_PEOPLE_MONO}}" alt=""><span class="mm-label">Case study</span><p class="ttl"><span>LexGPT, before and after.</span>Five days, one person, no prompts.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><span class="mm-label is-quiet">Swipe {{ICON:arrow-right}}</span></div></div><div class="g-cap"><span>Social · Photo + duotone</span><span>1080×1350</span></div></div>
-        <div class="g-stage"><div class="g-post paper"><span class="mm-label">Before / after</span><p class="ttl"><span>Generated in a minute.</span>Designed in five days.</p><div class="ft"><img src="{{WORDMARK}}" alt="muzmesh"><span class="mm-label is-quiet" style="color:#686764">bookly</span></div></div><div class="g-cap on-paper"><span>Social · Paper</span><span>1080×1350</span></div></div>
-        <div class="g-stage"><div class="g-doc"><div class="top"><img src="{{WORDMARK}}" alt="muzmesh"><span class="lb">Proposal · Nov 2026</span></div><span class="lb">Prepared for Bookly</span><h5>Your launch kit, live in five business days.</h5><table><tr><td>Logo and brand guidelines</td><td>Day 1</td></tr><tr><td>Landing page and editable site</td><td>Day 2</td></tr><tr><td>Social kit and intro video</td><td>Day 3</td></tr><tr><td>Analytics, CRM and waitlist</td><td>Day 4</td></tr></table><div class="tot"><span class="lb">Setup, one time</span><b>$500</b></div><span class="acc" style="font-size:13px">Then $200 a month, from the month after launch.</span></div><div class="g-cap on-paper"><span>Proposal / invoice · Paper</span><span>A4</span></div></div>
+        <div class="g-stage"><div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>Too busy to make a website?</span>We make it in five days.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><span class="mm-label is-quiet">1 / 6</span></div></div><div class="g-cap"><span>Social · Launch</span><span>1080×1350</span></div></div>
+        <div class="g-stage"><div class="g-post g-casepost"><img src="{{IMG_PEOPLE_MONO}}" alt=""><span class="mm-label">How it works</span><p class="ttl"><span>One call with us.</span>We do the rest.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><span class="mm-label is-quiet">Swipe {{ICON:arrow-right}}</span></div></div><div class="g-cap"><span>Social · Photo + duotone</span><span>1080×1350</span></div></div>
+        <div class="g-stage"><div class="g-post paper"><span class="mm-label">Before / after</span><p class="ttl"><span>Generated in a minute.</span>Designed in five days.</p><div class="ft"><img src="{{WORDMARK}}" alt="muzmesh"><span class="mm-label is-quiet" style="color:#686764">5-Day Launch Kit</span></div></div><div class="g-cap on-paper"><span>Social · Paper</span><span>1080×1350</span></div></div>
+        <div class="g-stage"><div class="g-doc"><div class="top"><img src="{{WORDMARK}}" alt="muzmesh"><span class="lb">Proposal · Nov 2026</span></div><span class="lb">Prepared for your business</span><h5>Your launch kit, live in five business days.</h5><table><tr><td>Logo and brand guidelines</td><td>Day 1</td></tr><tr><td>Landing page and editable site</td><td>Day 2</td></tr><tr><td>Social kit and intro video</td><td>Day 3</td></tr><tr><td>Analytics, CRM and waitlist</td><td>Day 4</td></tr></table><div class="tot"><span class="lb">Setup, one time</span><b>$500</b></div><span class="acc" style="font-size:13px">Then $200 a month, from the month after launch.</span></div><div class="g-cap on-paper"><span>Proposal / invoice · Paper</span><span>A4</span></div></div>
       </div>
-      <div class="g-stage"><div class="g-og"><div class="g-curtain" aria-hidden="true"></div><p class="ttl" style="position:relative"><span>Every AI startup looks the same.</span> Yours won’t.</p><div class="side" style="position:relative"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><small>Brand · landing page · launch kit</small><span class="pill">Plan my launch</span></div></div><div class="g-cap"><span>Link preview / OG image</span><span>1200×630</span></div></div>
+      <div class="g-stage"><div class="g-og"><div class="g-curtain" aria-hidden="true"></div><p class="ttl" style="position:relative"><span>Your business online</span> in 5 days.</p><div class="side" style="position:relative"><img src="{{WORDMARK_LIGHT}}" alt="muzmesh"><small>Brand · landing page · launch kit</small><span class="pill">Plan my launch</span></div></div><div class="g-cap"><span>Link preview / OG image</span><span>1200×630</span></div></div>
       <div class="g-table-wrap"><table class="g-table"><thead><tr><th>Surface</th><th>Theme</th><th>Notes</th></tr></thead><tbody>
         <tr><td>Website pages</td><td>Launch</td><td>Use <code>.mm</code> + brand.css. Legal and long-read pages may switch to Paper.</td></tr>
         <tr><td>Social posts, carousels</td><td>Launch, Paper for contrast</td><td>Label top left, two-tone headline, wordmark bottom left. One idea per slide.</td></tr>
@@ -1188,8 +1206,8 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>Profiles</h3>
       <div class="g-social-row">
         <div class="g-stage" style="background:var(--mm-c-raise-1)"><div>
-          <div class="g-banner"><div class="g-curtain" aria-hidden="true"></div><span class="safe">Avatar covers this</span><p class="ttl"><span>Every AI startup looks the same.</span> Yours won’t.</p><span class="lbl">Brand · site · launch kit · 5 days</span></div>
-          <div class="g-profile"><img src="{{AVATAR}}" alt=""><div><b>MuzMesh Creative</b><small>Launch kits for AI startups. Brand, site and socials in five days.</small></div></div>
+          <div class="g-banner"><div class="g-curtain" aria-hidden="true"></div><span class="safe">Avatar covers this</span><p class="ttl"><span>Your business online</span> in 5 days.</p><span class="lbl">Brand · site · launch kit · 5 days</span></div>
+          <div class="g-profile"><img src="{{AVATAR}}" alt=""><div><b>MuzMesh Creative</b><small>Your business online in 5 days. Logo, website, words and first posts.</small></div></div>
         </div><div class="g-cap"><span>Cover / banner · keep text right of the avatar</span><span>LinkedIn 1584×396 · X 1500×500</span></div></div>
         <div class="g-stage"><div class="g-avs"><img class="c" src="{{AVATAR}}" alt="Round crop"><img class="r" src="{{AVATAR}}" alt="Rounded square crop"><img class="s" src="{{AVATAR}}" alt="Small round crop"></div><div class="g-cap"><span>Avatar · same file everywhere</span><span>800×800 · round-safe</span></div></div>
       </div>
@@ -1197,15 +1215,15 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>Feed rhythm</h3>
       <div class="g-social-row">
         <div class="g-stage"><div class="g-feed">
-          <div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>Your startup looks like the last 40.</span>Fix it in five days.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
-          <div class="g-post g-casepost"><img src="{{IMG_PEOPLE_MONO}}" alt=""><span class="mm-label">Case study</span><p class="ttl">LexGPT, before and after.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
+          <div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>No time to post?</span>We set it up.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
+          <div class="g-post g-casepost"><img src="{{IMG_PEOPLE_MONO}}" alt=""><span class="mm-label">How it works</span><p class="ttl">One call. We do the rest.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
           <div class="g-post paper"><span class="mm-label">Before / after</span><p class="ttl"><span>Generated in a minute.</span>Designed in five days.</p><div class="ft"><img src="{{WORDMARK}}" alt=""></div></div>
           <div class="g-post paper"><span class="mm-label">Number</span><p class="stat">5<i>.</i></p><p class="ttl" style="font-size:7cqi"><span>Days from brief</span>to a live launch kit.</p></div>
           <div class="g-post"><div class="g-curtain" aria-hidden="true"></div><span class="mm-label" style="position:relative">Launch pass</span><p class="ttl" style="position:relative"><span>Brand, site, socials.</span>$500 once.</p><div class="ft" style="position:relative"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
           <div class="g-post g-casepost"><img src="{{IMG_HANDS_MONO}}" alt=""><span class="mm-label">Process</span><p class="ttl">Day 1: the name on paper.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
-          <div class="g-post g-casepost"><img src="{{IMG_DESK_MONO}}" alt=""><span class="mm-label">Behind it</span><p class="ttl">One person, one week.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
+          <div class="g-post g-casepost"><img src="{{IMG_DESK_MONO}}" alt=""><span class="mm-label">Behind it</span><p class="ttl">About 35 minutes of your time.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
           <div class="g-post"><span class="mm-label">Tip</span><p class="ttl"><span>Cut the gradient.</span>Keep one colour.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""></div></div>
-          <div class="g-post paper"><span class="mm-label">Quote</span><p class="ttl" style="font-size:9cqi">“Looks like we raised a Series A.”</p><div class="ft"><span class="mm-label is-quiet" style="color:#686764">Founder, Bookly</span></div></div>
+          <div class="g-post paper"><span class="mm-label">Question</span><p class="ttl" style="font-size:9cqi">“Do I have to write anything?” No.</p><div class="ft"><span class="mm-label is-quiet" style="color:#686764">We write it</span></div></div>
         </div><div class="g-cap"><span>Instagram grid · 4:5 posts</span><span>Black · photo · paper</span></div></div>
         <div class="g-dd" style="grid-template-columns:minmax(0,1fr)">
           <div class="g-do"><h4>Mix</h4><ul>
@@ -1223,7 +1241,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 
       <h3>Carousel</h3>
       <div class="g-stage"><div class="g-carousel">
-        <div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>5 signs your AI startup</span>looks generic.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""><span>SWIPE →</span></div></div>
+        <div class="g-post"><span class="mm-label">Launch notes</span><p class="ttl"><span>5 signs your website</span>looks generic.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""><span>SWIPE →</span></div></div>
         <div class="g-post"><span class="mm-label">01</span><p class="ttl"><span>A purple gradient.</span>So does everyone.</p><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""><span>2 / 6</span></div></div>
         <div class="g-post"><span class="mm-label">The fix</span><ol><li><b>01</b>One brand colour, used rarely.</li><li><b>02</b>One typeface, two weights.</li><li><b>03</b>Real screenshots, framed.</li></ol><div class="ft"><img src="{{WORDMARK_LIGHT}}" alt=""><span>5 / 6</span></div></div>
         <div class="g-post paper"><span class="mm-label">Before / after</span><p class="ttl"><span>Same product.</span>Different first impression.</p><div class="ft"><img src="{{WORDMARK}}" alt=""><span>4 / 6</span></div></div>
@@ -1233,15 +1251,15 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>Stories and reels</h3>
       <div class="g-social-row">
         <div class="g-stage"><div class="g-story-wrap">
-          <div class="g-story"><div class="g-curtain" aria-hidden="true"></div><span class="zone t">Keep clear · 250px</span><span class="mm-label">New case study</span><p class="ttl"><span>LexGPT went live</span>in five days.</p><span class="stk">See it {{ICON:arrow-right}}</span><span class="zone b">Keep clear · 340px</span></div>
+          <div class="g-story"><div class="g-curtain" aria-hidden="true"></div><span class="zone t">Keep clear · 250px</span><span class="mm-label">Our promise</span><p class="ttl"><span>Live in 5 days,</span>or a month free.</p><span class="stk">See it {{ICON:arrow-right}}</span><span class="zone b">Keep clear · 340px</span></div>
           <div class="g-story" style="background:#f3f0e8;color:#1d1d1f"><span class="zone t">Keep clear</span><span class="mm-label" style="color:#1d1d1f">Poll</span><p class="ttl"><span style="color:#8a8884">Which hero</span>would you ship?</p><span class="stk" style="background:#1d1d1f;color:#f4f4f1">A or B</span><span class="zone b">Keep clear</span></div>
         </div><div class="g-cap"><span>Story / reel cover · text in the middle 60%</span><span>1080×1920</span></div></div>
         <div class="g-caption">
           <span class="mm-label">Caption template</span>
-          <p><b>Your AI startup looks like the last 40 you scrolled past.</b></p>
-          <p>It isn’t the product. It’s the purple gradient, the robot hand and the stock font. We fix that in five days: one name, one colour, one site that looks like you meant it.</p>
+          <p><b>Too busy to make a website and post online?</b></p>
+          <p>Have one call with us and we do the rest: logo, website, words and your first posts. Live in 5 days, or your first month is free.</p>
           <p><b>Plan your launch →</b> muzmeshcreative.com</p>
-          <span class="tags">#AIstartups #branding #launch  ·  3 tags max, at the end</span>
+          <span class="tags">#smallbusiness #branding #launch  ·  3 tags max, at the end</span>
           <div class="g-dd" style="grid-template-columns:minmax(0,1fr);gap:10px"><ul>
             <li>First line is the headline. It has to work before “more”.</li>
             <li>Short sentences, no emoji bullets, one link, one ask.</li>
@@ -1291,11 +1309,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>The prompt</h3>
       <div class="g-prompt">
         <div class="bar"><span class="mm-label">system-prompt.txt</span><div><button class="mm-btn is-ghost is-sm" type="button" data-copy="g-ai-prompt">Copy prompt</button><button class="mm-btn is-solid is-sm" type="button" data-copy="g-ai-md">Copy full BRAND.md</button></div></div>
-        <pre id="g-ai-prompt">{{AI_PROMPT}}</pre>
+        <!-- brand-check:start instructional example --><pre id="g-ai-prompt">{{AI_PROMPT}}</pre><!-- brand-check:end -->
       </div>
       <script type="text/markdown" id="g-ai-md">{{AI_BRAND_MD}}</script>
 
       <h3>Check what comes back</h3>
+<!-- brand-check:start instructional example -->
       <pre class="g-term"><b>$ node docs/brand/ai/check-brand.mjs landing.html</b>
 
 landing.html
@@ -1307,10 +1326,11 @@ landing.html
 
 <b>$ node docs/brand/ai/check-brand.mjs starter.html</b>
 <u>starter.html: on brand</u></pre>
+<!-- brand-check:end -->
       <div class="g-dd">
         <div class="g-do"><h4>Ask like this</h4><ul>
           <li><q>Using BRAND.md and starter.html, build a pricing page with three tiers. One primary button.</q></li>
-          <li><q>Write a 6-slide LinkedIn carousel on why AI startups look the same. Follow the carousel recipe.</q></li>
+          <li><q>Write a 6-slide LinkedIn carousel on why so many websites look the same. Follow the carousel recipe.</q></li>
           <li><q>Check this page against BRAND.md and list every rule it breaks.</q></li>
         </ul></div>
         <div class="g-dont"><h4>Watch for</h4><ul>
@@ -1365,7 +1385,9 @@ landing.html
         <div><span class="g-tag fix">Fixed</span><span><b>Two eyebrow styles.</b> Some sections used spaced Inter Tight caps, others mono. The rule is now mono for every label; the quiet variant drops the square.</span></div>
         <div><span class="g-tag fix">Fixed</span><span><b>One-off colours.</b> Footer grey, the dim headline grey and the form error colours now have names (stone, ash, danger) instead of loose hex values.</span></div>
         <div><span class="g-tag fix">Fixed</span><span><b>Dots vs squares.</b> Rule written down: a square marks a label or list item, a circle marks something live or a position.</span></div>
+<!-- brand-check:start instructional example -->
         <div><span class="g-tag fix">Fixed</span><span><b>Retired v1.</b> Yellow #FFD60A, Archivo and the paper-first layout are archived. The four hero test palettes (Oxblood, Teal, Magenta, Green) were explorations for an earlier hero and are not part of the brand.</span></div>
+<!-- brand-check:end -->
         <div><span class="g-tag fix">Added</span><span><b>Iconography and imagery.</b> v2 first shipped without them. There is now a 28-icon set on one grid, a photo grade (natural and duotone), texture rules and visual do/don’t examples.</span></div>
         <div><span class="g-tag fix">Added</span><span><b>Social kit.</b> Profiles, banner safe zones, feed rhythm, a carousel structure, story safe zones, a caption template and a size table for every platform we use.</span></div>
         <div><span class="g-tag fix">Added</span><span><b>AI ready.</b> The rules now ship as <code>BRAND.md</code>, a short system prompt, a starter page and a checker, generated from the same tokens, so any AI tool produces on-brand work.</span></div>
