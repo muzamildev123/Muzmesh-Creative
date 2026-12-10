@@ -271,6 +271,17 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-carousel ol li b { font-family: var(--mm-font-mono); font-weight: 400; font-size: 4.6cqi; color: var(--mm-c-signal); padding-top: .5cqi; }
 .g-carousel .pill { align-self: start; display: inline-flex; align-items: center; height: 13cqi; padding: 0 7cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 5.6cqi; font-weight: 600; }
 .g-social-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.g-hz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+.g-hz figure { margin: 0; min-width: 0; }
+.g-hz figure.wide { grid-column: 1 / -1; }
+.g-hz img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--mm-shadow-ring); }
+.g-hz figcaption { display: grid; gap: 6px; padding-top: 14px; color: var(--mm-text-muted); line-height: 1.5; }
+.g-hz figcaption b { color: var(--mm-text); font-weight: 600; font-size: 17px; }
+.g-hz-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mm-hair); counter-reset: hz; }
+.g-hz-steps li { counter-increment: hz; display: grid; grid-template-columns: 44px 110px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--mm-hair); color: var(--mm-text-muted); }
+.g-hz-steps li::before { content: "0" counter(hz); font-family: var(--mm-font-mono); font-size: 12px; }
+.g-hz-steps b { color: var(--mm-text); font-weight: 600; }
+@media (max-width: 700px) { .g-hz { grid-template-columns: minmax(0, 1fr); } .g-hz-steps li { grid-template-columns: 36px 80px minmax(0, 1fr); } }
 .g-em-hero { min-height: 340px; padding: 40px; }
 .g-em-title { margin: 14px 0 0; max-width: 14ch; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 500; letter-spacing: -.035em; }
 .g-em-title span { color: var(--mm-text-muted); display: block; }
@@ -976,10 +987,28 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         </ul></div>
         <div class="g-dont"><h4>Don’t</h4><ul>
           <li>Fill shapes with orange, or make text, buttons or the wordmark glow.</li>
-          <li>Pair it with the copper curtain in the same view, or use it on paper.</li>
+          <li>Add the copper curtain outside the Horizon blends, or put the glow on paper.</li>
           <li>Animate it on the website. The moving light belongs to the post video.</li>
         </ul></div>
       </div>
+      <h3 id="horizon">Horizon · the extension</h3>
+      <p class="g-p">The lit curve becomes a horizon, and the signatures we already had meet it. Black, bone, one orange, the type and the wordmark stay as they are. Use one blend per view.</p>
+      <div class="g-hz">
+        <figure class="wide"><img src="{{HZ_SUNRISE}}" alt="Horizon blend: Sunrise"><figcaption><b>Sunrise</b><span class="mm-label is-quiet">Copper curtain + lit curve</span>The lead blend. Website hero and campaign covers.</figcaption></figure>
+        <figure class="wide"><img src="{{HZ_BANNER}}" alt="Horizon blend: Sunrise banner"><figcaption><b>Sunrise banner</b><span class="mm-label is-quiet">Same blend, wide</span>Banners and headers.</figcaption></figure>
+        <figure class=""><img src="{{HZ_WORKBENCH}}" alt="Horizon blend: Lit workbench"><figcaption><b>Lit workbench</b><span class="mm-label is-quiet">Dot grid + lit curve</span>What you get and process posts.</figcaption></figure>
+        <figure class=""><img src="{{HZ_THREAD}}" alt="Horizon blend: Idea to live"><figcaption><b>Idea to live</b><span class="mm-label is-quiet">Dashed thread + lit curve</span>Steps and journeys.</figcaption></figure>
+        <figure class=""><img src="{{HZ_PASS}}" alt="Horizon blend: Pass at sunrise"><figcaption><b>Pass at sunrise</b><span class="mm-label is-quiet">Launch pass + curve</span>Pricing and offers.</figcaption></figure>
+        <figure class=""><img src="{{HZ_PAPER}}" alt="Horizon blend: Paper dots"><figcaption><b>Paper dots</b><span class="mm-label is-quiet">Paper + dots shaped as the curve</span>Proposals, invoices and documents. No glow.</figcaption></figure>
+      </div>
+      <h3>How the brand evolves</h3>
+      <ol class="g-hz-steps">
+        <li><b>Spot</b>Something new works.</li>
+        <li><b>Blend</b>Pair it with something we already own.</li>
+        <li><b>Prove</b>Try it as a post, a banner, a page and a document.</li>
+        <li><b>Approve</b>The owner picks what stays.</li>
+        <li><b>Record</b>Add it here with where to use it and its limits.</li>
+      </ol>
       <h3>4 · Prompt library</h3>
       <p class="g-p">Copy-ready prompts for ChatGPT, Gemini, Midjourney, Firefly and other image tools. Every prompt is one subject plus the same brand style and avoid list, so images made by different people with different tools still look like one brand. The pictures above are the reference look.</p>
       {{PROMPT_LIB}}

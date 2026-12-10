@@ -229,7 +229,7 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Two-tone headline:** dim setup, bone payoff.
 - **The launch pass:** a paper ticket (`#F3F0E8`, 18px radius) with an orange header strip, mono labels “FROM · TO”, IDEA → LIVE, and a price. Used for pricing, offers and receipts.
 - **Dotted workbench:** `.mm-dots` behind build logs and panels.
-- **Copper light curtain:** soft, irregular vertical copper light rising from the bottom and fading into black, as in the visual guideline cover. Avoid hard-edged bars or evenly spaced stripes. Hero sections and campaign covers only, never on every section. See `docs/brand/guideline.src.html` for the reference rendering.
+- **Copper light curtain:** soft, irregular vertical copper light rising from the bottom and fading into black, as in the visual guideline cover. Avoid hard-edged bars or evenly spaced stripes. Hero sections and campaign covers only, never on every section. It may also rise from the lit curve (Horizon · Sunrise). See `docs/brand/guideline.src.html` for the reference rendering.
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
 - **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve. The curve has a fine bright edge with a restrained soft monochrome glow; the surrounding dark surface carries fine grain rather than a cloudy blur. Use the approved generated abstract background at `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png`; the artwork is a template asset, not client work or a result. Keep text and wordmark editable. The 700-weight display headline is an exception for this template. No connector line or overlapping bottom ribbons. This curve, edge glow and texture are approved for this template; do not assume wider use. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.
@@ -263,10 +263,35 @@ Approved as a design direction on 10 Dec 2026, so new website sections, icons an
 - **Icons:** `<span class="mm-ember-icon">` around an icon from the brand set. The icon stays bone with its usual 1.6px stroke.
 - **Cards:** `<div class="mm-ember-card">`, for a short set of three or so, not every card on a page.
 - **New elements** follow the same recipe: black form, fine `#FF6A20` edge line, soft `#F2580F` glow outward.
-- **Never:** orange fills, glowing text, a glowing wordmark or button, light on paper theme, or the copper curtain in the same view.
+- **Never:** orange fills, glowing text, a glowing wordmark or button, or light on paper theme. The copper curtain joins the curve only in the Horizon blends below.
 - **Motion:** these website pieces are still. The travelling light is approved for the Post Template 2 video only.
 
 The classes live in `web/src/styles/brand/brand.css`; live examples are in the visual guideline.
+
+### Horizon (extension of v2)
+
+Approved 10 Dec 2026. The lit curve becomes a **horizon**, and the signatures we already had meet it. This extends v2; the core (black, bone, one orange, Inter Tight, the wordmark, two-tone headlines) does not change. Use one blend per view.
+
+| Blend | Existing + new | Use it for | Reference in `docs/assets/brand/horizon/` |
+|---|---|---|---|
+| Sunrise (the lead blend) | Copper light curtain rising from the lit curve | Website hero, banners, campaign covers | `1-horizon-hero.png`, `1-horizon-banner.png` |
+| Lit workbench | Dotted workbench inside the curve, dots lit near the edge | “What you get” and process posts | `2-workbench.png` |
+| Idea to live | Dashed thread climbing to an orange dot on the horizon | Steps and journeys | `3-thread.png` |
+| Pass at sunrise | Launch pass in front of the curve and a faint curtain | Pricing and offers | `4-pass.png` |
+| Paper dots | The curve drawn in dots, `#B33A06` at the edge fading to grey, no glow | Proposals, invoices and documents on Paper | `5c-paper-dots.png` |
+
+- Keep headlines clear of the bright edge. Text inside the curve sits on black.
+- Rejected, do not use: a solid dark shape filling the bottom of a Paper page.
+- Editable sources are the `.html` files beside each reference; `horizon.py` and `paper.py` regenerate them.
+- Profile files already approved (copper curtain banners) stay in use until someone asks for new ones.
+
+### How the brand evolves
+
+1. **Spot** something new that works.
+2. **Blend** it with something we already own. If it only works alone, it stays a one-off.
+3. **Prove** it in real formats: a post, a banner, a page and a document.
+4. **Approve:** the owner picks what stays.
+5. **Record** it here and in the visual guideline, with where to use it and its limits, in the same task.
 
 ## 8. Imagery
 
@@ -460,7 +485,7 @@ Black slides, one headline per slide (two-tone), a mono label and slide number, 
 
 ### A document, proposal or invoice
 
-Paper theme: `#F3F0E8` page, ink `#1D1D1F` text, muted `#595857`. Mono UPPERCASE labels, Inter Tight headings. Orange text or thin lines on paper use `#B33A06`. Use the launch pass for the price block. A4 or Letter.
+Paper theme: `#F3F0E8` page, ink `#1D1D1F` text, muted `#595857`. Mono UPPERCASE labels, Inter Tight headings. Orange text or thin lines on paper use `#B33A06`. Use the launch pass for the price block. Covers may use the Horizon · Paper dots curve. A4 or Letter.
 
 ### An email
 
