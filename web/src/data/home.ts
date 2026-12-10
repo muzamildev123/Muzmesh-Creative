@@ -32,7 +32,7 @@ export const homeDefaults = {
   answer: {
     line1: 'Every AI startup looks the same.',
     line2: 'Yours won’t.',
-    intro: '**MuzMesh** is the design partner for AI startups. Brand, landing page and launch kit, designed by people, ready in 5 days.',
+    intro: '**MuzMesh** is the design partner for AI startups. Brand, landing page and launch kit, ready in 5 days. AI-assisted, built on brand.',
     secondary: 'See what’s included',
   },
   kit: {
@@ -94,9 +94,9 @@ export const homeDefaults = {
             ],
           },
           {
-            question: 'Is it really designed by people?',
+            question: 'Do you use AI to build it?',
             answer: [
-              'Yes. A designer draws your logo, sets your brand and designs your page in Figma. No site generators, no stock templates, no sparkle icon.',
+              'Yes. The work is AI-assisted and built on your brand: the same logo, colours and type on everything we make for you.',
               'That’s the whole point. If your launch looks generated, people assume the product was too.',
             ],
           },
@@ -204,7 +204,7 @@ export const homeDefaults = {
     bookingUrl: '',
   },
   footer: {
-    tagline: '**MuzMesh** is the design partner for AI startups. Logo, brand, landing page and launch kit, designed by people.',
+    tagline: '**MuzMesh** is the design partner for AI startups. Logo, brand, landing page and launch kit. AI-assisted, built on brand.',
     email: 'muzamilawez@gmail.com',
     location: 'Pakistan',
     timeZone: 'Asia/Karachi',
