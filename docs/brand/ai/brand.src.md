@@ -8,7 +8,7 @@ Brand version {{VERSION}}. Every colour, size and font below is generated from t
 
 ## 1. The idea in one paragraph
 
-MuzMesh is the design partner for AI startups: brand, landing page and launch kit, designed by people, ready in five days. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
+MuzMesh is the design partner for AI startups: brand, landing page and launch kit, AI-assisted, built on brand, ready in five days. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
 
 Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 
@@ -198,7 +198,7 @@ We write like a founder talking to a founder: short sentences, real numbers, no 
 - **Numbers:** exact and true. “$500 to set up, $200 a month.” “Live in five business days.” Never invent stats, testimonials, client names or “10x”.
 - **Words we use:** launch, kit, pass, founder, live, yours.
 - **Words we never use:** revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect, and emoji.
-- **The human line:** “designed by people”, word for word, everywhere. Never “made by people”, “human-led, AI-assisted” or “handcrafted”.
+- **The studio line:** “AI-assisted, built on brand”, word for word. Never claim “designed by people”, “made by people”, “human-led” or “handcrafted”.
 - **Names:** MuzMesh in text, muzmesh (lowercase) in the logo, MuzMesh Creative for the legal name. “Five days” in copy, “5 days” in labels.
 
 Write: “A designer draws your logo, sets your brand and designs your page in Figma.”
