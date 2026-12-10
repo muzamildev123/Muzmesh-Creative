@@ -8,7 +8,7 @@ Brand version v2 · Nov 2026. Every colour, size and font below is generated fro
 
 ## 1. The idea in one paragraph
 
-MuzMesh is the design partner for AI startups: brand, landing page and launch kit, designed by people, ready in five days. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
+MuzMesh is the design partner for AI startups: brand, landing page and launch kit, AI-assisted, built on brand, ready in five days. The brand has to look **launched, not generated**. That means a black page, warm off-white text, one orange used sparingly, one typeface, mono labels, and real work shown in browser windows. No glowing orbs, no gradients on text, no sparkle icons, no robots.
 
 Personality: considered, plain-spoken, quietly confident, founder-to-founder.
 
@@ -268,7 +268,7 @@ Ready prompts:
 A startup founder in their late twenties working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room. Documentary photograph, honest and unstaged. Natural window light with a warm desk lamp, muted colour (about 70% saturation), soft contrast, shadows that fall to near-black, shallow depth of field, 35mm lens, fine film grain. Real, slightly lived-in workspace. Leave calm dark space on one side for a headline. Aspect ratio 4:5. Avoid: text, letters, logos, watermarks, readable screens or UI, robots, glowing brains, circuit boards, holograms, neon, purple or blue gradients, 3D renders, lens flare, posed stock smiles, handshakes, extra fingers.
 ```
 
-**Hands sketching** (3:2, Process posts, “designed by people” sections)
+**Hands sketching** (3:2, Process posts and sections about how we work)
 
 ```
 Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above. Documentary photograph, honest and unstaged. Natural window light with a warm desk lamp, muted colour (about 70% saturation), soft contrast, shadows that fall to near-black, shallow depth of field, 35mm lens, fine film grain. Real, slightly lived-in workspace. Leave calm dark space on one side for a headline. Aspect ratio 3:2. Avoid: text, letters, logos, watermarks, readable screens or UI, robots, glowing brains, circuit boards, holograms, neon, purple or blue gradients, 3D renders, lens flare, posed stock smiles, handshakes, extra fingers.
@@ -339,7 +339,7 @@ We write like a founder talking to a founder: short sentences, real numbers, no 
 - **Numbers:** exact and true. “$500 to set up, $200 a month.” “Live in five business days.” Never invent stats, testimonials, client names or “10x”.
 - **Words we use:** launch, kit, pass, founder, live, yours.
 - **Words we never use:** revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect, and emoji.
-- **The human line:** “designed by people”, word for word, everywhere. Never “made by people”, “human-led, AI-assisted” or “handcrafted”.
+- **The studio line:** “AI-assisted, built on brand”, word for word. Never claim “designed by people”, “made by people”, “human-led” or “handcrafted”.
 - **Names:** MuzMesh in text, muzmesh (lowercase) in the logo, MuzMesh Creative for the legal name. “Five days” in copy, “5 days” in labels.
 
 Write: “A designer draws your logo, sets your brand and designs your page in Figma.”
