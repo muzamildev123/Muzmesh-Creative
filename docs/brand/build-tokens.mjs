@@ -331,7 +331,7 @@ const samples = {
   h4: 'Five days, one kit.',
   stat: '$500',
   lead: 'No tiers to compare and no “contact us”. Everything in the kit comes with the setup.',
-  'body-lg': 'Is it really designed by people?',
+  'body-lg': 'Do you use AI to build it?',
   body: 'A designer draws your logo, sets your brand and designs your page in Figma.',
   button: 'Plan my launch',
   ui: 'How it works · Pricing · FAQ',
@@ -380,7 +380,7 @@ const imagery = {
   ],
   prompts: [
     { id: 'founder', title: 'Founder at work', ar: '4:5', use: 'Hero and social posts about the founder’s problem', img: 'IMG_PEOPLE_MONO', subject: 'A startup founder in their late twenties working late at a wooden desk, face lit softly by a laptop and a small desk lamp, looking at the screen rather than the camera, notebook and coffee beside the laptop, quiet evening room' },
-    { id: 'hands', title: 'Hands sketching', ar: '3:2', use: 'Process posts, “designed by people” sections', img: 'IMG_HANDS_MONO', subject: 'Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above' },
+    { id: 'hands', title: 'Hands sketching', ar: '3:2', use: 'Process posts and sections about how we work', img: 'IMG_HANDS_MONO', subject: 'Close-up of a designer’s hands sketching logo ideas in pencil in a paper notebook, eraser crumbs on the page, a mug at the edge of the frame, shot from slightly above' },
     { id: 'desk', title: 'Desk detail', ar: '1:1', use: 'Backgrounds for quotes, carousel covers, blog headers', img: 'IMG_DESK_MONO', subject: 'Top-down view of a dark wooden desk with an open notebook of website wireframe sketches, a pencil, a phone lying face down and a printed colour card with one small orange square, generous empty space around the objects' },
     { id: 'review', title: 'Design review', ar: '16:9', use: 'About page, case-study openers (as mood, not proof)', subject: 'Two people seen from behind reviewing printed pages of a website design pinned to a dark studio wall, one pointing at a detail, warm evening light from a side window' },
     { id: 'launch', title: 'Launch moment', ar: '4:5', use: 'Launch announcements, “now live” posts', subject: 'A hand holding a phone at night, the screen glowing a soft blank warm white with nothing readable on it, blurred city lights far behind, the phone held low as if just about to share something' },
