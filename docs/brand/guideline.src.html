@@ -20,6 +20,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .g-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--mm-bg); border-bottom: 1px solid var(--mm-hair); }
 .g-nav .g-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--mm-nav-h); }
 .g-nav img { height: 19px; width: auto; display: block; }
+.g-home { display: block; padding: 12px 0; }
+.g-home:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 4px; }
 @media (max-width: 420px) {
   .g-nav .is-quiet { white-space: normal; text-align: right; }
   #icons code { overflow-wrap: anywhere; }
@@ -582,7 +584,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 <div class="mm">
 <nav class="g-nav g-wrap" aria-label="Guideline">
   <div class="g-in">
-    <img src="{{WORDMARK_LIGHT}}" alt="muzmesh">
+    <a class="g-home" href="https://muzmesh-website-inbox.vercel.app/" aria-label="muzmesh, back to internal tools"><img src="{{WORDMARK_LIGHT}}" alt=""></a>
     <span class="mm-label is-quiet">Brand guideline · v2 · Nov 2026</span>
   </div>
 </nav>
