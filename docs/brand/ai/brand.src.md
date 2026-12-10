@@ -148,10 +148,22 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Copper light curtain:** soft, irregular vertical copper light rising from the bottom and fading into black, as in the visual guideline cover. Avoid hard-edged bars or evenly spaced stripes. Hero sections and campaign covers only, never on every section. See `docs/brand/guideline.src.html` for the reference rendering.
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
-- **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve with subtle fine grain. The selected design uses a 700-weight display headline as an exception for this template. The user specifically requested the generated abstract background as an asset for this template; it is not client work or a result. No connector line or overlapping bottom ribbons. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.
+- **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve. The curve has a fine bright edge with a restrained soft monochrome glow; the surrounding dark surface carries fine grain rather than a cloudy blur. Use the approved generated abstract background at `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png`; the artwork is a template asset, not client work or a result. Keep text and wordmark editable. The 700-weight display headline is an exception for this template. No connector line or overlapping bottom ribbons. This curve, edge glow and texture are approved for this template; do not assume wider use. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.
 - **Orange sign-off footer** (approved Dec 2026): the one place a large orange area is allowed, at the very end of a website. The page's dashed thread comes down, turns along the line under the giant wordmark and ends in a small orange dot. The wordmark rises from behind that line, then the dot floods the whole footer signal orange `#F2580F`, growing as a circle from the dot. On the orange, all text, lines and the wordmark are `#0E0E10` (use `muzmesh-wordmark.svg`, never the bone file); lines at 55% opacity. With reduced motion or no JavaScript the footer is simply orange. One per page, websites only: never on social posts, decks, documents or any other section. Reference: the v2 homepage footer (`web/src/components/v2/Footer.astro`).
 
 New variations like this start as clearly labelled experiments. Once approved they are added to this list, and then they are part of the brand.
+
+### Reveal visual elements
+
+These are the related elements in the approved Post Template 2, documented individually for future design exploration. The complete template is approved; new applications outside it should be reviewed before release.
+
+- **Dark reveal shape:** one broad, asymmetrical dark curve creates a calm field for the message. The image reaches the edge of the frame, rather than sitting inside a card. Leave enough dark space for legible text and use the retained background when reproducing Template 2.
+- **Monochrome edge light:** a fine bright line and soft white-to-grey light define part of the curve and fade into black. It is different from the warm copper curtain: the edge light defines a form, while the curtain provides vertical atmosphere. Avoid turning either into a coloured glow on text or the wordmark.
+- **Reveal grain:** fine texture is integrated into the selected dark background, especially around the illuminated edge. It is distinct from the general 5% white-noise overlay above; do not assign the image texture a numerical opacity without measuring it. Keep the headline clear and readable.
+- **Editorial headline:** a short, single-colour bone headline at 700 weight is approved in Template 2. The default two-tone, 500-weight system still applies elsewhere until a wider use is approved.
+- **Orange punctuation:** use a single small signal-orange full stop directly after the headline, on the same baseline. It is an accent rather than an additional detached square or decorative shape.
+
+Reference: `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png` and `.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png`. The first is the background, the second shows the complete layout; neither is evidence of client work.
 
 ## 8. Imagery
 
