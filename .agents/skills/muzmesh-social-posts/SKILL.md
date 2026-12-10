@@ -5,7 +5,7 @@ description: Write, score and plan MuzMesh Creative social posts (LinkedIn, X, F
 
 # MuzMesh social posts
 
-Version 1.9 · updated 2026-12-10 · changelog in `CHANGELOG.md` (next to this file).
+Version 1.10 · updated 2026-12-10 · changelog in `CHANGELOG.md` (next to this file).
 
 Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths below are relative to this skill's folder unless they start with `~` or `docs/`.
 
@@ -107,7 +107,7 @@ Score each draft 0–10 on these 8 criteria:
 | Checklist (company page) | `list`: a two-tone headline over 3 to 7 numbered rows | label, setup, payoff, items (3 to 7), question | black or paper |
 | **Post Template 2** | `reveal`: brief above a large headline, framed by a dark sweeping curve with fine grain; orange label square and headline stop | label, brief, headline | black |
 
-Template 2 was selected on 9 Dec 2026. Keep the layout clean: no connector line, no extra orange square under the headline and no overlapping ribbons at the bottom. Use a small orange full stop after the headline. The user selected the generated, text-free `visuals/reveal-background.png` as this template's abstract brand background; it is not client work or a result. The generator copies the background alongside the HTML as `muzmesh-reveal-background.png`; keep the two together. Keep the text and wordmark as separate editable elements. Other generated concept images remain references only. An approved Ember edge variation (10 Dec 2026) turns the edge light deep orange on the same black card: add `"variant": "ember"`. Monochrome stays the default. The example copy is fictional. `brief` and `headline` accept a string or an array of lines for deliberate line breaks. Shorten copy if it overflows; do not imply a client result without approval. Template 2 does not require a question on the image; the caption still ends with a question.
+Template 2 was selected on 9 Dec 2026. Keep the layout clean: no connector line, no extra orange square under the headline and no overlapping ribbons at the bottom. Use a small orange full stop after the headline. The user selected the generated, text-free `visuals/reveal-background.png` as this template's abstract brand background; it is not client work or a result. The generator copies the background alongside the HTML as `muzmesh-reveal-background.png`; keep the two together. Keep the text and wordmark as separate editable elements. Other generated concept images remain references only. An approved Ember edge variation (10 Dec 2026) turns the edge light deep orange on the same black card: add `"variant": "ember"`. Monochrome stays the default. The Ember edge post also has an approved video version: `python3 visuals/animate_reveal.py out.html out.mp4`. The example copy is fictional. `brief` and `headline` accept a string or an array of lines for deliberate line breaks. Shorten copy if it overflows; do not imply a client result without approval. Template 2 does not require a question on the image; the caption still ends with a question.
 
 ```
 python3 visuals/make_visual.py fields.json out.html   # add "theme": "paper" for Paper
