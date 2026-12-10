@@ -14,7 +14,7 @@
 export const seoV2 = {
   title: 'MuzMesh Creative · Your business online in 5 days',
   description:
-    'We make your logo, website, words and social media pages in 5 working days, designed by people. If we’re late, your first month is free. {setup} to start, then {monthly} a month.',
+    'We make your logo, website, words and social media pages in 5 working days. AI-assisted, built on brand. If we’re late, your first month is free. {setup} to start, then {monthly} a month.',
 };
 
 // StoryBrand: the visitor is the hero with a problem (no time to do it all),
@@ -26,7 +26,7 @@ export const heroV2 = {
   line2: 'in 5 days',
   // The problem, then the guide; the receipt lists the parts. Non-breaking
   // spaces keep short phrases together.
-  lead: 'Too busy to make a website and post online? Have one call with us and we do the rest, designed by people. {setup}\u00a0to\u00a0start, then {monthly}\u00a0a\u00a0month.',
+  lead: 'Too busy to make a website and post online? Have one call with us and we do the rest. AI-assisted, built on brand. {setup}\u00a0to\u00a0start, then {monthly}\u00a0a\u00a0month.',
   // One call to action, the same label in the nav, the hero and the end.
   primary: 'Book a 15-minute call',
   secondary: 'See what you get',
@@ -53,7 +53,7 @@ export const heroV2 = {
 export const receipt = {
   title: '5-Day Launch Kit',
   kind: 'Receipt',
-  from: 'MuzMesh Creative, designed by people',
+  from: 'MuzMesh Creative · AI-assisted, built on brand',
   kitLabel: 'What you get',
   items: [
     'Logo and brand colours',

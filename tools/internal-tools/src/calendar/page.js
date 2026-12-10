@@ -150,7 +150,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = fal
 
 /* ---------- brand check ---------- */
 const BANNED = ['revolutionary', 'unlock', 'seamless', 'supercharge', 'cutting-edge', 'cutting edge', 'ai-powered', 'ai powered', 'game-changer', 'game changer', 'elevate', 'leverag', 'world-class', 'world class', 'pixel-perfect', 'pixel perfect', 'get started', 'learn more', 'click here'];
-const WRONG_HUMAN = ['built by humans', 'design by humans', 'designed by humans', 'made by humans', 'made by people', 'handcrafted', 'hand-crafted', 'human-led'];
+const WRONG_HUMAN = ['built by humans', 'design by humans', 'designed by humans', 'made by humans', 'made by people', 'designed by people', 'handcrafted', 'hand-crafted', 'human-led'];
 function postTexts(p) {
   const f = p.fields || {};
   return [p.title, p.caption, p.alt, ...Object.values(f).filter(v => typeof v === 'string')].filter(Boolean);
@@ -160,7 +160,7 @@ function brandIssues(p) {
   const low = all.toLowerCase();
   const out = [];
   for (const w of BANNED) if (new RegExp('(^|[^a-z])' + w.replace(/[-]/g, '\\-')).test(low)) out.push(`“${w === 'leverag' ? 'leverage' : w}” is on the never-use list.`);
-  for (const w of WRONG_HUMAN) if (low.includes(w)) out.push(`Write “designed by people”, not “${w}”.`);
+  for (const w of WRONG_HUMAN) if (low.includes(w)) out.push(`Write “AI-assisted, built on brand”, not “${w}”.`);
   if (/\p{Extended_Pictographic}/u.test(all)) out.push('Remove the emoji.');
   const kit = all.match(/ai starter (kit|pack)/gi) || [];
   if (kit.some(x => x !== 'AI Starter Kit')) out.push('Write the offer as “AI Starter Kit”.');
@@ -935,13 +935,13 @@ function redrawAll() { if (S.ed && S.ed.step === 'edit') schedulePreview(); if (
 
 /* ---------- writing with Claude ---------- */
 const BRAND_BRIEF = `ABOUT MUZMESH
-MuzMesh Creative is a three-person design studio (Muzamil, Usama and Malik). It makes the AI Starter Kit for AI startups: a landing page that does not look AI-generated, social media, AEO (getting cited by ChatGPT, Perplexity and Google AI answers), tracking, and a CRM that replies to every lead. Price: $500 to set up, then $200 a month to keep it running. Every page is designed in Figma first. The human line is "designed by people", word for word.
+MuzMesh Creative is a three-person design studio (Muzamil, Usama and Malik). It makes the AI Starter Kit for AI startups: a landing page that does not look AI-generated, social media, AEO (getting cited by ChatGPT, Perplexity and Google AI answers), tracking, and a CRM that replies to every lead. Price: $500 to set up, then $200 a month to keep it running. Every page is designed in Figma first. The studio line is "AI-assisted, built on brand", word for word.
 Audience: founders of AI startups, from pre-launch to seed, 1 to 15 people, usually technical, with no designer or marketer.
 
 VOICE
 - Founder to founder. Short, plain, specific sentences. Concrete nouns. Quietly confident, never hype.
 - Never use these words: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect, get started, learn more, click here. No emoji. No exclamation marks.
-- Write "AI Starter Kit" with those capitals. Never write "built by humans", "made by people" or "handcrafted".
+- Write "AI Starter Kit" with those capitals. Never write "designed by people", "built by humans", "made by people" or "handcrafted".
 - Sentence case. Curly quotes and apostrophes (’ “ ”).
 
 TRUTH

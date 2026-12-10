@@ -26,7 +26,7 @@ Only for MuzMesh Creative work. Works the same in Claude Code and Codex. Paths b
 - **No price and no delivery time** (Chat log decision, 30 Nov 2026). Leave the price out until a newer decision allows it.
 - **No invented facts.** Every number, news item, quote and "I used to think" must be true. Use `[brackets]` for anything the poster has to fill in or check. Check news against 2 sources and put the sources in the first comment.
 - **No case studies or client results** until the client approves them. Never criticize a real company or person. Only say what they did right.
-- **No emoji.** Never use: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect. Follow the current decisions for the AI-assisted brand voice; do not claim "designed by people".
+- **No emoji.** Never use: revolutionary, unlock, seamless, supercharge, cutting-edge, AI-powered, game-changer, elevate, leverage, world-class, pixel-perfect. The studio line is "AI-assisted, built on brand"; do not claim "designed by people".
 - **Links go in the first comment**, not the body. Use 0–3 hashtags.
 - **End with an easy question** that can be answered in under 10 words, ideally either/or or yes/no.
 - **Visuals look native:** a real screen recording or screenshot, or a simple brand v2 card (diagram, then/now, data list). Never an ad poster with a price or a button. Run `node docs/brand/ai/check-brand.mjs <file>` on every card, and look at it rendered.
