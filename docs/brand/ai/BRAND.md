@@ -237,6 +237,18 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 
 New variations like this start as clearly labelled experiments. Once approved they are added to this list, and then they are part of the brand.
 
+### Reveal visual elements
+
+These are the related elements in the approved Post Template 2, documented individually for future design exploration. The complete template is approved; new applications outside it should be reviewed before release.
+
+- **Dark reveal shape:** one broad, asymmetrical dark curve creates a calm field for the message. The image reaches the edge of the frame, rather than sitting inside a card. Leave enough dark space for legible text and use the retained background when reproducing Template 2.
+- **Monochrome edge light:** a fine bright line and soft white-to-grey light define part of the curve and fade into black. It is different from the warm copper curtain: the edge light defines a form, while the curtain provides vertical atmosphere. Avoid turning either into a coloured glow on text or the wordmark.
+- **Reveal grain:** fine texture is integrated into the selected dark background, especially around the illuminated edge. It is distinct from the general 5% white-noise overlay above; do not assign the image texture a numerical opacity without measuring it. Keep the headline clear and readable.
+- **Editorial headline:** a short, single-colour bone headline at 700 weight is approved in Template 2. The default two-tone, 500-weight system still applies elsewhere until a wider use is approved.
+- **Orange punctuation:** use a single small signal-orange full stop directly after the headline, on the same baseline. It is an accent rather than an additional detached square or decorative shape.
+
+Reference: `.agents/skills/muzmesh-social-posts/visuals/reveal-background.png` and `.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png`. The first is the background, the second shows the complete layout; neither is evidence of client work.
+
 ## 8. Imagery
 
 - Show real work (in a browser window), real people and hands at work, and the textures above.

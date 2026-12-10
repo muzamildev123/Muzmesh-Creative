@@ -273,6 +273,18 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-reveal-notes > div { padding: 20px 0; border-bottom: 1px solid var(--mm-hair); }
 .g-reveal-notes h4 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
 .g-reveal-notes p { margin: 0; max-width: 40ch; color: var(--mm-text-muted); line-height: 1.55; }
+.g-reveal-study { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.g-reveal-study figure { margin: 0; min-width: 0; }
+.g-reveal-study .sample { height: 220px; border-radius: 12px; overflow: hidden; background-color: var(--mm-bg); box-shadow: var(--mm-shadow-ring); }
+.g-reveal-study .art { background-image: url('{{REVEAL_BACKGROUND}}'); background-repeat: no-repeat; }
+.g-reveal-study .shape { background-size: cover; background-position: center 45%; }
+.g-reveal-study .edge { background-size: 200% auto; background-position: 50% 31%; }
+.g-reveal-study .grain { background-size: 250% auto; background-position: 62% 23%; }
+.g-reveal-study .headline { display: flex; align-items: center; padding: 28px; font-size: clamp(34px, 4vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.g-reveal-study .headline i { color: var(--mm-accent); font-style: normal; }
+.g-reveal-study figcaption { padding: 14px 0 24px; color: var(--mm-text-muted); line-height: 1.5; }
+.g-reveal-study figcaption b { display: block; margin-bottom: 4px; color: var(--mm-text); font-weight: 600; }
+@media (max-width: 700px) { .g-reveal-study { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .g-social-row { grid-template-columns: minmax(0, 1fr); } }
 .g-story-wrap { display: flex; gap: 16px; justify-content: center; padding: 22px; background: var(--mm-c-raise-1); flex-wrap: wrap; }
 .g-story { position: relative; width: 220px; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; padding: 0 9%; gap: 6cqi; box-shadow: 0 0 0 1px rgba(244, 244, 241, .16); }
@@ -902,6 +914,14 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-reveal-sample" role="img" aria-label="Approved Reveal background showing a dark curve, fine grain and monochrome edge glow"><span class="mm-label is-quiet">Reveal · grain + edge glow</span></div>
       </div>
       <p class="g-p">The Reveal background combines fine grain, a sweeping dark curve and a soft monochrome edge glow. These elements are approved for Post Template 2; use the retained background asset for that template.</p>
+      <h3>Reveal · a closer look</h3>
+      <p class="g-p">Four parts work together in the approved post. The first three samples use the retained background; new uses beyond the template need review.</p>
+      <div class="g-reveal-study">
+        <figure><div class="sample art shape" role="img" aria-label="The dark sweeping curve in the approved Reveal background"></div><figcaption><b>01 · Dark reveal shape</b>One broad curve makes a calm space for the message.</figcaption></figure>
+        <figure><div class="sample art edge" role="img" aria-label="Detail of the fine bright edge and soft monochrome glow"></div><figcaption><b>02 · Monochrome edge light</b>A fine edge and soft light define the form. The copper curtain creates a different, warmer atmosphere.</figcaption></figure>
+        <figure><div class="sample art grain" role="img" aria-label="Detail of the fine texture in the approved background"></div><figcaption><b>03 · Reveal grain</b>Texture is part of the retained image. It is separate from the general 5% grain overlay.</figcaption></figure>
+        <figure><div class="sample headline"><span>A clear<br>point<i>.</i></span></div><figcaption><b>04 · Editorial type and punctuation</b>A short bone headline carries one orange full stop. The 700-weight headline is approved for this template.</figcaption></figure>
+      </div>
       <div class="g-dd">
         <div class="g-do"><h4>Do</h4><ul>
           <li>Photograph real work sessions, sketches, Figma files and the people doing them.</li>
