@@ -55,6 +55,7 @@ h1{font-weight:500;text-wrap:balance}
 </div>
 </main><script>
 const DUR = 7;
+const DOT = "label";
 const art = document.querySelector('.reveal-art'), post = document.querySelector('.post');
 const head = art.cloneNode(); head.className = 'fx'; art.after(head);
 function lines(el){
@@ -77,6 +78,48 @@ function point(p){ const n=p*(P.length-1), i=Math.min(P.length-2,Math.floor(n)),
 const CX = 420, CY = 880;
 const angle = ([x,y]) => (Math.atan2(x-CX, CY-y)*180/Math.PI + 360) % 360;
 const A0 = angle(P[0]) - 8;
+// The full stop. DOT picks how it arrives; the travelling copy swaps for the real glyph when it lands.
+const fly = document.createElement('i'); fly.style.cssText = 'position:absolute;display:block;background:#F2580F;z-index:2;pointer-events:none'; post.appendChild(fly);
+let END, D, SQ;
+function measure(){
+  title.forEach(el => el.style.transform = 'none');
+  const r = stop.getBoundingClientRect();
+  END = [747, 961]; D = 26;
+  const q = document.querySelector('.sq').getBoundingClientRect(); SQ = [q.x+q.width/2, q.y+q.height/2 + 14*(1-1)];
+}
+function place(x,y,w,h,round,o){ Object.assign(fly.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px',borderRadius:round,opacity:o}); }
+const mix = (a,b,k) => a+(b-a)*k;
+function bezier2(a,c,b,k){ return [mix(mix(a[0],c[0],k),mix(c[0],b[0],k),k), mix(mix(a[1],c[1],k),mix(c[1],b[1],k),k)]; }
+function dot(t,p){
+  let landed = false; fly.style.opacity = 0;
+  if (DOT === 'quiet') landed = true;               // arrives as part of the last line
+  if (DOT === 'drop') {                             // falls, one small bounce
+    const fall = clamp((t-3.3)/.42), b = clamp((t-3.72)/.3);
+    if (t >= 3.3) {
+      let y = mix(END[1]-190, END[1], fall*fall), w = D, h = D;
+      if (fall >= 1) { y = END[1] - 22*Math.sin(Math.PI*b); const sq = Math.max(0,1-(t-3.72)/.12); w = D*(1+.22*sq); h = D*(1-.22*sq); y += (D-h)/2; }
+      landed = b >= 1; if (!landed) place(END[0],y,w,h,'50%',clamp((t-3.3)/.12));
+    }
+  }
+  if (DOT === 'label') {                            // the label square travels down and rounds into the stop
+    const k = at(t,3.2,1.05,inout);
+    if (t >= 3.2) { landed = k >= 1; if (!landed) { const j = 1-k, C1 = [200,-60], C2 = [1100,200]; const [x,y] = [0,1].map(n => j*j*j*SQ[n] + 3*j*j*k*C1[n] + 3*j*k*k*C2[n] + k*k*k*END[n]); const d = mix(14,D,k); place(x,y,d,d,(50*clamp((k-.35)/.6))+'%',1); } }
+  }
+  if (DOT === 'light') {                            // rides the edge with the light, then peels off into place
+    const LEAVE = .62, start = .5;
+    const k = at(t,3.0,.85,inout);
+    if (t >= start) {
+      landed = k >= 1;
+      if (!landed) {
+        const on = point(Math.min(p,LEAVE));
+        const [x,y] = k > 0 ? bezier2(point(LEAVE),[960,980],END,k) : on;
+        const d = mix(13,D,k); place(x,y,d,d,'50%',at(t,start,.3));
+      }
+    }
+  }
+  stop.style.opacity = landed ? 1 : 0;
+}
+measure();
 window.seek = function(t){
   // 1. the light travels along the edge
   const p = at(t,.5,2.6,inout);
@@ -93,9 +136,7 @@ window.seek = function(t){
   rise(label, at(t,.1,.6), 14);
   brief.forEach((el,i) => rise(el, at(t,.35+i*.14,.8), 28));
   title.forEach((el,i) => rise(el, at(t,2.1+i*.22,.8), 56));
-  const s = clamp((t-3.15)/.45);
-  stop.style.opacity = s > 0 ? 1 : 0;
-  stop.style.transform = `scale(${s < 1 ? 1 + 1.1*(1-out(s)) : 1})`;
+  dot(t, p);
   rise(foot, at(t,3.5,.7), 12);
   // 3. hold, then fade the whole post so the loop restarts cleanly
   [...post.children].forEach(c => c.style.visibility = 'visible');
