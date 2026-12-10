@@ -419,10 +419,22 @@ If you cannot load the files, paste the CSS variables from section 12 into a `<s
 | Story, reel cover | 1080×1920 (keep the top 250px and bottom 340px clear) |
 | Link preview (OG) | 1200×630 |
 | LinkedIn banner | 1584×396 (text starts 30% from the left) |
-| X header | 1500×500 |
+| LinkedIn company page cover | 1128×191, upload at 4200×700 (text starts 30% from the left) |
+| X header | 1500×500 (keep text in the middle 60%) |
 | Avatar | 800×800 |
 | YouTube thumbnail | 1280×720 |
 | Fiverr gig image | 1280×769 |
+
+**Approved profile files** (Dec 2026). Use these as they are on the MuzMesh pages; make a new one only when the offer or headline changes.
+
+| File | Use |
+|---|---|
+| `docs/assets/linkedin/muzmesh-company-cover-4200.jpg` | LinkedIn company page cover |
+| `docs/assets/linkedin/muzmesh-banner@2x.png` | LinkedIn profile banner |
+| `docs/assets/social/muzmesh-x-header@2x.png` | X header |
+| `docs/assets/linkedin/muzmesh-company-logo.png` | Logo on LinkedIn and X |
+
+They share one headline, “Your business online in five days.”, the soft copper light curtain across the full width, and a dark shade behind the text and wordmark. Tagline and bio: “Your business online in five days. Logo, brand, website, copy and first posts. AI-assisted, built on brand.”
 
 ### A deck
 
