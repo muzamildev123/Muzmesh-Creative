@@ -1,0 +1,59 @@
+<title>MuzMesh Horizon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<style>
+/* layout: one large opening image, then blends as equal cards, then the evolution method. Single black theme per Brand v2. */
+:root{color-scheme:dark;--bg:#000000;--fg:#F4F4F1;--dim:#77777C;--line:#2C2C35;--accent:#F2580F}
+body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",sans-serif;margin:0}
+main{max-width:1120px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.sq{display:inline-block;width:5px;height:5px;background:var(--accent);margin-right:10px;vertical-align:middle}
+h1{font-weight:500;font-size:clamp(34px,6vw,64px);letter-spacing:-.04em;line-height:1.02;margin:16px 0}
+h2{font-weight:500;font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;line-height:1.08;margin:80px 0 12px}
+h1 span,h2 span{color:var(--dim)}
+h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:16px 0 4px}
+p{max-width:62ch;font-size:16px;line-height:1.55;margin:0;color:var(--dim)}
+figure{margin:32px 0 0;min-width:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-sizing:border-box}
+.recipe{margin:6px 0 4px;color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:500 14px "Inter Tight",sans-serif;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--fg)}
+ol{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:48px minmax(90px,150px) minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+li b{font-weight:500;font-size:17px}li span:last-child{color:var(--dim);font-size:15px;line-height:1.5}li .mono{color:var(--dim)}
+@media (max-width:560px){li{grid-template-columns:40px minmax(0,1fr)}li span:last-child{grid-column:2}}
+</style>
+<main>
+<div class="mono"><span class="sq"></span>Brand evolution · experiment, not yet approved</div>
+<h1><span>The curve becomes</span> a horizon</h1>
+<p>The new post gave us one new shape: a curve with a lit edge. Instead of adding it beside the old brand, each thing we already own now meets it. Black, bone, one orange, our type and our wordmark stay exactly as they are.</p>
+<div id="list"></div>
+<h2><span>How the brand</span> grows from here</h2>
+<p>The same five steps for every new idea, so the brand changes without drifting.</p>
+<ol>
+<li><span class="mono">01</span><b>Spot</b><span>Something new works, like the lit curve in a post.</span></li>
+<li><span class="mono">02</span><b>Blend</b><span>Pair it with something we already own. If it only works alone, it stays a one-off.</span></li>
+<li><span class="mono">03</span><b>Prove</b><span>Make it in real formats: a post, a banner, a page and a document.</span></li>
+<li><span class="mono">04</span><b>Approve</b><span>You pick what stays. The rest is dropped.</span></li>
+<li><span class="mono">05</span><b>Record</b><span>It goes into the guideline with a new version number, where to use it and its limits.</span></li>
+</ol>
+<p id="msg" role="status" style="margin-top:20px"></p>
+</main>
+<script>
+const B=[
+["1-horizon-hero","1 · Sunrise","Copper light curtain + lit curve","Website hero. The light we use on covers now rises from the curve."],
+["1-horizon-banner","","","The same idea as a LinkedIn banner."],
+["2-workbench","2 · Lit workbench","Dotted workbench + lit curve","What's included, process and product posts. The dots light up near the edge."],
+["3-thread","3 · Idea to live","Dashed thread and orange dot + lit curve","Steps and journeys. The thread climbs and ends on the horizon."],
+["4-pass","4 · Pass at sunrise","Launch pass + curve and curtain","Pricing and offers."],
+["5a-paper-line","5A · Paper, one line","Paper + fine curve + dashed thread","Documents. The quietest option."],
+["5b-paper-sunrise","5B · Paper sunrise","Paper + curve + soft curtain","Proposal covers on screen."],
+["5c-paper-dots","5C · Paper dots","Paper + dotted workbench shaped into the curve","Proposals and invoices, on screen or in print."]];
+const fig=([f,t,r,d])=>`<figure><img src="${f}.png" alt="${t||d}">${t?`<h3>${t}</h3><div class="recipe mono">${r}</div>`:""}<p style="${t?"":"margin-top:12px"}">${d}</p><div class="btns"><button hidden data-f="${f}.png">Download 1x</button><button hidden data-f="${f}@2x.png">Download 2x</button></div></figure>`;
+const list=document.getElementById("list");
+list.innerHTML=fig(B[0])+fig(B[1])+`<div class="grid">${B.slice(2).map(fig).join("")}</div>`;
+(async()=>{const dl=await window.claude?.use("downloads");if(!dl)return;
+list.querySelectorAll("button").forEach(b=>{b.hidden=false;b.onclick=async()=>{try{const data=await(await fetch(b.dataset.f)).blob();await dl.save({filename:"muzmesh-horizon-"+b.dataset.f,data})}catch(e){document.getElementById("msg").textContent="Download did not finish. Try again."}}})})();
+</script>
