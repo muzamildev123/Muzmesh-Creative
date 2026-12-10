@@ -35,7 +35,7 @@
       "ash": {
         "$type": "color",
         "$value": "#77777C",
-        "$description": "Dimmed first line of a two-tone headline (\"Every AI startup looks the same.\")."
+        "$description": "Dimmed first line of a two-tone headline (\"Your business online\")."
       },
       "paper": {
         "$type": "color",
