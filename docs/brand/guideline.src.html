@@ -1185,6 +1185,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <div class="g-variants" role="group" aria-label="Reveal colour variation" hidden>
         <button class="mm-chip" type="button" aria-pressed="true" aria-controls="g-reveal-mono">Monochrome</button>
         <button class="mm-chip" type="button" aria-pressed="false" aria-controls="g-reveal-ember">Ember edge</button>
+        <button class="mm-chip" type="button" aria-pressed="false" aria-controls="g-reveal-motion">Ember edge · motion</button>
       </div>
       <div class="g-social-row" id="g-reveal-mono">
         <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
@@ -1202,6 +1203,15 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
           <div><span class="mm-label is-quiet">01 · What changes</span><h4>The light turns orange.</h4><p>The edge line and its glow are deep orange. Layout, type, curve and grain are the same as the monochrome version.</p></div>
           <div><span class="mm-label is-quiet">02 · What stays</span><h4>The card stays black.</h4><p>Keep the inside of the curve and the background black, the text bone, and the small orange label square and full stop.</p></div>
           <div><span class="mm-label is-quiet">03 · Use</span><h4>This template only.</h4><p>Monochrome is still the default. Do not fill the shape with orange or carry the orange glow into other layouts.</p></div>
+        </div>
+      </div>
+
+      <div class="g-social-row" id="g-reveal-motion">
+        <div class="g-stage"><video src="{{REVEAL_MOTION}}" muted loop playsinline controls preload="metadata" aria-label="Ember edge post in motion: orange light travels along the curve, then the headline rises line by line" style="display:block;width:100%;height:auto;aspect-ratio:4/5"></video><div class="g-cap"><span>Approved motion</span><span>1080 × 1350 · 7 s · silent</span></div></div>
+        <div class="g-reveal-notes" aria-label="Motion rules">
+          <div><span class="mm-label is-quiet">01 · Order</span><h4>Light, then headline.</h4><p>The label and brief rise in. The orange light travels once along the curve. The headline follows line by line, then the wordmark.</p></div>
+          <div><span class="mm-label is-quiet">02 · Full stop</span><h4>No move of its own.</h4><p>The orange full stop arrives with the last line. No pop, bounce or travelling dot.</p></div>
+          <div><span class="mm-label is-quiet">03 · Posting</span><h4>Set the thumbnail.</h4><p>The video opens on black, so upload the still Ember edge post as its thumbnail. This motion is approved for this video only.</p></div>
         </div>
       </div>
 
@@ -1490,7 +1500,12 @@ landing.html
     chips.forEach(function (c) {
       var on = c === chip;
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      document.getElementById(c.getAttribute('aria-controls')).hidden = !on;
+      var panel = document.getElementById(c.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      var video = panel.querySelector('video');
+      if (!video) return;
+      if (on && !matchMedia('(prefers-reduced-motion: reduce)').matches) { var play = video.play(); if (play) play.catch(function () {}); }
+      else video.pause();
     });
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { show(c); }); });
