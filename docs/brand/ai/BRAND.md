@@ -229,7 +229,7 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Two-tone headline:** dim setup, bone payoff.
 - **The launch pass:** a paper ticket (`#F3F0E8`, 18px radius) with an orange header strip, mono labels “FROM · TO”, IDEA → LIVE, and a price. Used for pricing, offers and receipts.
 - **Dotted workbench:** `.mm-dots` behind build logs and panels.
-- **Copper light curtain:** soft vertical copper streaks rising from the bottom. Hero sections and campaign covers only, never on every section.
+- **Copper light curtain:** soft, irregular vertical copper light rising from the bottom and fading into black, as in the visual guideline cover. Avoid hard-edged bars or evenly spaced stripes. Hero sections and campaign covers only, never on every section. See `docs/brand/guideline.src.html` for the reference rendering.
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
 - **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve with subtle fine grain. The selected design uses a 700-weight display headline as an exception for this template. The user specifically requested the generated abstract background as an asset for this template; it is not client work or a result. No connector line or overlapping bottom ribbons. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.

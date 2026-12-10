@@ -475,7 +475,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-og .side img { height: 3cqi; width: auto; }
 .g-og .side .pill { display: inline-flex; align-items: center; height: 5.6cqi; padding: 0 2.6cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 2.2cqi; font-weight: 600; }
 .g-og .side small { font-family: var(--mm-font-mono); font-size: 1.7cqi; letter-spacing: .06em; text-transform: uppercase; color: rgba(244, 244, 241, .56); }
-.g-curtain { position: absolute; inset: auto 0 0; height: 60%; background: linear-gradient(180deg, transparent, rgba(242, 88, 15, .0) 20%, rgba(204, 61, 8, .32)); pointer-events: none; -webkit-mask: repeating-linear-gradient(90deg, #000 0 7%, rgba(0, 0, 0, .35) 7% 13%); mask: repeating-linear-gradient(90deg, #000 0 7%, rgba(0, 0, 0, .35) 7% 13%); }
+.g-curtain { position: absolute; inset: auto 0 0; height: 60%; background: #000; background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none; }
 .g-doc { background: #f3f0e8; color: #1d1d1f; padding: 28px; display: grid; gap: 16px; font-size: 13px; }
 .g-doc .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding-bottom: 14px; border-bottom: 1px solid #d9d4c7; }
 .g-doc .top img { height: 15px; flex: none; }
@@ -595,7 +595,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-pl-card { border-radius: var(--mm-radius-lg); overflow: hidden; background: var(--mm-surface); box-shadow: var(--mm-shadow-ring); display: flex; flex-direction: column; min-width: 0; }
 .g-pl-card > img, .g-pl-ph { display: block; width: 100%; height: 150px; object-fit: cover; }
 .g-pl-ph { background: radial-gradient(70% 90% at 30% 30%, rgba(242,88,15,.16), transparent 70%), var(--mm-c-raise-2); }
-.g-pl-ph.cu { background: linear-gradient(180deg, transparent 20%, rgba(204,61,8,.5)); -webkit-mask: repeating-linear-gradient(90deg, #000 0 8%, rgba(0,0,0,.35) 8% 14%); mask: repeating-linear-gradient(90deg, #000 0 8%, rgba(0,0,0,.35) 8% 14%); background-color: #000; }
+.g-pl-ph.cu { background: #000; background-size: 100% 100%; background-repeat: no-repeat; }
 .g-pl-card .b { padding: 16px 18px 18px; display: grid; gap: 10px; flex: 1; align-content: start; }
 .g-pl-card .t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .g-pl-card .t b { font-weight: 600; font-size: 15px; }
@@ -1807,7 +1807,7 @@ Icons: 16px grid, 1.6px stroke, round caps and joins, no fills, `currentColor`. 
 - **Two-tone headline:** dim setup, bone payoff.
 - **The launch pass:** a paper ticket (`#F3F0E8`, 18px radius) with an orange header strip, mono labels “FROM · TO”, IDEA → LIVE, and a price. Used for pricing, offers and receipts.
 - **Dotted workbench:** `.mm-dots` behind build logs and panels.
-- **Copper light curtain:** soft vertical copper streaks rising from the bottom. Hero sections and campaign covers only, never on every section.
+- **Copper light curtain:** soft, irregular vertical copper light rising from the bottom and fading into black, as in the visual guideline cover. Avoid hard-edged bars or evenly spaced stripes. Hero sections and campaign covers only, never on every section. See `docs/brand/guideline.src.html` for the reference rendering.
 - **Grain:** 5% white noise on full-bleed dark areas only.
 - **Browser window:** real client work, at real size, in `.mm-window` with a real URL in the bar.
 - **Post Template 2** (approved Dec 2026): a black social card with a small orange-square label, short brief, large bone headline with one orange full stop, and a single dark sweeping curve with subtle fine grain. The selected design uses a 700-weight display headline as an exception for this template. The user specifically requested the generated abstract background as an asset for this template; it is not client work or a result. No connector line or overlapping bottom ribbons. The reusable layout lives in `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` as `reveal`.
@@ -2319,6 +2319,10 @@ landing.html
   var t0 = performance.now(), last = 0, raf = 0, visible = true;
   function loop(now) { raf = requestAnimationFrame(loop); if (!visible || now - last < 16) return; last = now; draw(4 + (now - t0) / 1000); }
   draw(4);
+  // Reuse the cover's rendered curtain for the guide's smaller examples.
+  // A still frame avoids running a separate animation in every card.
+  var curtainImage = 'url("' + cv.toDataURL('image/png') + '")';
+  document.querySelectorAll('.g-curtain, .g-pl-ph.cu').forEach(function (el) { el.style.backgroundImage = curtainImage; });
   if (!reduce) {
     raf = requestAnimationFrame(loop);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
