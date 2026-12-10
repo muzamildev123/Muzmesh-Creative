@@ -269,6 +269,22 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-carousel ol li b { font-family: var(--mm-font-mono); font-weight: 400; font-size: 4.6cqi; color: var(--mm-c-signal); padding-top: .5cqi; }
 .g-carousel .pill { align-self: start; display: inline-flex; align-items: center; height: 13cqi; padding: 0 7cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 5.6cqi; font-weight: 600; }
 .g-social-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.g-reveal-notes { display: grid; align-content: start; gap: 0; border-top: 1px solid var(--mm-hair); }
+.g-reveal-notes > div { padding: 20px 0; border-bottom: 1px solid var(--mm-hair); }
+.g-reveal-notes h4 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.g-reveal-notes p { margin: 0; max-width: 40ch; color: var(--mm-text-muted); line-height: 1.55; }
+.g-reveal-study { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.g-reveal-study figure { margin: 0; min-width: 0; }
+.g-reveal-study .sample { height: 220px; border-radius: 12px; overflow: hidden; background-color: var(--mm-bg); box-shadow: var(--mm-shadow-ring); }
+.g-reveal-study .art { background-image: url('{{REVEAL_BACKGROUND}}'); background-repeat: no-repeat; }
+.g-reveal-study .shape { background-size: cover; background-position: center 45%; }
+.g-reveal-study .edge { background-size: 200% auto; background-position: 50% 31%; }
+.g-reveal-study .grain { background-size: 250% auto; background-position: 62% 23%; }
+.g-reveal-study .headline { display: flex; align-items: center; padding: 28px; font-size: clamp(34px, 4vw, 56px); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.g-reveal-study .headline i { color: var(--mm-accent); font-style: normal; }
+.g-reveal-study figcaption { padding: 14px 0 24px; color: var(--mm-text-muted); line-height: 1.5; }
+.g-reveal-study figcaption b { display: block; margin-bottom: 4px; color: var(--mm-text); font-weight: 600; }
+@media (max-width: 700px) { .g-reveal-study { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .g-social-row { grid-template-columns: minmax(0, 1fr); } }
 .g-story-wrap { display: flex; gap: 16px; justify-content: center; padding: 22px; background: var(--mm-c-raise-1); flex-wrap: wrap; }
 .g-story { position: relative; width: 220px; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; padding: 0 9%; gap: 6cqi; box-shadow: 0 0 0 1px rgba(244, 244, 241, .16); }
@@ -409,10 +425,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-slop b { display: block; font-size: 5cqi; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(180deg, #fff 30%, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .g-slop span { display: inline-block; margin-top: 2cqi; padding: 1.2cqi 3cqi; border-radius: 99px; font-size: 1.8cqi; font-weight: 600; background: linear-gradient(135deg, #8b5cf6, #3b82f6); box-shadow: 0 0 24px rgba(139, 92, 246, .6); }
 .g-slop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255, 122, 89, .9) 50%, transparent calc(50% + 1px)); }
-.g-tex { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.g-tex { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .g-tex { grid-template-columns: minmax(0, 1fr); } }
-.g-tex > div { height: 150px; border-radius: 12px; position: relative; overflow: hidden; background: #000; box-shadow: var(--mm-shadow-ring); }
+.g-tex > div { height: 150px; border-radius: 12px; position: relative; overflow: hidden; background-color: #000; box-shadow: var(--mm-shadow-ring); }
 .g-tex span { position: absolute; left: 12px; bottom: 10px; }
+.g-tex .g-reveal-sample { background: #000 url('{{REVEAL_BACKGROUND}}') center 39% / cover no-repeat; }
+.g-tex .g-reveal-sample span { padding: 4px 8px; background: var(--mm-bg); }
 .g-grain { position: absolute; inset: 0; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .g-casepost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .g-casepost::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.1) 40%, rgba(0,0,0,.85)); }
@@ -893,6 +911,16 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="mm-dots"><span class="mm-label is-quiet">Dotted workbench · 24px</span></div>
         <div><div class="g-curtain" style="height:100%"></div><span class="mm-label is-quiet">Copper light curtain · hero only</span></div>
         <div style="background:#141418"><div class="g-grain"></div><span class="mm-label is-quiet">Grain · 5% on full-bleed dark</span></div>
+        <div class="g-reveal-sample" role="img" aria-label="Approved Reveal background showing a dark curve, fine grain and monochrome edge glow"><span class="mm-label is-quiet">Reveal · grain + edge glow</span></div>
+      </div>
+      <p class="g-p">The Reveal background combines fine grain, a sweeping dark curve and a soft monochrome edge glow. These elements are approved for Post Template 2; use the retained background asset for that template.</p>
+      <h3>Reveal · a closer look</h3>
+      <p class="g-p">Four parts work together in the approved post. The first three samples use the retained background; new uses beyond the template need review.</p>
+      <div class="g-reveal-study">
+        <figure><div class="sample art shape" role="img" aria-label="The dark sweeping curve in the approved Reveal background"></div><figcaption><b>01 · Dark reveal shape</b>One broad curve makes a calm space for the message.</figcaption></figure>
+        <figure><div class="sample art edge" role="img" aria-label="Detail of the fine bright edge and soft monochrome glow"></div><figcaption><b>02 · Monochrome edge light</b>A fine edge and soft light define the form. The copper curtain creates a different, warmer atmosphere.</figcaption></figure>
+        <figure><div class="sample art grain" role="img" aria-label="Detail of the fine texture in the approved background"></div><figcaption><b>03 · Reveal grain</b>Texture is part of the retained image. It is separate from the general 5% grain overlay.</figcaption></figure>
+        <figure><div class="sample headline"><span>A clear<br>point<i>.</i></span></div><figcaption><b>04 · Editorial type and punctuation</b>A short bone headline carries one orange full stop. The 700-weight headline is approved for this template.</figcaption></figure>
       </div>
       <div class="g-dd">
         <div class="g-do"><h4>Do</h4><ul>
@@ -1133,12 +1161,13 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 
       <h3>Post Template 2 · Reveal</h3>
       <div class="g-social-row">
-        <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;max-width:400px;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
-        <div class="g-do"><h4>Use this layout</h4><ul>
-          <li>Black background, a small orange-square label, brief and bone headline with an orange full stop.</li>
-          <li>One dark sweeping curve with fine grain. Use the approved generated background; keep the text and wordmark editable.</li>
-          <li>The 700-weight headline is approved for this template. Leave out connector lines and overlapping bottom ribbons.</li>
-        </ul></div>
+        <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
+        <div class="g-reveal-notes" aria-label="Reveal template design elements">
+          <div><span class="mm-label is-quiet">01 · Shape</span><h4>One sweeping curve.</h4><p>A single dark form frames the message. Its fine bright edge separates it from the black background.</p></div>
+          <div><span class="mm-label is-quiet">02 · Light &amp; texture</span><h4>Soft glow. Fine grain.</h4><p>A restrained monochrome glow follows the edge; fine grain gives the dark surface its texture. Use the approved background asset.</p></div>
+          <div><span class="mm-label is-quiet">03 · Type &amp; accent</span><h4>A clear point.</h4><p>Pair the small orange-square label and brief with a large bone headline and one orange full stop. The 700 weight is approved for this template.</p></div>
+          <div><span class="mm-label is-quiet">04 · Use</span><h4>Keep the copy editable.</h4><p>Keep the wordmark separate. Use one curve; leave out connector lines and overlapping ribbons. These treatments are approved for this template.</p></div>
+        </div>
       </div>
 
       <h3>Profiles</h3>
