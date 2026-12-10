@@ -53,32 +53,43 @@ const WM_H = WM_W / (9007 / 1512);
 const CX = 540;
 const CY = 640;
 
+const U = 140; // grid cell: the wordmark spans 6 cells
+const COLS = [0, 1, 2, 3, 4, 5, 6].map((i) => CX - WM_W / 2 + i * U);
+const ROWS = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((k) => CY + k * U);
+const DIAG = [-2 * U, 0, 2 * U];
+
 const Grid: React.FC = () => {
   const f = useCurrentFrame();
-  const g = (s: number, d = 26) => p(f, s, d);
+  const g = (s: number, d = 30) => p(f, s, d);
   const x0 = CX - WM_W / 2, x1 = CX + WM_W / 2;
   const top = CY - WM_H / 2, bot = CY + WM_H / 2;
-  const xh = top + WM_H * 0.26; // x-height line (approx)
-  const reveal = p(f, 40, 34, inOut);
-  const exit = 0;
+  const reveal = p(f, 44, 34, inOut);
+  const calm = 1 - 0.55 * p(f, 46, 36, inOut); // grid steps back as the wordmark arrives
+  const push = interpolate(f, [0, 125], [1.08, 1], { extrapolateRight: 'clamp', easing: out });
+  const R = [2 * U, 3 * U];
   return (
-    <AbsoluteFill style={{ opacity: 1 - exit, transform: `translateY(${-exit * 60}px)` }}>
-      <svg width={1080} height={1350} style={{ position: 'absolute', inset: 0 }}>
-        <Ln x1={0} y1={top} x2={1080} y2={top} pr={g(0)} />
-        <Ln x1={0} y1={xh} x2={1080} y2={xh} pr={g(4)} o={0.3} dash="6 10" />
-        <Ln x1={0} y1={bot} x2={1080} y2={bot} pr={g(8)} />
-        <Ln x1={x0} y1={0} x2={x0} y2={1350} pr={g(12)} />
-        <Ln x1={x1} y1={0} x2={x1} y2={1350} pr={g(16)} />
-        <Ln x1={x0} y1={top} x2={x1} y2={bot} pr={g(20, 34)} o={0.28} />
-        <Ln x1={x0} y1={bot} x2={x1} y2={top} pr={g(24, 34)} o={0.28} />
-        <circle cx={CX} cy={CY} r={WM_H * 1.25} fill="none" stroke={C.ash} strokeOpacity={0.35} strokeWidth={1.5} strokeDasharray={`${2 * Math.PI * WM_H * 1.25}`} strokeDashoffset={2 * Math.PI * WM_H * 1.25 * (1 - g(14, 40))} />
-        {[x0, x1].flatMap((x) => [top, bot].map((y) => <rect key={`${x}${y}`} x={x - 5} y={y - 5} width={10} height={10} fill="none" stroke={C.bone} strokeOpacity={0.8 * g(30, 10)} />))}
+    <AbsoluteFill style={{ background: C.raise }}>
+      <svg width={1080} height={1350} style={{ position: 'absolute', inset: 0, scale: String(push), transformOrigin: `${CX}px ${CY}px` }}>
+        <g opacity={calm}>
+          {ROWS.map((y, i) => <Ln key={y} x1={0} y1={y} x2={1080} y2={y} pr={g(-10 + i * 3)} o={0.75} />)}
+          {COLS.map((x, i) => <Ln key={x} x1={x} y1={0} x2={x} y2={1350} pr={g(-6 + i * 3)} o={0.75} />)}
+          {DIAG.map((d, i) => <Ln key={`a${d}`} x1={CX - 800 + d} y1={CY - 800} x2={CX + 800 + d} y2={CY + 800} pr={g(4 + i * 4, 38)} o={0.7} />)}
+          <Ln x1={CX - 800} y1={CY + 800} x2={CX + 800} y2={CY - 800} pr={g(10, 38)} o={0.7} />
+          {[CY - 3.5 * U, CY + 3.5 * U].map((y) => <line key={y} x1={0} y1={y} x2={1080 * g(8)} y2={y} stroke={C.ash} strokeWidth={1.5} strokeDasharray="8 8" />)}
+          {[50, 1030].map((x) => <line key={x} x1={x} y1={0} x2={x} y2={1350 * g(10)} stroke={C.ash} strokeWidth={1.5} strokeDasharray="8 8" />)}
+          {R.map((r, i) => <circle key={r} cx={CX} cy={CY} r={r} fill="none" stroke={C.ash} strokeWidth={1.5} strokeDasharray={`${2 * Math.PI * r}`} strokeDashoffset={2 * Math.PI * r * (1 - g(10 + i * 8, 46))} transform={`rotate(${i ? 120 : -90} ${CX} ${CY})`} />)}
+        </g>
+        <rect x={x0} y={top} width={WM_W} height={WM_H} fill="none" stroke={C.bone} strokeWidth={1.5} strokeOpacity={g(30, 14) * (1 - 0.75 * p(f, 70, 24))} />
+        {COLS.flatMap((x) => [top, bot].map((y) => <rect key={`${x}-${y}`} x={x - 5} y={y - 5} width={10} height={10} fill={C.raise} stroke={C.bone} strokeOpacity={g(32, 10) * (1 - 0.6 * p(f, 70, 24))} fillOpacity={g(32, 10) * (1 - p(f, 70, 24))} />))}
+        {[0, 1, 2].map((i) => <rect key={i} x={COLS[i * 2] + 20} y={CY - 2.5 * U - 2} width={(2 * U - 40) * g(50 + i * 6, 18)} height={4} fill={C.signal} />)}
       </svg>
       <div style={{ position: 'absolute', left: x0, top }}>
         <Wordmark w={WM_W} reveal={reveal} />
       </div>
-      <Label text="Brand v2" style={{ position: 'absolute', left: x0, top: top - 70, opacity: g(36, 14) }} />
-      <Label text="Wordmark" style={{ position: 'absolute', right: x0, top: bot + 40, opacity: g(60, 14) }} />
+      {[0, 1, 2].map((i) => (
+        <div key={i} style={{ position: 'absolute', left: COLS[i * 2], width: 2 * U, top: CY - 2.5 * U - 40, textAlign: 'center', fontFamily: MONO, fontSize: 22, color: C.bone, opacity: g(60 + i * 6, 14) }}>2×</div>
+      ))}
+      <Label text="Wordmark · 6 units" style={{ position: 'absolute', left: x0 + 16, top: CY + 1.5 * U + 20, background: C.raise, padding: '8px 14px', color: C.bone, opacity: g(66, 14) }} />
     </AbsoluteFill>
   );
 };
