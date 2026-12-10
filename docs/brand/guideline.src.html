@@ -271,6 +271,14 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-carousel ol li b { font-family: var(--mm-font-mono); font-weight: 400; font-size: 4.6cqi; color: var(--mm-c-signal); padding-top: .5cqi; }
 .g-carousel .pill { align-self: start; display: inline-flex; align-items: center; height: 13cqi; padding: 0 7cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 5.6cqi; font-weight: 600; }
 .g-social-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.g-em-hero { min-height: 340px; padding: 40px; }
+.g-em-title { margin: 14px 0 0; max-width: 14ch; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 500; letter-spacing: -.035em; }
+.g-em-title span { color: var(--mm-text-muted); display: block; }
+.g-em-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; padding: 52px 24px 36px; background: var(--mm-bg); }
+.g-em-icons figure { margin: 0; display: grid; justify-items: center; gap: 12px; font-size: 14px; color: var(--mm-text-muted); }
+.g-em-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.g-em-cards b { font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.g-em-cards p { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--mm-text-muted); }
 .g-variants { display: flex; flex-wrap: wrap; gap: 8px; }
 .g-variants[hidden], .g-social-row[hidden] { display: none; }
 .g-reveal-notes { display: grid; align-content: start; gap: 0; border-top: 1px solid var(--mm-hair); }
@@ -950,6 +958,28 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
           <li>Use illustrations of people, mascots or abstract 3D shapes.</li>
         </ul></div>
       </div>
+      <h3 id="ember-direction">Design direction · Ember edge</h3>
+      <p class="g-p">A black shape whose edge catches orange light. Use it for new website sections, icons and cards so they share the look of the Ember edge post. One lit moment per view.</p>
+      <div class="g-stage"><div class="mm-ember-stage g-em-hero"><div class="mm-ember-arc" aria-hidden="true"></div><span class="mm-label">How it works</span><p class="g-em-title"><span>One brief.</span> Five days to launch.</p></div><div class="g-cap"><span>Section header</span><span>.mm-ember-stage · .mm-ember-arc</span></div></div>
+      <div class="g-stage"><div class="g-em-icons"><figure><span class="mm-ember-icon">{{ICON:pen}}</span><figcaption>Brand</figcaption></figure><figure><span class="mm-ember-icon">{{ICON:window}}</span><figcaption>Website</figcaption></figure><figure><span class="mm-ember-icon">{{ICON:video}}</span><figcaption>Video</figcaption></figure><figure><span class="mm-ember-icon">{{ICON:chat}}</span><figcaption>Socials</figcaption></figure></div><div class="g-cap"><span>Icons</span><span>.mm-ember-icon</span></div></div>
+      <div class="g-em-cards">
+        <div class="mm-ember-card"><b>Brief</b><p>Tell us what you sell and who it is for.</p></div>
+        <div class="mm-ember-card"><b>Design</b><p>We write the words and design the page.</p></div>
+        <div class="mm-ember-card"><b>Launch</b><p>Your site goes live within five days.</p></div>
+      </div>
+      <div class="g-stage"><div><div class="mm-ember-divider" aria-hidden="true"></div></div><div class="g-cap"><span>Section divider</span><span>.mm-ember-divider</span></div></div>
+      <div class="g-dd">
+        <div class="g-do"><h4>Do</h4><ul>
+          <li>Keep the inside of every lit shape black and the text bone.</li>
+          <li>Light one thing per view. A matching row of icons or cards counts as one.</li>
+          <li>Leave the headline clear of the bright edge.</li>
+        </ul></div>
+        <div class="g-dont"><h4>Don’t</h4><ul>
+          <li>Fill shapes with orange, or make text, buttons or the wordmark glow.</li>
+          <li>Pair it with the copper curtain in the same view, or use it on paper.</li>
+          <li>Animate it on the website. The moving light belongs to the post video.</li>
+        </ul></div>
+      </div>
       <h3>4 · Prompt library</h3>
       <p class="g-p">Copy-ready prompts for ChatGPT, Gemini, Midjourney, Firefly and other image tools. Every prompt is one subject plus the same brand style and avoid list, so images made by different people with different tools still look like one brand. The pictures above are the reference look.</p>
       {{PROMPT_LIB}}
@@ -1224,6 +1254,13 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <div class="g-stage"><div class="g-avs"><img class="c" src="{{AVATAR}}" alt="Round crop"><img class="r" src="{{AVATAR}}" alt="Rounded square crop"><img class="s" src="{{AVATAR}}" alt="Small round crop"></div><div class="g-cap"><span>Avatar · same file everywhere</span><span>800×800 · round-safe</span></div></div>
       </div>
 
+      <h3>Profile files, ready to upload</h3>
+      <p class="g-p">Use these as they are on the MuzMesh pages. The bio and tagline is: <b>Your business online in five days. Logo, brand, website, copy and first posts. AI-assisted, built on brand.</b></p>
+      <div class="g-stage"><img src="{{PROFILE_LI_COMPANY}}" alt="MuzMesh LinkedIn company cover: Your business online in five days" style="display:block;width:100%;height:auto"><div class="g-cap"><span>LinkedIn company page cover · 4200×700</span><a href="{{PROFILE_LI_COMPANY}}" download="muzmesh-linkedin-company-cover.jpg" style="color:inherit">Download</a></div></div>
+      <div class="g-stage"><img src="{{PROFILE_LI_BANNER}}" alt="MuzMesh LinkedIn profile banner: Your business online in five days" style="display:block;width:100%;height:auto"><div class="g-cap"><span>LinkedIn profile banner · 3168×792</span><a href="{{PROFILE_LI_BANNER}}" download="muzmesh-linkedin-profile-banner.jpg" style="color:inherit">Download</a></div></div>
+      <div class="g-stage"><img src="{{PROFILE_X_HEADER}}" alt="MuzMesh X header: Your business online in five days" style="display:block;width:100%;height:auto"><div class="g-cap"><span>X header · 3000×1000</span><a href="{{PROFILE_X_HEADER}}" download="muzmesh-x-header.jpg" style="color:inherit">Download</a></div></div>
+      <div class="g-stage"><img src="{{PROFILE_LOGO}}" alt="MuzMesh logo: bone letter m with an orange square on black" style="display:block;width:240px;max-width:100%;margin:24px auto;height:auto"><div class="g-cap"><span>Logo for LinkedIn and X · 800×800</span><a href="{{PROFILE_LOGO}}" download="muzmesh-logo.jpg" style="color:inherit">Download</a></div></div>
+
       <h3>Feed rhythm</h3>
       <div class="g-social-row">
         <div class="g-stage"><div class="g-feed">
@@ -1287,6 +1324,7 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <tr><td>Story, reel cover</td><td>1080×1920 (9:16)</td><td>Launch</td><td>Keep the top 250px and bottom 340px clear of text.</td></tr>
         <tr><td>Link preview (OG)</td><td>1200×630</td><td>Launch</td><td>See “Applying it”. Headline left, wordmark and pill right.</td></tr>
         <tr><td>LinkedIn banner</td><td>1584×396</td><td>Launch + curtain</td><td>Text starts at 30% from the left; the avatar covers the bottom left.</td></tr>
+        <tr><td>LinkedIn company page cover</td><td>1128×191 (upload 4200×700)</td><td>Launch + curtain</td><td>Headline on one line. Text starts at 30% from the left; the page logo covers the bottom left.</td></tr>
         <tr><td>X header</td><td>1500×500</td><td>Launch + curtain</td><td>Same art as LinkedIn, re-cropped. Keep text in the middle 60%.</td></tr>
         <tr><td>Avatar</td><td>800×800</td><td>Black</td><td><code>muzmesh-avatar.svg</code>. Works round and square. Never the full wordmark.</td></tr>
         <tr><td>YouTube / reel thumbnail</td><td>1280×720</td><td>Launch</td><td>Max five words. One real screen in <code>.mm-window</code>, no faces pulling expressions.</td></tr>
