@@ -7,7 +7,7 @@
   .b { position:relative; width:1584px; height:396px; overflow:hidden; background:#000000; color:#F4F4F1; font-family:'Inter Tight',sans-serif; }
   .dots { position:absolute; inset:0; background-image:radial-gradient(rgba(244,244,241,.12) 1.4px, transparent 1.8px); background-size:24px 24px;
     -webkit-mask-image:linear-gradient(90deg,#000 0%, transparent 30%); mask-image:linear-gradient(90deg,#000 0%, transparent 30%); }
-  /* copper light lines: crisp edges, irregular spacing (requested for the LinkedIn banners) */
+  /* copper light curtain: soft, irregular streaks rising from the bottom */
   .curtain { position:absolute; inset:0; width:1584px; height:396px; }
   .grain { position:absolute; inset:0; opacity:.05; mix-blend-mode:screen; }
   .label { position:absolute; left:500px; top:64px; display:flex; align-items:center; gap:14px; font-family:'JetBrains Mono',monospace; font-size:22px; letter-spacing:.06em; text-transform:uppercase; color:rgba(244,244,241,.74); white-space:nowrap; }
@@ -24,9 +24,9 @@
   <svg class="curtain" viewBox="0 0 1584 396">
     <defs>
       <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#CC3D08" stop-opacity=".95"/><stop offset=".45" stop-color="#CC3D08" stop-opacity=".35"/><stop offset="1" stop-color="#CC3D08" stop-opacity="0"/></linearGradient>
-      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16 8"/></filter>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7 8"/></filter>
     </defs>
-    <g fill="url(#fade)">
+    <g fill="url(#fade)" filter="url(#soft)">
       <rect x="1096" y="250" width="22" height="180" opacity=".30"/>
       <rect x="1170" y="170" width="46" height="260" opacity=".34"/>
       <rect x="1244" y="215" width="18" height="215" opacity=".55"/>
