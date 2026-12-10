@@ -475,6 +475,7 @@ const fills = {
   WORDMARK: dataUri('muzmesh-wordmark.svg'), WORDMARK_LIGHT: dataUri('muzmesh-wordmark-light.svg'),
   AVATAR: dataUri('muzmesh-avatar.svg'), FAVICON: dataUri('muzmesh-favicon.svg'),
   REVEAL_POST: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/examples/reveal.png')).toString('base64'),
+  REVEAL_POST_EMBER: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/examples/reveal-ember.png')).toString('base64'),
   REVEAL_BACKGROUND: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/reveal-background.png')).toString('base64'),
   SWATCHES_LAUNCH: launchSw, SWATCHES_PAPER: paperSw, CONTRAST_ROWS: contrastRows, TYPE_ROWS: typeRows, TRACK_DEMO: trackDemo, FEATURE_ROWS: featureRows,
   SPACE_ROWS: spaceRows, ICON_GRID: iconGrid,
