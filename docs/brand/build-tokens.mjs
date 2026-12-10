@@ -486,7 +486,6 @@ const fills = {
   PROMISE_CLOCK: 'data:image/png;base64,' + readFileSync(resolve(root, 'docs/assets/brand/promise-illustrations/clock@2x.png')).toString('base64'),
   PROMISE_HEART: 'data:image/png;base64,' + readFileSync(resolve(root, 'docs/assets/brand/promise-illustrations/heart@2x.png')).toString('base64'),
   PROMISE_LOCK: 'data:image/png;base64,' + readFileSync(resolve(root, 'docs/assets/brand/promise-illustrations/open-lock@2x.png')).toString('base64'),
-  ILLUSTRATION_STAR: 'data:image/png;base64,' + readFileSync(resolve(root, 'docs/assets/brand/promise-illustrations/star@2x.png')).toString('base64'),
   REVEAL_BACKGROUND: 'data:image/png;base64,' + readFileSync(resolve(root, '.agents/skills/muzmesh-social-posts/visuals/reveal-background.png')).toString('base64'),
   SWATCHES_LAUNCH: launchSw, SWATCHES_PAPER: paperSw, CONTRAST_ROWS: contrastRows, TYPE_ROWS: typeRows, TRACK_DEMO: trackDemo, FEATURE_ROWS: featureRows,
   SPACE_ROWS: spaceRows, ICON_GRID: iconGrid,
