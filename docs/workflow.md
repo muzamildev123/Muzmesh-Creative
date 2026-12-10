@@ -22,6 +22,8 @@ How work moves from idea to production so worktrees stay current, nothing is los
 | Branch backup | Every 5 minutes, pushes each worktree branch to `refs/backup/<branch>`. These are not branches, so GitHub and Vercel ignore them. | `automation/backup/project-git-push.py` |
 | Tools stack check | Read-only check of GitHub, the Vercel Hub and Supabase. | Orca automation |
 
+Setting up a teammate's Mac: `docs/teammate-sync-setup.md`.
+
 Orca asks each person to approve `orca.yaml` once on their machine.
 
 ## Lifecycle
