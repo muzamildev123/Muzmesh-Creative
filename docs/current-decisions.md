@@ -26,7 +26,7 @@ When a decision here conflicts with an older doc, this file wins until the older
 
 ## Voice
 
-- **2026-12-09: do not claim "designed by people".** The honest line is AI-assisted and built on brand. Exact wording is still to be confirmed with the user. This overrides the "human line" in Brand v2 and the global instructions until `docs/brand/ai/BRAND.md` is updated.
+- **2026-12-10: the studio line is "AI-assisted, built on brand".** Use it word for word. Do not claim "designed by people". This overrides any older "human line" in global instructions or docs. Some website and internal-tool copy still has the old line; fix it when touched, do not copy it into new work.
 
 ## Brand
 
