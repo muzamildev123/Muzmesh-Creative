@@ -20,6 +20,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .g-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--mm-bg); border-bottom: 1px solid var(--mm-hair); }
 .g-nav .g-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--mm-nav-h); }
 .g-nav img { height: 19px; width: auto; display: block; }
+@media (max-width: 420px) {
+  .g-nav .is-quiet { white-space: normal; text-align: right; }
+  #icons code { overflow-wrap: anywhere; }
+}
 .g-in { max-width: var(--mm-frame); margin: 0 auto; }
 .g-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; max-width: 1340px; margin: 0 auto; }
 .g-toc { position: sticky; top: calc(var(--mm-nav-h) + 32px); align-self: start; padding-top: 48px; display: grid; gap: 2px; }
@@ -1126,6 +1130,16 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
         <h2 class="mm-h2"><span class="mm-dim">Same voice,</span> every feed.</h2>
         <p class="mm-lead">Profiles, feed posts, carousels, stories and captions for LinkedIn, Instagram, X and Fiverr. Every template uses the type, colours and labels above, so a post looks like the homepage at a glance.</p>
       </header>
+
+      <h3>Post Template 2 · Reveal</h3>
+      <div class="g-social-row">
+        <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;max-width:400px;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
+        <div class="g-do"><h4>Use this layout</h4><ul>
+          <li>Black background, a small orange-square label, brief and bone headline with an orange full stop.</li>
+          <li>One dark sweeping curve with fine grain. Use the approved generated background; keep the text and wordmark editable.</li>
+          <li>The 700-weight headline is approved for this template. Leave out connector lines and overlapping bottom ribbons.</li>
+        </ul></div>
+      </div>
 
       <h3>Profiles</h3>
       <div class="g-social-row">
