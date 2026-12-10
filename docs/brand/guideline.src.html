@@ -269,6 +269,10 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-carousel ol li b { font-family: var(--mm-font-mono); font-weight: 400; font-size: 4.6cqi; color: var(--mm-c-signal); padding-top: .5cqi; }
 .g-carousel .pill { align-self: start; display: inline-flex; align-items: center; height: 13cqi; padding: 0 7cqi; border-radius: 999px; background: var(--mm-c-signal); color: var(--mm-c-on-accent); font-size: 5.6cqi; font-weight: 600; }
 .g-social-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.g-reveal-notes { display: grid; align-content: start; gap: 0; border-top: 1px solid var(--mm-hair); }
+.g-reveal-notes > div { padding: 20px 0; border-bottom: 1px solid var(--mm-hair); }
+.g-reveal-notes h4 { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.g-reveal-notes p { margin: 0; max-width: 40ch; color: var(--mm-text-muted); line-height: 1.55; }
 @media (max-width: 900px) { .g-social-row { grid-template-columns: minmax(0, 1fr); } }
 .g-story-wrap { display: flex; gap: 16px; justify-content: center; padding: 22px; background: var(--mm-c-raise-1); flex-wrap: wrap; }
 .g-story { position: relative; width: 220px; aspect-ratio: 9 / 16; border-radius: 14px; background: #000; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; justify-content: center; padding: 0 9%; gap: 6cqi; box-shadow: 0 0 0 1px rgba(244, 244, 241, .16); }
@@ -1134,11 +1138,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <h3>Post Template 2 · Reveal</h3>
       <div class="g-social-row">
         <div class="g-stage"><img src="{{REVEAL_POST}}" alt="Approved Post Template 2: black post with a textured curved reveal, large headline and orange full stop" style="display:block;width:100%;max-width:400px;height:auto"><div class="g-cap"><span>Approved reveal template</span><span>1080 × 1350 · 4:5</span></div></div>
-        <div class="g-do"><h4>Use this layout</h4><ul>
-          <li>Black background, a small orange-square label, brief and bone headline with an orange full stop.</li>
-          <li>One dark sweeping curve with fine grain. Use the approved generated background; keep the text and wordmark editable.</li>
-          <li>The 700-weight headline is approved for this template. Leave out connector lines and overlapping bottom ribbons.</li>
-        </ul></div>
+        <div class="g-reveal-notes" aria-label="Reveal template design elements">
+          <div><span class="mm-label is-quiet">01 · Shape</span><h4>One sweeping curve.</h4><p>A single dark form frames the message. Its fine bright edge separates it from the black background.</p></div>
+          <div><span class="mm-label is-quiet">02 · Light &amp; texture</span><h4>Soft glow. Fine grain.</h4><p>A restrained monochrome glow follows the edge; fine grain gives the dark surface its texture. Use the approved background asset.</p></div>
+          <div><span class="mm-label is-quiet">03 · Type &amp; accent</span><h4>A clear point.</h4><p>Pair the small orange-square label and brief with a large bone headline and one orange full stop. The 700 weight is approved for this template.</p></div>
+          <div><span class="mm-label is-quiet">04 · Use</span><h4>Keep the copy editable.</h4><p>Keep the wordmark separate. Use one curve; leave out connector lines and overlapping ribbons. These treatments are approved for this template.</p></div>
+        </div>
       </div>
 
       <h3>Profiles</h3>

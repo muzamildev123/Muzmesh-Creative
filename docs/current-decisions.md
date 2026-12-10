@@ -31,5 +31,6 @@ When a decision here conflicts with an older doc, this file wins until the older
 ## Brand
 
 - **2026-12-10: keep both brand guidelines current when designs are finalized.** Review each approved design decision against `docs/brand/ai/BRAND.md`, update its source and affected references, and update the visual guide at `/brand-guideline/` through the normal release flow. Follow the detailed instruction in `AGENTS.md`.
+- **2026-12-10: study approved designs as systems.** Identify new and changed visual elements, their effect on existing brand rules and assets, and their approved scope; update affected guidance and references together. A local preview can be shown before release.
 - **2026-12-09: Post Template 2 is the approved reveal layout.** Use `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` with `layout: reveal` and its generated abstract background for this option. Keep the existing layouts available; see the social-posts skill and Brand v2 for details.
 - Brand v2 (orange) is current. Yellow v1 is retired. Rules: `docs/brand/ai/BRAND.md`.
