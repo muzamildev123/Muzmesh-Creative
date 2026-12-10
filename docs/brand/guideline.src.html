@@ -393,12 +393,12 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-promise-intro .mm-h3 { margin: 20px 0 16px; }
 .g-ch .g-promise-intro h3 + .g-p { margin-top:16px; }
 .g-promise-art figcaption { color:var(--mm-text-muted); font-size:var(--mm-type-small); }
-.g-illustration-rules { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin-top:44px; }
-.g-illustration-rules div { border-top:1px solid var(--mm-hair); padding-top:16px; }
-.g-illustration-rules b { display:block; margin-bottom:8px; }
+.g-illustration-rules { max-width:760px; margin-top:44px; border-top:1px solid var(--mm-hair); }
+.g-illustration-rules div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:24px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--mm-hair); }
+.g-illustration-rules b { font: var(--mm-type-label-w) var(--mm-type-label)/var(--mm-type-label-lh) var(--mm-font-mono); letter-spacing:var(--mm-type-label-ls); text-transform:uppercase; color:var(--mm-text-faint); }
 .g-illustration-rules p { margin:0; color:var(--mm-text-muted); font-size:var(--mm-type-small); line-height:1.55; }
-@media (max-width:760px) { .g-promise-art, .g-illustration-rules { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:420px) { .g-illustration-rules { grid-template-columns:1fr; } }
+@media (max-width:760px) { .g-promise-art { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:420px) { .g-illustration-rules div { grid-template-columns:80px minmax(0,1fr); gap:16px; } }
 .g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); overflow: hidden; }
 .g-ico { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 22px 8px 16px; box-shadow: inset -1px -1px 0 var(--mm-hair); color: var(--mm-text); transition: color var(--mm-dur-base), background var(--mm-dur-base); }
 .g-ico:hover { color: var(--mm-accent); background: var(--mm-surface); }
