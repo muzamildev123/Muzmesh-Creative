@@ -31,6 +31,8 @@ When a decision here conflicts with an older doc, this file wins until the older
 
 ## Brand
 
+- **2026-12-10: Horizon is the approved extension of Brand v2.** The lit curve from the Ember edge post, blended with the copper curtain (Sunrise, the lead), dot grid, dashed thread, launch pass and a dotted version on Paper. Core brand unchanged. See "Horizon" in `docs/brand/ai/BRAND.md`.
+- **2026-12-10: finalized means recorded.** Whenever anything is finalized, update the brand guideline in the same task without being asked.
 - **2026-12-10: keep both brand guidelines current when designs are finalized.** Review each approved design decision against `docs/brand/ai/BRAND.md`, update its source and affected references, and update the visual guide at `/brand-guideline/` through the normal release flow. Follow the detailed instruction in `AGENTS.md`.
 - **2026-12-10: study approved designs as systems.** Identify new and changed visual elements, their effect on existing brand rules and assets, and their approved scope; update affected guidance and references together. A local preview can be shown before release.
 - **2026-12-09: Post Template 2 is the approved reveal layout.** Use `.agents/skills/muzmesh-social-posts/visuals/make_visual.py` with `layout: reveal` and its generated abstract background for this option. Keep the existing layouts available; see the social-posts skill and Brand v2 for details.
