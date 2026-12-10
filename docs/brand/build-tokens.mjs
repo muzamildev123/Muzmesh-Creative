@@ -480,6 +480,8 @@ const fills = {
   SWATCHES_LAUNCH: launchSw, SWATCHES_PAPER: paperSw, CONTRAST_ROWS: contrastRows, TYPE_ROWS: typeRows, TRACK_DEMO: trackDemo, FEATURE_ROWS: featureRows,
   SPACE_ROWS: spaceRows, ICON_GRID: iconGrid,
   ICON: Object.fromEntries(Object.keys(icons).map((k) => [k, iconSvg(k)])),
+  PROFILE_LI_COMPANY: imgUri('imagery/profile-linkedin-company.jpg'), PROFILE_LI_BANNER: imgUri('imagery/profile-linkedin-banner.jpg'),
+  PROFILE_X_HEADER: imgUri('imagery/profile-x-header.jpg'), PROFILE_LOGO: imgUri('imagery/profile-logo.jpg'),
   IMG_PEOPLE: imgUri('imagery/people-desk.jpg'), IMG_PEOPLE_MONO: imgUri('imagery/people-desk-mono.jpg'),
   IMG_HANDS: imgUri('imagery/hands-writing.jpg'), IMG_HANDS_MONO: imgUri('imagery/hands-writing-mono.jpg'),
   PROMPT_LIB: promptLib, AI_PROMPT: esc(systemPrompt), AI_BRAND_MD: brandMd.replace(/<\/script/gi, '<\\/script'),
