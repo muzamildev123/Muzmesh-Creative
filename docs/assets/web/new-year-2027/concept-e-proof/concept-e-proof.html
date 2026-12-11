@@ -175,6 +175,7 @@ document.getElementById('tilt').onclick=async()=>{const tb=document.getElementBy
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')return;}
   addEventListener('deviceorientation',e=>{gyro=true;ttx=Math.max(-1,Math.min(1,(e.gamma||0)/20));tty=Math.max(-1,Math.min(1,((e.beta||45)-45)/20));});
   setTimeout(()=>{if(gyro)tb.textContent='Tilt on';},1200);}catch(e){tb.textContent=matchMedia('(pointer:fine)').matches?'Mouse tilts':'Drag to tilt';}};
+if(still)document.getElementById('still').textContent='Move';
 document.getElementById('still').onclick=()=>{still=!still;document.getElementById('still').textContent=still?'Move':'Still';};
 
 /* ---------- name hash + fortune ---------- */

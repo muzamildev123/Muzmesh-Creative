@@ -23,3 +23,4 @@ A working proof that the concept E painting can be made interactive while lookin
 - v2.3: code review fixes (emoji-only names, dead code, tilt label on desktop).
 - v2.4: formed letters shimmer and shed falling sparks while they hold.
 - concept-e-proof-friend-flow.mp4: 15 s screen recording of the friend flow (headless Chrome; plays about 2x faster than real time because capture could not keep 10 fps).
+- v2.5: Still/Move label correct when the phone asks for reduced motion. Page weight about 530 KB (page 35 KB, painting 400 KB, depth map 94 KB).
