@@ -8,3 +8,13 @@ A working proof that the concept E painting can be made interactive while lookin
 - `concept-e-proof-depth.png`: depth map from Depth Anything V2 Small (run locally), used for the tilt parallax.
 - Screenshots: phone letters, phone knot, desktop idle (headless Chrome, Metal).
 - Shaders: depth tilt, cloud drift, star twinkle (dark sky only), city light flicker, lantern breathing, light rays, grain. Code layer: meteors, the star and lens flare, name to letters of light, shooting star, friend knot, fortune card.
+
+## v2 (11 Dec 2026, second pass)
+
+- Share card: 1080×1350 PNG drawn on the device from the painting (name in starlight, trail, fortune; both names on a shared star). Saved through the viewer's download, the phone share sheet, or a plain download, in that order.
+- Sound (off by default): soft WebAudio bells when letters form, the star launches, the knot ties, the countdown ticks, and on taps.
+- Midnight countdown: plays on its own at 23:59:50 local time on 31 Dec; `#midnight` previews it. Ends in a meteor storm.
+- Taps: the sky sends a meteor, clouds glow warm from inside, the lantern flares with a bell. "Tap the sky" hint for first visits.
+- Friend flow: knot now centred and labelled with both names; "See what a friend sees" previews it inside the artifact viewer (which drops `#from=` links).
+- Robustness: name cap 32 with fit-to-width, dot size scales with text size, Urdu/Arabic tested, reduced motion shows a still frame and the card, no-WebGL fallback shows the still painting, adaptive resolution if frames run slow, 44px tap targets.
+- Tested in headless Chrome (Metal GPU) at phone and desktop sizes: no script errors; 60 fps on this Mac including 6x CPU throttle (does not simulate a weak phone GPU). Not yet tested on a real iPhone or Android.
