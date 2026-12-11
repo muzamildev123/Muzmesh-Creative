@@ -18,3 +18,5 @@ A working proof that the concept E painting can be made interactive while lookin
 - Friend flow: knot now centred and labelled with both names; "See what a friend sees" previews it inside the artifact viewer (which drops `#from=` links).
 - Robustness: name cap 32 with fit-to-width, dot size scales with text size, Urdu/Arabic tested, reduced motion shows a still frame and the card, no-WebGL fallback shows the still painting, adaptive resolution if frames run slow, 44px tap targets.
 - Tested in headless Chrome (Metal GPU) at phone and desktop sizes: no script errors; 60 fps on this Mac including 6x CPU throttle (does not simulate a weak phone GPU). Not yet tested on a real iPhone or Android.
+- v2.2: compact fortune card (secondary actions as text links), letters rise from the name field, an occasional fireball when idle, name band moved below the top buttons. Frame rate measured over 2 s at the busiest moments (2027 storm, friend knot) with 6x CPU throttle: 60 fps.
+- Hosted proof: https://claude.ai/artifact/PzULaMXHAXxZ77odZ9ogg5 (the first proof link belongs to the earlier account and was not updated).
