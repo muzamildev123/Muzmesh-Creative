@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star letters: blind comparison</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000000;color:#F4F4F1;font-family:"Inter Tight",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+header{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;border-bottom:1px solid rgba(244,244,241,.12)}
+h1{font-size:15px;font-weight:600;margin-right:auto}
+h1 span{color:#77777C;font-weight:500}
+.seg{display:flex;border:1px solid rgba(244,244,241,.25);border-radius:999px;overflow:hidden}
+button{font:500 16px "Inter Tight",system-ui,sans-serif;color:#F4F4F1;background:transparent;border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#F4F4F1;color:#0E0E10}
+input{font:500 16px "Inter Tight",system-ui,sans-serif;background:transparent;color:#F4F4F1;border:1px solid rgba(244,244,241,.25);border-radius:999px;padding:10px 14px;min-height:44px;width:9.5em}
+.ghost{border:1px solid rgba(244,244,241,.25);border-radius:999px}
+main{flex:1;display:flex;gap:10px;padding:10px;min-height:0}
+.pane{flex:1;display:flex;flex-direction:column;min-width:0}
+.pane p{font:500 11.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#77777C;padding:0 2px 6px}
+iframe{flex:1;width:100%;border:0;border-radius:10px;background:#000000}
+#reveal{font-size:13px;color:#77777C;padding:0 14px 12px}
+@media (max-width:760px){main{position:relative}main .pane.off{position:absolute;inset:10px;visibility:hidden;pointer-events:none}}
+@media (min-width:761px){.seg{display:none}}
+</style></head><body>
+<header>
+  <h1>Star letters <span>· blind comparison</span></h1>
+  <div class="seg" role="group" aria-label="Version"><button id="t1" aria-pressed="true">Version 1</button><button id="t2" aria-pressed="false">Version 2</button></div>
+  <input id="nm" value="Muzmesh" maxlength="32" aria-label="Name">
+  <button class="ghost" id="solo">Play</button>
+  <button class="ghost" id="fr">Play with a friend</button>
+  <button class="ghost" id="rv">Reveal</button>
+</header>
+<div id="reveal" hidden></div>
+<main>
+  <div class="pane" id="p1"><p>Version 1</p><iframe id="f1" title="Version 1" src="concept-e-multi-agent-v1.html"></iframe></div>
+  <div class="pane off" id="p2"><p>Version 2</p><iframe id="f2" title="Version 2" src="concept-e-multi-agent-v2.html"></iframe></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(n){$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('p1').classList.toggle('off',n!==1);$('p2').classList.toggle('off',n!==2);}
+$('t1').onclick=()=>show(1);$('t2').onclick=()=>show(2);
+function play(friend){const n=encodeURIComponent(($('nm').value.trim()||'Muzmesh').slice(0,32));const h='#try='+n+(friend?'&from=Sara':'');
+  for(const [f,v] of [['f1','v1'],['f2','v2']]){$(f).src='about:blank';setTimeout(()=>{$(f).src='concept-e-multi-agent-'+v+'.html?'+Math.round(performance.now())+h;},30);}}
+$('solo').onclick=()=>play(false);$('fr').onclick=()=>play(true);
+$('rv').onclick=()=>{const r=$('reveal');r.hidden=!r.hidden;r.textContent='Version 1 is the multi-agent version (motion builder A, plus the judge\'s picks). Version 2 is the current proof.';};
+</script>
+</body></html>

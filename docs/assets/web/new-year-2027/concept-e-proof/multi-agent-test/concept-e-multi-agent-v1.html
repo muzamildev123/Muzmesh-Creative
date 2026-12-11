@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Star letters · proof</title>
+<meta name="claude:search" content="Tap the sky for meteors, tap clouds or the lantern to make them glow, and preview what a friend sees. Interactive proof of concept E for the New Year 2027 page: a painted Kyoto night sky with a meteor shower, brought to life with WebGL shaders (twinkling stars, drifting clouds, light rays, city lights, lantern glow, depth tilt). Type a name and it becomes letters of light, then a shooting star, with a name-based 2027 fortune and a friend link that ties two stars together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bone:#F4F4F1;--dim:rgba(244,244,241,.62);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05060f;overflow:hidden}
+body{font:16px/1.45 "Inter Tight",system-ui,sans-serif;color:var(--bone);-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:-40px;background:url(../concept-e-proof-sky.jpg) center/cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+#stage{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:4/5;max-width:100vw;overflow:hidden;box-shadow:0 0 120px rgba(0,0,0,.6)}
+@media (max-aspect-ratio:4/5){#stage{width:100vw;height:100%;aspect-ratio:auto}}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fx{mix-blend-mode:screen;pointer-events:none}
+.tag{position:absolute;top:max(8px,env(safe-area-inset-top));left:12px;right:12px;flex-wrap:wrap;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center;z-index:3}
+.tag button{all:unset;cursor:pointer;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 12px;border:1px solid rgba(244,244,241,.25);border-radius:999px;color:var(--bone)}
+.tag button:focus-visible{outline:2px solid var(--bone)}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:16px 16px max(18px,env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;gap:10px;align-items:center;background:linear-gradient(transparent,rgba(3,4,12,.72) 45%)}
+#friend{font-size:14px;color:var(--bone);text-align:center;display:none;text-shadow:0 1px 8px #000}
+form{display:flex;gap:8px;width:min(440px,100%)}
+input{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid rgba(244,244,241,.3);background:rgba(6,8,22,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--bone);font:500 16px "Inter Tight",sans-serif;padding:0 18px}
+input::placeholder{color:var(--dim)}
+input:focus{outline:none;border-color:var(--bone)}
+.go{height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--bone);color:#0b0c18;font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+.go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#card{position:absolute;left:50%;top:auto;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,0) scale(.96);width:min(340px,84%);padding:22px 22px 18px;border-radius:18px;background:rgba(8,10,28,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(244,244,241,.18);text-align:center;opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;z-index:4}
+#card.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#card .k{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--dim)}
+#card .t{font-weight:600;font-size:30px;letter-spacing:.06em;margin:10px 0 6px}
+#card .l{color:var(--bone);margin-bottom:16px}
+#card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#card button{height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,244,241,.3);background:transparent;color:var(--bone);font:500 14px "Inter Tight",sans-serif;cursor:pointer}
+#card .links{margin-top:6px;gap:4px}
+#card .links button{border:0;height:44px;padding:0 10px;color:rgba(244,244,241,.75);text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#card button.p{background:var(--bone);color:#0b0c18;border:0}
+#link{display:none;width:100%;margin-top:10px;font:12px "JetBrains Mono",monospace;background:rgba(0,0,0,.4);color:var(--bone);border:1px solid rgba(244,244,241,.2);border-radius:8px;padding:8px}
+#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#hint{position:absolute;left:0;right:0;top:38%;text-align:center;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,241,.75);text-shadow:0 1px 10px #000;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.2s}
+#hint.on{opacity:1}
+#count{position:absolute;left:0;right:0;top:30%;text-align:center;font-weight:500;font-size:clamp(64px,22vw,140px);letter-spacing:-.02em;color:rgba(255,246,228,.92);text-shadow:0 0 24px rgba(255,210,150,.8),0 0 60px rgba(255,180,120,.5);pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
+#count.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="stage">
+  <img id="fallback" src="../concept-e-proof-sky.jpg" alt="" hidden>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="tag"><span>Proof · concept E</span><button id="tilt" type="button">Tilt</button><button id="still" type="button">Still</button><button id="snd" type="button" aria-pressed="false">Sound off</button></div>
+  <div id="card" role="dialog" aria-live="polite">
+    <div class="k">YOUR 2027 STAR</div>
+    <div class="t" id="tier"></div>
+    <p class="l" id="line"></p>
+    <div class="row"><button class="p" id="send" type="button">Send a star to a friend</button><button id="save" type="button">Save image</button></div><div class="row links"><button id="again" type="button">Another name</button><button id="asfriend" type="button">See what a friend sees</button></div>
+    <input id="link" readonly aria-label="Your link">
+  </div>
+  <div id="count" aria-live="polite"></div>
+  <p id="hint">Tap the sky</p>
+  <div id="ui">
+    <p id="friend"></p>
+    <form id="f" autocomplete="off">
+      <label class="sr" for="name">Your name or your business name</label>
+      <input id="name" maxlength="32" placeholder="Write a name in the sky" enterkeyhint="go">
+      <button class="go" type="submit">Send it up</button>
+    </form>
+  </div>
+</div>
+<script>
+(()=>{
+const stage=document.getElementById('stage'),glc=document.getElementById('gl'),fx=document.getElementById('fx'),ctx=fx.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let still=reduce;
+const DPR=Math.min(devicePixelRatio||1,2);
+let W=0,H=0;
+// cover mapping from image (4:5) into stage
+const IA=1080/1350;let cover={sx:1,sy:1,ox:0,oy:0};
+function resize(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;fx.width=Math.round(W*DPR);fx.height=Math.round(H*DPR);const gs=(typeof glScale!=='undefined'?glScale:1);glc.width=Math.round(W*DPR*gs);glc.height=Math.round(H*DPR*gs);
+  const sa=W/H; if(sa>IA){cover={sx:1,sy:IA/sa,ox:0,oy:(1-IA/sa)/2}}else{const sx=sa/IA;cover={sx,sy:1,ox:Math.min(1-sx,Math.max(0,.6-sx/2)),oy:0}}
+  if(gl)gl.viewport(0,0,glc.width,glc.height);}
+// image uv -> screen px
+const toS=(u,v)=>[((u-cover.ox)/cover.sx)*W,((v-cover.oy)/cover.sy)*H];
+const fromS=(x,y)=>[cover.ox+x/W*cover.sx,cover.oy+y/H*cover.sy];
+
+/* ---------- WebGL2 scene ---------- */
+const gl=glc.getContext('webgl2',{antialias:false,premultipliedAlpha:false});
+const VS=`#version 300 es
+in vec2 p;out vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;
+uniform sampler2D img,dep;uniform float t,storm,hasDep;uniform vec2 tilt;uniform vec4 cv;uniform vec2 star,lan;uniform vec4 tap;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int k=0;k<4;k++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+float depth(vec2 u){
+  if(hasDep>.5) return texture(dep,u).r;
+  // fallback: far sky, mid city, near foreground right
+  float d=smoothstep(.62,.95,u.y)*.55; d+=smoothstep(.62,.80,u.x)*smoothstep(.45,.75,u.y)*.45; return d;}
+void main(){
+  vec2 u=vec2(cv.z+v.x*cv.x, cv.w+(1.-v.y)*cv.y);
+  // zoom in slightly to leave room for parallax
+  u=(u-.5)*.965+.5;
+  // depth parallax (3 step refine)
+  vec2 q=u;for(int k=0;k<3;k++){float d=depth(q);q=u+tilt*(d-.3)*.022;}
+  u=q;float d=depth(u);
+  float sky=(1.-smoothstep(.15,.4,d))*(1.-smoothstep(.62,.70,u.y));
+  // slow cloud drift (flow-noise warp, sky only)
+  vec2 w=vec2(fbm(u*3.+vec2(t*.02,0.)),fbm(u*3.+vec2(5.2,t*.017)))-.5;
+  u+=sky*(w*.006+vec2(sin(t*.05)*.0015,0.));
+  vec3 c=texture(img,u).rgb;vec3 b=textureLod(img,u,3.5).rgb;
+  // star twinkle: small bright details in the sky
+  float hp=max(lum(c)-lum(b),0.);
+  float sm=sky*smoothstep(.06,.28,hp)*(1.-smoothstep(.16,.32,lum(b)));
+  vec2 cell=floor(u*vec2(900.,1125.));
+  float tw=sin(t*(1.5+3.*h(cell))+6.28*h(cell+7.))*.5+.5;
+  c+=c*sm*(tw-.45)*1.6;
+  // god rays from the bright star
+  vec2 a=(u-star)*vec2(1.,1.25);float r=length(a),ang=atan(a.y,a.x);
+  float rays=.5*pow(n(vec2(ang*14.,t*.10)),4.)+.4*pow(n(vec2(ang*41.+3.,t*.16)),6.);
+  float lowd=smoothstep(.0,.15,a.y);
+  c+=vec3(1.,.80,.60)*rays*exp(-r*3.2)*.10*lowd*sky*(.8+.2*sin(t*.4));
+  float pulse=.85+.15*sin(t*1.3)+.08*sin(t*3.7);
+  c+=vec3(1.,.85,.62)*(.010/(r*r*900.+.02))*pulse*.6;
+  // city lights flicker: warm bright points below the horizon
+  float city=smoothstep(.66,.70,u.y)*(1.-smoothstep(.62,.72,u.x+(1.-u.y)*.1))*smoothstep(.05,.2,hp);
+  float warm=smoothstep(.0,.25,c.r-c.b);
+  vec2 cc=floor(u*vec2(600.,750.));
+  c+=c*city*warm*(sin(t*(.6+2.*h(cc))+6.28*h(cc+3.))*.5)*.7;
+  // lantern breathing
+  float ld=length((u-lan)*vec2(1.,1.25));
+  float fl=.75+.25*n(vec2(t*3.,1.))+.1*sin(t*11.)+tap.w*1.6;
+  c+=vec3(1.,.66,.32)*exp(-ld*ld*900.)*fl*.35;
+  c*=1.+.06*fl*exp(-ld*ld*60.);
+  // tapped cloud glows from inside
+  float cl=sky*smoothstep(.22,.42,lum(b));float tg=exp(-dot((u-tap.xy)*vec2(1.,1.25),(u-tap.xy)*vec2(1.,1.25))*90.)*tap.z;
+  c+=vec3(1.,.62,.42)*cl*tg*.55+c*cl*tg*.4;
+  // storm: sky brightens a touch
+  c+=vec3(.05,.06,.12)*storm*sky;
+  // grain + vignette
+  c+=(h(v*vec2(1913.,1307.)+fract(t))-.5)*.025;
+  vec2 vv=v-.5;c*=1.-dot(vv,vv)*.45;
+  o=vec4(c,1);
+}`;
+let prog,U={},texImg,texDep,hasDep=0;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
+function tex(im,mip){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(mip)gl.generateMipmap(gl.TEXTURE_2D);return t;}
+const load=s=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=s;});
+async function initGL(){
+  if(!gl)return false;
+  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  for(const k of ['img','dep','t','storm','hasDep','tilt','cv','star','lan','tap'])U[k]=gl.getUniformLocation(prog,k);
+  const im=await load('../concept-e-proof-sky.jpg');gl.activeTexture(gl.TEXTURE0);texImg=tex(im,true);
+  try{const dm=await load('../concept-e-proof-depth.png');gl.activeTexture(gl.TEXTURE1);texDep=tex(dm,false);hasDep=1;}catch(e){}
+  gl.uniform1i(U.img,0);gl.uniform1i(U.dep,1);gl.uniform2f(U.star,.47,.215);gl.uniform2f(U.lan,.862,.60);
+  return true;}
+
+/* ---------- tilt input ---------- */
+let tx=0,ty=0,ttx=0,tty=0,gyro=false,tapU=[0,0],tapS=0,lanS=0;
+stage.addEventListener('pointermove',e=>{if(gyro||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();ttx=((e.clientX-r.left)/r.width-.5)*2;tty=((e.clientY-r.top)/r.height-.5)*2;});
+let drag=null;stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('#ui,#card,.tag'))return;drag={x:e.clientX,y:e.clientY};});
+stage.addEventListener('pointermove',e=>{if(!drag||gyro)return;ttx=Math.max(-1,Math.min(1,(e.clientX-drag.x)/120));tty=Math.max(-1,Math.min(1,(e.clientY-drag.y)/160));});
+addEventListener('pointerup',()=>{if(drag){drag=null;ttx=0;tty=0;}});
+document.getElementById('tilt').onclick=async()=>{const tb=document.getElementById('tilt');const fine=matchMedia('(pointer:fine)').matches;setTimeout(()=>{if(!gyro)tb.textContent=fine?'Mouse tilts':'Drag to tilt';},1200);
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')return;}
+  addEventListener('deviceorientation',e=>{gyro=true;ttx=Math.max(-1,Math.min(1,(e.gamma||0)/20));tty=Math.max(-1,Math.min(1,((e.beta||45)-45)/20));});
+  setTimeout(()=>{if(gyro)tb.textContent='Tilt on';},1200);}catch(e){tb.textContent=matchMedia('(pointer:fine)').matches?'Mouse tilts':'Drag to tilt';}};
+if(still)document.getElementById('still').textContent='Move';
+document.getElementById('still').onclick=()=>{still=!still;document.getElementById('still').textContent=still?'Move':'Still';};
+
+/* ---------- name hash + fortune ---------- */
+const cyrb53=(s,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);};
+const norm=s=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
+const TIERS=[['DAIKICHI',2,'Pick the launch date first. Everything else gets easier.'],['KICHI',23,'Your first ten customers are already in your phone.'],['CHUKICHI',30,'Finish the pricing page before the logo.'],['SHOKICHI',25,'Small and live beats big and almost.'],['SUEKICHI',15,'Write the homepage in the words your customers use.'],['KYO',5,'Bad luck, for now. Let this star carry it out of 2026.']];
+const fortune=n=>{const r=cyrb53(norm(n)+'|2027')%10000/100;let a=0;for(const t of TIERS){a+=t[1];if(r<a)return t;}return TIERS[5];};
+const PAL=[[255,244,224],[255,213,138],[158,232,255],[255,190,210],[200,190,255]];
+const colorOf=n=>PAL[cyrb53(norm(n)+'|c')%PAL.length];
+const BLOCK=/(fuck|shit|cunt|nigg|fag|rape|nazi|hitler|bitch|whore|slut)/i;
+
+/* ---------- particles / meteors ---------- */
+let meteors=[],parts=[],trails=[],storm=0,stormT=0;
+function meteor(x,y,big){const far=Math.random();const a=Math.PI-0.39+(Math.random()-.5)*(storm>.2?.5:.16),s=(big?9:2.5+far*far*9)*(H/900);
+  const c=PAL[Math.random()<.6?0:Math.random()<.6?1:2];meteors.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:big?120:45+Math.random()*45,len:(big?260:30+far*160)*(H/900),c,w:big?2.4:.6+far*1.2});}
+let nextFire=performance.now()+9000;
+function spawn(){if(!seq&&performance.now()>nextFire){nextFire=performance.now()+18000+Math.random()*12000;meteor((.55+Math.random()*.5)*W*DPR,(.02+Math.random()*.12)*H*DPR,true);}const n=(seq&&!storm)?1:Math.random();if(n<(.012+storm*.22)){meteor((Math.random()*1.3)*W*DPR,(Math.random()*.5-.05)*H*DPR,false);}}
+function drawMeteor(m){const k=m.life/m.max,al=Math.sin(Math.PI*Math.min(1,k*1.2))*1.0;const sp=Math.hypot(m.vx,m.vy);
+  const tx=m.x-m.vx/sp*m.len,ty=m.y-m.vy/sp*m.len;const g=ctx.createLinearGradient(m.x,m.y,tx,ty);
+  g.addColorStop(0,`rgba(${m.c},${al})`);g.addColorStop(.25,`rgba(${m.c},${al*.45})`);g.addColorStop(1,`rgba(${m.c},0)`);
+  ctx.strokeStyle=g;ctx.lineWidth=m.w*DPR;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
+  ctx.fillStyle=`rgba(255,250,240,${al})`;ctx.beginPath();ctx.arc(m.x,m.y,m.w*1.1*DPR,0,7);ctx.fill();
+  const rg=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,10*m.w*DPR);rg.addColorStop(0,`rgba(${m.c},${al*.35})`);rg.addColorStop(1,`rgba(${m.c},0)`);ctx.fillStyle=rg;ctx.beginPath();ctx.arc(m.x,m.y,10*m.w*DPR,0,7);ctx.fill();}
+
+// text -> points
+function textPoints(txt){const oc=document.createElement('canvas');const w=Math.round(W*.86),h=Math.round(H*.16);oc.width=w;oc.height=h;const c=oc.getContext('2d');
+  let fs=h*.62;c.font=`600 ${fs}px "Inter Tight", system-ui, sans-serif`;let mw=c.measureText(txt).width;if(mw>w*.95){fs*=w*.95/mw;c.font=`600 ${fs}px "Inter Tight", system-ui, sans-serif`;}
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,h/2);
+  const d=c.getImageData(0,0,w,h).data;const pts=[];const step=Math.max(2,Math.round(fs/22));
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){const jx=Math.min(w-1,Math.max(0,Math.round(x+(Math.random()-.5)*step*1.6))),jy=Math.min(h-1,Math.max(0,Math.round(y+(Math.random()-.5)*step*1.6)));if(d[(jy*w+jx)*4+3]>128)pts.push([jx,jy]);}
+  // cap
+  while(pts.length>1400)pts.splice(Math.floor(Math.random()*pts.length),1);
+  const ox=(W-w)/2,oy=H*.095;textScale=Math.max(.5,Math.min(1,fs/(H*.1)));textGlow={txt,fs,cx:(ox+w/2)*DPR,cy:(oy+h/2)*DPR};return pts.map(p=>[(p[0]+ox)*DPR,(p[1]+oy)*DPR]);}
+let textGlow=null,textScale=1;
+let glowC=null;
+function bakeGlow(c){glowC=null;if(!textGlow)return;const tg=textGlow,pad=80*DPR,cv=document.createElement('canvas');const g0=cv.getContext('2d');g0.font=`600 ${tg.fs*DPR}px "Inter Tight", system-ui, sans-serif`;const tw=g0.measureText(tg.txt).width;
+  cv.width=Math.ceil(tw+pad*2);cv.height=Math.ceil(tg.fs*DPR*1.6+pad*2);const g=cv.getContext('2d');g.font=g0.font;g.textAlign='center';g.textBaseline='middle';const X=cv.width/2,Y=cv.height/2;
+  g.shadowColor=`rgba(${c},.9)`;g.shadowBlur=22*DPR;g.fillStyle=`rgba(${c},.06)`;g.fillText(tg.txt,X,Y);g.shadowBlur=50*DPR;g.fillStyle=`rgba(${c},.03)`;g.fillText(tg.txt,X,Y);
+  glowC={cv,x:tg.cx-X,y:tg.cy-Y};}
+// draw the baked letter glow only right of the peel front, with a soft feathered edge (no hard clip line)
+function drawGlow(a,fr,fe){if(!glowC||a<=0)return;const cv=glowC.cv,gx=glowC.x,gy=glowC.y,n=8;a=Math.min(1,a);
+  for(let i=0;i<=n;i++){const x0=fr+fe*i/n,x1=i<n?fr+fe*(i+1)/n:gx+cv.width;const sx0=Math.max(0,Math.floor(x0-gx)),sx1=Math.min(cv.width,Math.ceil(x1-gx));if(sx1<=sx0)continue;
+    ctx.globalAlpha=a*(i<n?(i+.5)/n:1);ctx.drawImage(cv,sx0,0,sx1-sx0,cv.height,gx+sx0,gy,sx1-sx0,cv.height);}ctx.globalAlpha=1;}
+
+let seq=null;
+const clamp01=k=>k<0?0:k>1?1:k,sstep=k=>{k=clamp01(k);return k*k*(3-2*k)},easeInSine=k=>1-Math.cos(clamp01(k)*Math.PI/2),easeIOSine=k=>-(Math.cos(Math.PI*clamp01(k))-1)/2;
+function bez(a,b,c,d,u){const v=1-u;return[v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]];}
+// rise ease: zero speed at both ends, quick lift, long settle (peak speed at k=.25)
+const easeRise=k=>{k=clamp01(k);const v=1-k;return 1-v*v*v*v*(1+4*k);};
+// arc-length table for a cubic bezier, so speed along the curve is exactly what the time curve says
+function arcLUT(a,b,c,d){const N=240,L=[0];let p=a;for(let i=1;i<=N;i++){const q=bez(a,b,c,d,i/N);L.push(L[i-1]+Math.hypot(q[0]-p[0],q[1]-p[1]));p=q;}
+  const e1=bez(a,b,c,d,1-1e-3);const tl=Math.hypot(d[0]-e1[0],d[1]-e1[1])||1;return{a,b,c,d,L,N,len:L[N],tx:(d[0]-e1[0])/tl,ty:(d[1]-e1[1])/tl};}
+function atLen(A,s){if(s>=A.len){const o=s-A.len;return[A.d[0]+A.tx*o,A.d[1]+A.ty*o];}if(s<=0)return A.a;
+  let lo=0,hi=A.N;while(hi-lo>1){const m=(lo+hi)>>1;if(A.L[m]<s)lo=m;else hi=m;}const f=(s-A.L[lo])/Math.max(1e-6,A.L[hi]-A.L[lo]);return bez(A.a,A.b,A.c,A.d,(lo+f)/A.N);}
+// timeline in seconds from submit
+const T_PEEL=3.3,PEEL_DUR=1.3,T_MOVE=3.75,SOLO_DUR=2.7,MEET_DUR=1.7,LOOP_DUR=2.8,EXIT_DUR=2.4;
+function launch(name,friend){
+  const pts=textPoints(name);const col=colorOf(name);bakeGlow(col);if(glowC){ctx.globalAlpha=.004;ctx.drawImage(glowC.cv,glowC.x,glowC.y);ctx.globalAlpha=1;}const sd=cyrb53(norm(name))%6;setTimeout(()=>chord(sd),1500);setTimeout(()=>bell(PENTA[sd]*2,0,.07,3.5),(T_PEEL+.3)*1000);
+  if(friend)setTimeout(()=>{bell(523.25,0,.08,4);bell(783.99,.25,.08,4);},(T_MOVE+MEET_DUR)*1000);
+  const ir=input.getBoundingClientRect(),sr=stage.getBoundingClientRect();const sx=(ir.left-sr.left+ir.width*.35)*DPR,sy=(ir.top-sr.top+ir.height/2)*DPR;
+  const Wd=W*DPR,Hd=H*DPR,xs=pts.map(p=>p[0]);const minX=pts.length?Math.min(...xs):Wd*.3,maxX=pts.length?Math.max(...xs):Wd*.7;
+  const E=[Math.min(maxX+8*DPR,Wd*.94),textGlow?textGlow.cy:Hd*.14],M=[Wd*.46,Hd*.33];
+  parts=pts.map(p=>{const nx=(p[0]-minX)/Math.max(1,maxX-minX);const x0=sx+(Math.random()-.5)*ir.width*.6*DPR,y0=sy+(Math.random()-.5)*10*DPR;
+    return{x0,y0,tx:p[0],ty:p[1],qx:(x0+p[0])/2+(Math.random()-.5)*.1*Wd,qy:Math.min(y0,p[1])-(.04+Math.random()*.1)*Hd,
+      d:nx*.55+Math.random()*.25,dur:1.15+Math.random()*.35,peel:T_PEEL+nx*PEEL_DUR+Math.random()*.2,lag:.03+Math.random()*.3,w:5+Math.random()*4,r1:Math.random(),px:null,
+      x:x0,y:y0,vx:0,vy:0,c:col,tw:Math.random()*6,s:(.5+Math.random()*Math.random()*1.6)*textScale,a:0,life:.9+Math.random()*1.1}});
+  const end=friend?T_MOVE+MEET_DUR+LOOP_DUR+EXIT_DUR:T_MOVE+SOLO_DUR;
+  seq={name,friend,minX,maxX,t0:performance.now(),col,fcol:friend?colorOf(friend):null,E,M,R:Wd*.13,end,hist:[],fhist:[],shown:false,h:null,f:null,spark:0,
+    A:arcLUT(E,[E[0]-.04*Wd,E[1]+.10*Hd],[.40*Wd,.42*Hd],[-.28*Wd,.55*Hd])};
+}
+// solo distance curve (fraction of path length): speed eases up from rest with zero jerk at the start,
+// reaches cruise at x=RA with zero acceleration, then cruises (continues past the end on the exit tangent)
+const RA=1,soloS=x=>{if(x<=0)return 0;if(x<RA){const y=x/RA;return RA*(y*y*y-y*y*y*y/2)/(1-RA/2);}return(RA/2+(x-RA))/(1-RA/2);};
+// raw comet path (no smoothing); all joins meet at zero speed
+function headAt(t,who){const s=seq,E=s.E,M=s.M,Wd=W*DPR,Hd=H*DPR;
+  if(!s.friend){if(t<T_MOVE)return E;return atLen(s.A,soloS((t-T_MOVE)/SOLO_DUR)*s.A.len);}
+  const F0=[-.14*Wd,.36*Hd];
+  if(t<T_MOVE)return who?F0:E;
+  let u=t-T_MOVE;
+  const sg=who?1:-1,w=2*Math.PI/LOOP_DUR,vx=sg*s.R*w,vy=sg*s.R*1.04*w;
+  if(u<MEET_DUR){const x=u/MEET_DUR,k=x*x*(2-x),P2=[M[0]-vx*MEET_DUR/3,M[1]-vy*MEET_DUR/3];return who?bez(F0,[.10*Wd,.40*Hd],P2,M,k):bez(E,[E[0]-.02*Wd,E[1]+.12*Hd],P2,M,k);}
+  u-=MEET_DUR;
+  if(u<LOOP_DUR){const th=w*u;return[M[0]+sg*s.R*Math.sin(th),M[1]+sg*s.R*.52*Math.sin(2*th)];}
+  u-=LOOP_DUR;const x=clamp01(u/EXIT_DUR),k=x*(1+x)/2,P1=[M[0]+vx*EXIT_DUR/1.5,M[1]+vy*EXIT_DUR/1.5];
+  return who?bez(M,P1,[.95*Wd,.30*Hd],[1.25*Wd,.50*Hd],k):bez(M,[M[0]+(P1[0]-M[0])*.55,M[1]+(P1[1]-M[1])*.55],[.05*Wd,.44*Hd],[-.25*Wd,.60*Hd],k);}
+function spring(o,tx,ty,w,dt){const n=Math.max(1,Math.ceil(dt/(1/240))),h=dt/n;for(let i=0;i<n;i++){o.vx+=(w*w*(tx-o.x)-2*w*o.vx)*h;o.vy+=(w*w*(ty-o.y)-2*w*o.vy)*h;o.x+=o.vx*h;o.y+=o.vy*h;}}
+function ribbon(hist,t,c,mass){const L=.6;if(hist.length<2)return;
+  for(const pass of[0,1]){for(let i=1;i<hist.length;i++){const p=hist[i-1],q=hist[i];const f=1-(t-q.t)/L;if(f<=0)continue;
+    const w=(pass?(.6+3.0*Math.pow(f,1.6)):(6+14*Math.pow(f,1.4)))*DPR*mass,al=pass?Math.pow(f,1.7)*.9:Math.pow(f,2)*.10;
+    ctx.strokeStyle=pass&&f>.82?`rgba(255,250,240,${al})`:`rgba(${c},${al})`;ctx.lineWidth=w;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
+function glowHead(x,y,c,a,mass){if(a<=0)return;const r=(16+10*mass)*DPR;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,252,245,${a})`);g.addColorStop(.14,`rgba(${c},${.7*a})`);g.addColorStop(.45,`rgba(${c},${.14*a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+  const L=(22+18*mass)*DPR;const lg=ctx.createLinearGradient(x-L,y,x+L,y);lg.addColorStop(0,`rgba(${c},0)`);lg.addColorStop(.5,`rgba(255,250,240,${.55*a})`);lg.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=lg;ctx.fillRect(x-L,y-.6*DPR,2*L,1.2*DPR);}
+function drawSeq(now,dt,t){if(!seq)return;const s=seq,e=(now-s.t0)/1000;
+  // letter glow: in during the rise, out during the peel
+  {const fe=70*DPR,fr=s.minX-fe-20*DPR+(s.maxX-s.minX+fe)*clamp01((e-T_PEEL)/PEEL_DUR);drawGlow(sstep((e-1.3)/1.0)*(1-sstep((e-T_PEEL-PEEL_DUR)/.4)),fr,fe);}
+  // head: critically damped follow of the raw path
+  const raw=headAt(e,0);if(!s.h)s.h={x:raw[0],y:raw[1],vx:0,vy:0};spring(s.h,raw[0],raw[1],38,dt);
+  let joined=0;const Wd=W*DPR;
+  for(const p of parts){let halo=0,sz=p.s;
+    if(e<p.peel){const k=clamp01((e-p.d)/p.dur),q=easeRise(k),v=1-q;
+      let x=v*v*p.x0+2*v*q*p.qx+q*q*p.tx,y=v*v*p.y0+2*v*q*p.qy+q*q*p.ty;
+      const hold=sstep((k-.8)/.2);x+=Math.sin(e*1.7+p.tw)*1.1*DPR*hold;y+=Math.cos(e*1.3+p.tw*1.3)*1.1*DPR*hold;
+      p.x=x;p.y=y;p.a=sstep(k*5);sz=p.s*(.6+.4*sstep(k*2.5));halo=1;}
+    else{
+      // peel: lift off along a curved path that bends into the tail just behind the head; starts from rest
+      const h=headAt(Math.max(0,e-p.lag),0);
+      if(p.px==null){p.px=p.x;p.py=p.y;p.a0=p.a;p.side=h[0]>=p.x?1:-1;p.pd=.5+.42*Math.min(1,Math.hypot(h[0]-p.x,h[1]-p.y)/Wd)+.16*p.r1;p.lx=p.x;p.ly=p.y;}
+      const k=clamp01((e-p.peel)/p.pd),u=k*k*(2-k),v=1-u;joined+=u;
+      if(k>=1){p.a=0;p.x=h[0];p.y=h[1];continue;}
+      const dx=h[0]-p.px,dy=h[1]-p.py,lift=(.16+.2*p.r1)*p.side;
+      const cx=p.px+dx*.42+dy*lift,cy=p.py+dy*.42-dx*lift;
+      p.x=v*v*p.px+2*v*u*cx+u*u*h[0];p.y=v*v*p.py+2*v*u*cy+u*u*h[1];
+      p.a=p.a0*(1-.3*sstep(k/.35))*(1-sstep((u-.7)/.3));halo=1-sstep(k/.3);sz=p.s*(.5+.5*p.a/Math.max(.01,p.a0));
+      // motion streak: a short line along the velocity, so the peel reads as flowing filaments
+      const vx=(p.x-p.lx)/Math.max(dt,1e-3),vy=(p.y-p.ly)/Math.max(dt,1e-3);p.lx=p.x;p.ly=p.y;
+      const sl=.022,ex=vx*sl,ey=vy*sl,el=Math.hypot(ex,ey);
+      if(halo>.01&&p.a>.01){ctx.fillStyle=`rgba(${p.c},${.05*p.a*halo})`;ctx.beginPath();ctx.arc(p.x,p.y,(3+sz*3)*DPR,0,7);ctx.fill();halo=0;}
+      if(p.a>.01&&el>sz*DPR){const tw=.65+.35*Math.sin(t*4+p.tw);ctx.strokeStyle=`rgba(${p.c},${p.a*tw*.9*Math.min(1,2.2*sz*DPR/el)})`;ctx.lineWidth=sz*1.1*DPR;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x-ex,p.y-ey);ctx.lineTo(p.x,p.y);ctx.stroke();continue;}}
+    if(p.a<=.01)continue;const tw=.65+.35*Math.sin(t*4+p.tw);
+    ctx.fillStyle=`rgba(${p.c},${p.a*tw*.9})`;ctx.beginPath();ctx.arc(p.x,p.y,sz*DPR,0,7);ctx.fill();
+    if(halo>.01){ctx.fillStyle=`rgba(${p.c},${.05*p.a*halo})`;ctx.beginPath();ctx.arc(p.x,p.y,(3+sz*3)*DPR,0,7);ctx.fill();}}
+  if(window.__ptrace&&parts.length){const r=[+e.toFixed(3)];for(let i=0;i<parts.length;i+=Math.max(1,parts.length/40|0))r.push(Math.round(parts[i].x),Math.round(parts[i].y),+parts[i].a.toFixed(2));window.__ptrace.push(r);}
+  const mass=parts.length?.45+.55*joined/parts.length:1;
+  const ha=sstep((e-T_PEEL)/.7)*(1-sstep((e-s.end-.2)/.5));
+  if(e>=T_MOVE-.2){s.hist.push({x:s.h.x,y:s.h.y,t:e});while(s.hist.length&&e-s.hist[0].t>.6)s.hist.shift();}
+  if(s.friend){const fr=headAt(e,1);if(!s.f)s.f={x:fr[0],y:fr[1],vx:0,vy:0};spring(s.f,fr[0],fr[1],38,dt);
+    if(e>=T_MOVE){s.fhist.push({x:s.f.x,y:s.f.y,t:e});while(s.fhist.length&&e-s.fhist[0].t>.6)s.fhist.shift();}
+    s.near=.5+.5*sstep(Math.hypot(s.f.x-s.h.x,s.f.y-s.h.y)/(46*DPR));
+    ribbon(s.fhist,e,s.fcol,1);glowHead(s.f.x,s.f.y,s.fcol,sstep((e-T_MOVE)/.6)*s.near,1);}
+  if(window.__trace)window.__trace.push([+e.toFixed(4),Math.round(s.h.x),Math.round(s.h.y),parts.length?Math.round(parts[0].x):0,parts.length?Math.round(parts[0].y):0]);
+  ribbon(s.hist,e,s.col,mass);glowHead(s.h.x,s.h.y,s.col,ha*(s.friend&&s.near!=null?s.near:1),mass);
+  // a light sparkle stream: a few peeling stars shed a spark that drifts and fades
+  if(e>T_PEEL&&e<T_MOVE+1.2&&parts.length){s.dust=(s.dust||0)+dt*70;while(s.dust>1){s.dust--;const p=parts[(Math.random()*parts.length)|0];if(p.px!=null&&p.a>.05)trails.push({x:p.x,y:p.y,c:p.c,a:.45*p.a,r:.35+Math.random()*.45,vx:(Math.random()-.5)*14,vy:4+Math.random()*14});}}
+  // sparks shed from moving heads, time based
+  if(e>T_MOVE&&e<s.end){s.spark+=dt*45*sstep(Math.hypot(s.h.vx,s.h.vy)/(380*DPR));while(s.spark>1){s.spark--;for(const[o,c]of[[s.h,s.col],...(s.f?[[s.f,s.fcol]]:[])])trails.push({x:o.x+(Math.random()-.5)*6*DPR,y:o.y+(Math.random()-.5)*6*DPR,c,a:.7,r:.5+Math.random()*.6,vx:o.vx*.05+(Math.random()-.5)*12,vy:o.vy*.05+10+Math.random()*25});}}
+  // names under the knot
+  if(s.friend){const la=sstep((e-T_MOVE-MEET_DUR-.4)/.8)*(1-sstep((e-T_MOVE-MEET_DUR-LOOP_DUR-.6)/1.2));
+    if(la>0){ctx.save();ctx.globalCompositeOperation='source-over';ctx.font=`500 ${13*DPR}px "Inter Tight",sans-serif`;ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8*DPR;ctx.fillStyle=`rgba(255,246,230,${la*.9})`;ctx.fillText(`${s.name}  +  ${s.friend}`,s.M[0],s.M[1]-s.R*.72);ctx.restore();}}
+  const cardAt=s.friend?T_MOVE+MEET_DUR+LOOP_DUR+.9:T_MOVE+1.9;
+  if(!s.shown&&e>cardAt){s.shown=true;showCard(s.name);}
+  if(e>s.end+2.6){seq=null;parts=[];}}
+
+/* ---------- sound: soft bells, off by default ---------- */
+let AC=null,soundOn=false;
+function bell(f,when=0,gain=.12,dur=2.6){if(!soundOn||!AC)return;const t=AC.currentTime+when;
+  for(const[m,g]of[[1,1],[2.01,.35],[3.02,.12]]){const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain*g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+dur/m);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur);}}
+const PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
+function chord(seed){for(let i=0;i<3;i++)bell(PENTA[(seed+i*2)%PENTA.length],i*.18,.08);}
+document.getElementById('snd').onclick=()=>{soundOn=!soundOn;if(soundOn&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){soundOn=false;}}if(AC&&AC.state==='suspended')AC.resume();const b=document.getElementById('snd');b.textContent=soundOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',soundOn);if(soundOn)bell(659.25,0,.06);};
+
+/* ---------- UI ---------- */
+const hint=document.getElementById('hint');setTimeout(()=>{if(!still&&!seq&&!card.classList.contains('on'))hint.classList.add('on')},1800);setTimeout(()=>hint.classList.remove('on'),7000);
+const card=document.getElementById('card'),form=document.getElementById('f'),input=document.getElementById('name'),linkEl=document.getElementById('link');
+const params=new URLSearchParams(location.hash.slice(1));let fromName=(params.get('from')||(location.hash==='#friend'?'Sara':'')).slice(0,32);
+function showFriend(){if(fromName&&!BLOCK.test(fromName)){const fr=document.getElementById('friend');fr.textContent=`${fromName} sent you a star. Add yours and they meet.`;fr.style.display='block';}}showFriend();
+let last='',lastFriend='';
+const tryName=(params.get('try')||'').slice(0,32);if(tryName)setTimeout(()=>{input.value=tryName;form.requestSubmit();},900);
+function showCard(n){const[t,,l]=fortune(n);document.getElementById('tier').textContent=t;document.getElementById('line').textContent=l;linkEl.style.display='none';card.classList.add('on');}
+form.onsubmit=e=>{e.preventDefault();hint.classList.remove('on');let n=input.value.trim().slice(0,32);if(!n)return;if(BLOCK.test(n)){input.value='';input.placeholder='Try another name';return;}
+  card.classList.remove('on');last=n;input.blur();
+  if(/^(2027|goat)$/i.test(n)){storm=1;stormT=performance.now();}
+  if(still){showCard(n);return;}
+  lastFriend=fromName&&!BLOCK.test(fromName)?fromName:'';launch(n,lastFriend||null);};
+async function makeCard(n){const[t,,l]=fortune(n);const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+  const im=await load('../concept-e-proof-sky.jpg');g.drawImage(im,0,0,1080,1350);
+  let gr=g.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'rgba(4,6,20,.35)');gr.addColorStop(.35,'rgba(4,6,20,0)');gr.addColorStop(.62,'rgba(4,6,20,0)');gr.addColorStop(.78,'rgba(4,6,20,.55)');gr.addColorStop(1,'rgba(4,6,20,.9)');g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+  const col=colorOf(n);g.globalCompositeOperation='lighter';
+  // name in starlight
+  let fs=120;g.font=`600 ${fs}px "Inter Tight", system-ui, sans-serif`;const mw=g.measureText(n).width;if(mw>900){fs*=900/mw;g.font=`600 ${fs}px "Inter Tight", system-ui, sans-serif`;}
+  g.textAlign='center';g.textBaseline='middle';g.shadowColor=`rgba(${col},.9)`;g.shadowBlur=40;g.fillStyle=`rgba(${col},.18)`;g.fillText(n,540,190);
+  const oc=document.createElement('canvas');oc.width=1080;oc.height=380;const o=oc.getContext('2d');o.font=g.font;o.textAlign='center';o.textBaseline='middle';o.fillStyle='#fff';o.fillText(n,540,190);
+  const d=o.getImageData(0,0,1080,380).data;g.shadowBlur=0;
+  for(let y=0;y<380;y+=4)for(let x=0;x<1080;x+=4){const jx=x+((Math.random()-.5)*5|0),jy=y+((Math.random()-.5)*5|0);if(jx<0||jy<0||jx>=1080||jy>=380)continue;if(d[(jy*1080+jx)*4+3]>128){const r=.7+Math.random()*Math.random()*2.2;g.fillStyle=`rgba(${col},${.5+Math.random()*.5})`;g.beginPath();g.arc(jx,jy,r,0,7);g.fill();}}
+  // trail
+  for(let i=0;i<260;i++){const k=i/260,x=820-k*700,y=300+k*260+Math.sin(k*9)*6;g.fillStyle=`rgba(${col},${(1-k)*.8})`;g.beginPath();g.arc(x+(Math.random()-.5)*6,y+(Math.random()-.5)*6,1.6*(1-k)+.4,0,7);g.fill();}
+  g.globalCompositeOperation='source-over';g.shadowBlur=0;
+  if(lastFriend){g.fillStyle='rgba(255,246,230,.9)';g.font='500 34px "Inter Tight", sans-serif';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=10;g.fillText(`${n}  +  ${lastFriend}`,540,330);g.shadowBlur=0;}
+  g.fillStyle='rgba(244,244,241,.7)';g.font='500 24px "JetBrains Mono", monospace';g.fillText(lastFriend?'OUR 2027 STARS':'MY 2027 STAR',540,1090);
+  g.fillStyle='#F4F4F1';g.font='600 64px "Inter Tight", sans-serif';g.fillText(t,540,1160);
+  g.font='400 32px "Inter Tight", sans-serif';g.fillStyle='rgba(244,244,241,.9)';g.fillText(l,540,1220,960);
+  g.font='500 22px "JetBrains Mono", monospace';g.fillStyle='rgba(244,244,241,.6)';g.fillText('WRITE YOURS IN THE SKY',540,1290);
+  return c;}
+document.getElementById('save').onclick=async()=>{const b=document.getElementById('save');b.textContent='Making…';
+  try{const c=await makeCard(last);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'my-2027-star.png',{type:'image/png'});
+    let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){}
+    if(dl){try{await dl.save({filename:'my-2027-star.png',data:blob});b.textContent='Saved';window.__card=c.toDataURL('image/jpeg',.85);return;}catch(e){b.textContent=e&&e.code==='declined'?'Save image':'Save not available here';return;}}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'My 2027 star'});b.textContent='Save image';return;}catch(e){}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-2027-star.png';document.body.appendChild(a);a.click();a.remove();
+    window.__card=c.toDataURL('image/jpeg',.85);b.textContent='Saved';}catch(e){console.error(e);b.textContent='Save image';}};
+document.getElementById('asfriend').onclick=()=>{fromName=last;showFriend();card.classList.remove('on');input.value='';input.placeholder='Your friend writes their name';input.focus();};
+document.getElementById('again').onclick=()=>{card.classList.remove('on');input.value='';input.focus();};
+document.getElementById('send').onclick=async()=>{const url=location.href.split('#')[0]+'#from='+encodeURIComponent(last);
+  try{if(navigator.share){await navigator.share({title:'A star for 2027',text:'I wrote my name in the sky. Add yours and our stars meet.',url});return;}}catch(e){}
+  try{await navigator.clipboard.writeText(url);document.getElementById('send').textContent='Link copied';}catch(e){}
+  linkEl.value=url;linkEl.style.display='block';linkEl.select();};
+// tap the sky: a meteor from where you tap
+stage.addEventListener('pointerdown',e=>{if(e.target!==glc&&e.target!==stage)return;const r=stage.getBoundingClientRect();const y=e.clientY-r.top;hint.classList.remove('on');const[lx,ly]=toS(.862,.60);if(Math.hypot(e.clientX-r.left-lx,y-ly)<Math.max(28,W*.07)){lanS=1;bell(392,0,.09,3.5);bell(587.33,.12,.05,3);return;}if(y>H*.62)return;tapU=fromS(e.clientX-r.left,y);tapS=1;bell(PENTA[(Math.random()*6)|0]*2,0,.04,2);meteor((e.clientX-r.left)*DPR,y*DPR,true);});
+
+/* ---------- midnight ---------- */
+const countEl=document.getElementById('count');let counting=false;
+function runCountdown(){if(counting)return;counting=true;let n=10;const tick=()=>{if(n>0){countEl.textContent=n;countEl.classList.add('on');bell(n%2?523.25:659.25,0,.05,1.2);n--;setTimeout(tick,1000);}else{countEl.textContent='2027';storm=1;stormT=performance.now();bell(523.25,0,.1,4);bell(659.25,.1,.1,4);bell(783.99,.2,.1,4);setTimeout(()=>{countEl.classList.remove('on');counting=false;},4000);}};tick();}
+if(params.has('midnight'))setTimeout(runCountdown,800);
+setInterval(()=>{const d=new Date();if(d.getMonth()===11&&d.getDate()===31&&d.getHours()===23&&d.getMinutes()===59&&d.getSeconds()>=50)runCountdown();},1000);
+
+/* ---------- loop ---------- */
+let t0=performance.now(),visible=true;document.addEventListener('visibilitychange',()=>visible=!document.hidden);
+let fcount=0,fsum=0,lastF=0,glScale=1;
+let lastNow=0;
+function frame(now){requestAnimationFrame(frame);if(!visible){lastNow=0;return;}const t=(now-t0)/1000;const dt=Math.min(.05,lastNow?(now-lastNow)/1000:1/60);lastNow=now;
+  if(lastF&&fcount<120){fsum+=now-lastF;fcount++;if(fcount===120&&fsum/120>22&&glScale===1){glScale=.6;glc.width=Math.round(W*DPR*glScale);glc.height=Math.round(H*DPR*glScale);gl&&gl.viewport(0,0,glc.width,glc.height);}}lastF=now;window.__fps=fcount?Math.round(1000/(fsum/fcount)):0;window.__gs=glScale;
+  if(storm&&now-stormT>9000)storm=Math.max(0,storm-.01);
+  // ease tilt; idle drift
+  const idle=gyro?0:1;tx+=((ttx||Math.sin(t*.15)*.35*idle)-tx)*.05;ty+=((tty||Math.cos(t*.11)*.25*idle)-ty)*.05;
+  const T=still?0:t;
+  if(gl&&prog){gl.uniform1f(U.t,T);gl.uniform1f(U.storm,storm);tapS*=.975;lanS*=.985;gl.uniform4f(U.tap,tapU[0],tapU[1],still?0:tapS,still?0:lanS);gl.uniform1f(U.hasDep,hasDep);gl.uniform2f(U.tilt,still?0:tx,still?0:ty);gl.uniform4f(U.cv,cover.sx,cover.sy,cover.ox,cover.oy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  ctx.clearRect(0,0,fx.width,fx.height);if(still)return;
+  ctx.globalCompositeOperation='lighter';
+  spawn();if(storm>.2)for(let i=0;i<2;i++)spawn();
+  for(const m of meteors){m.x+=m.vx*DPR;m.y+=m.vy*DPR;m.life++;drawMeteor(m);}meteors=meteors.filter(m=>m.life<m.max);
+  {const[sx0,sy0]=toS(.47,.215);const X=sx0*DPR,Y=sy0*DPR,pl=.85+.15*Math.sin(t*1.3)+.06*Math.sin(t*3.7);
+   let g=ctx.createRadialGradient(X,Y,0,X,Y,70*DPR);g.addColorStop(0,`rgba(255,250,235,${.95*pl})`);g.addColorStop(.06,`rgba(255,214,150,${.55*pl})`);g.addColorStop(.3,`rgba(255,170,110,${.12*pl})`);g.addColorStop(1,'rgba(255,160,100,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,70*DPR,0,7);ctx.fill();
+   const L=W*.26*DPR*pl;g=ctx.createLinearGradient(X-L,Y,X+L,Y);g.addColorStop(0,'rgba(150,200,255,0)');g.addColorStop(.5,`rgba(220,235,255,${.55*pl})`);g.addColorStop(1,'rgba(150,200,255,0)');ctx.fillStyle=g;ctx.fillRect(X-L,Y-1*DPR,2*L,2*DPR);
+   for(const[f,r,c]of[[.45,10,'160,210,255'],[.9,5,'255,190,150'],[1.4,16,'190,160,255']]){const fx2=X+(W*.5*DPR-X)*f*.8,fy2=Y+(H*.5*DPR-Y)*f*.8;const gg=ctx.createRadialGradient(fx2,fy2,0,fx2,fy2,r*DPR);gg.addColorStop(0,`rgba(${c},${.10*pl})`);gg.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=gg;ctx.beginPath();ctx.arc(fx2,fy2,r*DPR,0,7);ctx.fill();}}
+  drawSeq(now,dt,t);
+  for(const p of trails){p.a*=Math.exp(-dt*1.8);p.x+=p.vx*dt*DPR;p.y+=p.vy*dt*DPR;ctx.fillStyle=`rgba(${p.c},${p.a*.8})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*DPR,0,7);ctx.fill();}
+  trails=trails.filter(p=>p.a>.03);if(trails.length>4000)trails.splice(0,trails.length-4000);
+  ctx.globalCompositeOperation='source-over';
+}
+addEventListener('resize',resize);resize();
+initGL().then(ok=>{if(!ok){document.getElementById('fallback').hidden=false;}}).catch(e=>{console.error(e);document.getElementById('fallback').hidden=false;}).finally(()=>{resize();requestAnimationFrame(frame);});
+// colours as "r,g,b" strings
+PAL.forEach((c,i)=>PAL[i]=c.join(','));
+})();
+</script>
+</body>
+</html>
