@@ -22,4 +22,4 @@ A working proof that the concept E painting can be made interactive while lookin
 - Hosted proof: https://claude.ai/artifact/PzULaMXHAXxZ77odZ9ogg5 (the first proof link belongs to the earlier account and was not updated).
 - v2.3: code review fixes (emoji-only names, dead code, tilt label on desktop).
 - v2.4: formed letters shimmer and shed falling sparks while they hold.
-- concept-e-proof-friend-flow.mp4: 15 s screen recording of the friend flow (headless Chrome, 10 fps capture).
+- concept-e-proof-friend-flow.mp4: 15 s screen recording of the friend flow (headless Chrome; plays about 2x faster than real time because capture could not keep 10 fps).
