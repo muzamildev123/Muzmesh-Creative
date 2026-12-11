@@ -6,6 +6,9 @@ import Proof from '@/components/v2/Proof.astro';
 import Kit from '@/components/v2/Kit.astro';
 import Week from '@/components/v2/Week.astro';
 import Guarantee from '@/components/v2/Guarantee.astro';
+import LabSection from '@/components/lab/LabSection.astro';
+import LabPill from '@/components/lab/LabPill.astro';
+import { LAB } from '@/lib/lab';
 import Pricing from '@/components/v2/Pricing.astro';
 import Faq from '@/components/v2/Faq.astro';
 import FinalCta from '@/components/v2/FinalCta.astro';
@@ -37,7 +40,13 @@ const schema = [
   <span id="included" aria-hidden="true"></span>
   <Kit c={c} />
   <Week />
-  <Guarantee booking={bookingCta} t={t} />
+  <LabSection id="guarantee" title="Our promise" versions={[{ key: 'a', label: 'Current', idea: 'Current guarantee cards' }, { key: 'b', label: 'Ember', idea: 'Black cards with glowing promise icons' }, { key: 'c', label: 'Editorial', idea: 'Open columns and quiet dividers' }, { key: 'd', label: 'Horizon', idea: 'Curved edge light and black cards' }]} default="a">
+    <Guarantee slot="a" booking={bookingCta} t={t} />
+    <Guarantee slot="b" booking={bookingCta} t={t} experiment />
+    <Guarantee slot="c" booking={bookingCta} t={t} experiment direction="editorial" />
+    <Guarantee slot="d" booking={bookingCta} t={t} experiment direction="horizon" />
+  </LabSection>
+  {LAB && <LabPill />}
   <Pricing booking={bookingCta} t={t} />
   <Faq />
   <span id="launch-brief" aria-hidden="true"></span>

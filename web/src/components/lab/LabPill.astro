@@ -141,7 +141,7 @@
     const all = document.createElement('a');
     all.href = `/lab/${g.dataset.lab}`;
     all.textContent = 'Compare';
-    row.append(all);
+    if (g.dataset.lab !== 'guarantee') row.append(all);
     const show = (key) => {
       if (!versions.some((v) => v.key === key)) key = g.dataset.labDefault;
       g.dataset.labOn = key;

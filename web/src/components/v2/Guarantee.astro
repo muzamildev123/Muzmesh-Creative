@@ -7,18 +7,20 @@ import { rich } from '@/lib/home';
 interface Props {
   booking: string;
   t: Record<string, string>;
+  experiment?: boolean;
+  direction?: 'ember' | 'editorial' | 'horizon';
 }
-const { booking, t } = Astro.props;
+const { booking, t, experiment = false, direction = 'ember' } = Astro.props;
 const external = /^https?:/.test(booking);
 ---
 
-<section class="mm-section v2-flow v2-guard" id="guarantees" data-guard aria-labelledby="v2-guard-h">
+<section class:list={["mm-section v2-flow v2-guard", { "promise-experiment": experiment }, experiment && `promise-${direction}`]} id={experiment ? (direction === 'ember' ? 'guarantees-experiment' : `guarantees-${direction}`) : 'guarantees'} data-guard aria-labelledby={experiment ? `v2-guard-h-${direction}` : 'v2-guard-h'}>
   <div class="mm-container v2-wide">
     <i class="v2-thread" aria-hidden="true"></i>
     <div class="mm-split">
       <div>
         <span class="mm-label">{g.eyebrow}</span>
-        <h2 class="mm-h2 v2-guard-h" id="v2-guard-h"><span class="mm-dim">{g.line1}</span> {g.line2}<span class="v2-stop">.</span></h2>
+        <h2 class="mm-h2 v2-guard-h" id={experiment ? `v2-guard-h-${direction}` : 'v2-guard-h'}><span class="mm-dim">{g.line1}</span> {g.line2}<span class="v2-stop">.</span></h2>
       </div>
       <p class="mm-lead">{g.intro}</p>
     </div>
@@ -27,11 +29,13 @@ const external = /^https?:/.test(booking);
       {g.cards.map((card, i) => (
         <li class="v2-guard-card" style={`--k:${i}`}>
           <span class="v2-guard-badge" aria-hidden="true">
+            {experiment ? <img class="promise-art" src={`/promise-preview/${card.icon === 'redo' ? 'heart-hires' : card.icon === 'lock' ? 'unlock-hires' : 'clock-hires'}.png`} alt="" /> :
             <svg class="v2-guard-icon" viewBox="0 0 20 20">
               {card.icon === 'clock' && (<><circle cx="10" cy="10" r="7.25" /><path class="v2-guard-draw" d="M10 5.75V10l2.75 1.75" /></>)}
-              {card.icon === 'redo' && (<><path d="M15.75 9.5a5.75 5.75 0 1 1-1.7-4.05" /><path class="v2-guard-draw" d="M15.75 3.75v3.5h-3.5" /></>)}
+              {card.icon === 'redo' && (experiment ? <path d="M10 16.6 3.7 10.5C.4 7.2 4.9 2.4 8.1 5.4L10 7.2l1.9-1.8c3.2-3 7.7 1.8 4.4 5.1Z" /> : <><path d="M15.75 9.5a5.75 5.75 0 1 1-1.7-4.05" /><path class="v2-guard-draw" d="M15.75 3.75v3.5h-3.5" /></>)}
               {card.icon === 'lock' && (<><rect x="4" y="9" width="12" height="8.25" rx="2" /><path class="v2-guard-draw" d="M7 9V6.25a3 3 0 0 1 5.85-.95" /></>)}
             </svg>
+            }
           </span>
           <h3 class="v2-guard-title">{card.title}</h3>
           <p class="v2-guard-body" set:html={rich(card.body, t)} />
@@ -90,3 +94,19 @@ const external = /^https?:/.test(booking);
     guard.querySelectorAll('.v2-guard-card, .v2-thread').forEach((el) => io.observe(el));
   }
 </script>
+
+{experiment && <style is:inline set:html={`
+.promise-experiment .v2-guard-card { background:var(--mm-c-black); box-shadow:inset 0 0 0 1px var(--mm-c-graphite); }
+.promise-experiment .v2-guard-badge { width:100%; height:118px; margin:0 0 var(--mm-space-2); border-radius:0; box-shadow:none; position:relative; }
+.promise-experiment .promise-art { display:block; width:160px; height:auto; max-width:100%; -webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 48%, #000 58%, transparent 100%); mask-image:radial-gradient(ellipse 60% 62% at 50% 48%, #000 58%, transparent 100%); }
+.promise-editorial .v2-guard-grid { gap:0; border-top:1px solid var(--mm-border-solid); border-bottom:1px solid var(--mm-border-solid); }
+.promise-editorial .v2-guard-card { box-shadow:none; border-radius:0; border-right:1px solid var(--mm-border-solid); }
+.promise-editorial .v2-guard-card:last-child { border-right:0; }
+.promise-editorial .v2-guard-badge { justify-content:flex-start; }
+.promise-horizon .v2-guard-card { position:relative; overflow:hidden; }
+.promise-horizon .v2-guard-card::before { content:''; position:absolute; pointer-events:none; left:-15%; right:-15%; top:-125px; height:210px; border-radius:0 0 50% 50%; border-bottom:1px solid var(--mm-c-signal); box-shadow:0 14px 36px -12px var(--mm-c-signal-deep); opacity:.65; }
+.promise-horizon .v2-guard-badge { height:150px; }
+.promise-horizon .promise-art { width:180px; }
+@media(max-width:900px){.promise-experiment .v2-guard-badge{height:110px}.promise-experiment .promise-art{width:148px}}
+@media(max-width:900px){.promise-editorial .v2-guard-card{border-right:0;border-bottom:1px solid var(--mm-border-solid)}.promise-editorial .v2-guard-card:last-child{border-bottom:0}}
+`} />}
