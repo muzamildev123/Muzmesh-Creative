@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuzMesh Intro Scenes</title>
+<meta name="claude:search" content="Draft scenes of the MuzMesh intro video, shown in order with a player and download button for each: brand build, logo reveal, the brief, the AI stack and the check.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: video left, details right; stacks on phones. Single dark theme (Brand v2 Launch). */
+:root{color-scheme:dark;--bg:#000000;--surface:#0E0E10;--text:#F4F4F1;--muted:rgba(244,244,241,.74);--faint:rgba(244,244,241,.56);--dim:#77777C;--hair:rgba(244,244,241,.16);--border:rgba(244,244,241,.30);--accent:#F2580F;--hot:#FF6A20;--on:#0E0E10;--sans:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding-block:56px 96px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:start}
+video{display:block;width:100%;aspect-ratio:4/5;background:var(--bg);border-radius:12px;box-shadow:0 0 0 1px var(--hair)}
+.label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.label::before{content:"";width:5px;height:5px;background:var(--accent)}
+h1{font-size:clamp(34px,3.7vw,56px);font-weight:500;line-height:1.04;letter-spacing:-.03em;margin:16px 0 24px;text-wrap:balance}
+h1 span{color:var(--dim)}
+p{margin:0 0 24px;color:var(--muted);max-width:40ch;font-size:17px;line-height:1.5;letter-spacing:-.01em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+button{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button.primary:hover{background:var(--hot)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#status{font-size:13px;color:var(--faint);margin:-32px 0 44px;min-height:20px}
+dl{margin:0;border-top:1px solid var(--hair)}
+dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
+dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:32px 64px}}
+.top{grid-column:1/-1}.grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px 20px}figure{margin:0;min-width:0}figure video{width:100%;display:block}figcaption{margin:12px 0}figcaption b{display:block;font-size:17px;font-weight:600}figcaption span{color:var(--muted);font-size:14px}.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+</style>
+<main>
+  <section class="top">
+    <div class="label">Draft · intro scenes, no music</div>
+    <h1><span>Brand first,</span> then the reveal.</h1>
+    <p>The brand is built on the canvas before the logo reveal: colour, typography, text sizes, logo and illustration. Scene order: 1 brand build, 2 logo reveal, 3 the brief, 4 the AI stack, 5 the check.</p>
+    <p id="status" role="status"></p>
+  </section>
+  <div class="grid"><figure><video controls playsinline preload="metadata" poster="muzmesh-intro-brand-build.png" src="muzmesh-intro-brand-build.mp4"></video><figcaption><b>1. Brand build · 18.5 s</b><span>New. Colour, type, sizes, logo, illustration.</span></figcaption><div class="row"><button data-file="muzmesh-intro-brand-build.mp4" hidden>Download video</button></div></figure><figure><video controls playsinline preload="metadata" poster="muzmesh-intro-logo-reveal.png" src="muzmesh-intro-logo-reveal.mp4"></video><figcaption><b>2. Logo reveal · 10 s</b><span>The opening: the logo is drawn on the canvas.</span></figcaption><div class="row"><button data-file="muzmesh-intro-logo-reveal.mp4" hidden>Download video</button></div></figure><figure><video controls playsinline preload="metadata" poster="muzmesh-intro-part2-brief.png" src="muzmesh-intro-part2-brief.mp4"></video><figcaption><b>3. The brief · 8 s</b><span>Frame, business type, live in 5 days.</span></figcaption><div class="row"><button data-file="muzmesh-intro-part2-brief.mp4" hidden>Download video</button></div></figure><figure><video controls playsinline preload="metadata" poster="muzmesh-intro-ai-stack.png" src="muzmesh-intro-ai-stack.mp4"></video><figcaption><b>4. The AI stack · 15 s</b><span>One square switches between the AI models, then the tools we ship with branch out.</span></figcaption><div class="row"><button data-file="muzmesh-intro-ai-stack.mp4" hidden>Download video</button></div></figure><figure><video controls playsinline preload="metadata" poster="muzmesh-intro-the-check.png" src="muzmesh-intro-the-check.mp4"></video><figcaption><b>5. The check · 15.5 s</b><span>New concept. The dotted grid is the checker: it flags the AI draft, every piece snaps onto the dots, then a person signs off with the orange full stop.</span></figcaption><div class="row"><button data-file="muzmesh-intro-the-check.mp4" hidden>Download video</button></div></figure></div>
+</main>
+<script>
+(async () => {
+  const downloads = await window.claude?.use("downloads");
+  if (!downloads) return;
+  const status = document.getElementById("status");
+  document.querySelectorAll("button[data-file]").forEach((b) => { b.hidden = false; b.addEventListener("click", async () => {
+    const name = b.dataset.file;
+    try { const r = await fetch(name); if (!r.ok) throw new Error("fetch"); await downloads.save({ filename: name, data: await r.blob() }); status.textContent = "Sent " + name + " to your downloads."; }
+    catch (e) { status.textContent = e && e.code === "declined" ? "Download cancelled." : "Couldn’t download " + name + ". Try again."; }
+  }); });
+})();
+</script>
