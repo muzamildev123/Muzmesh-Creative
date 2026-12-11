@@ -171,10 +171,10 @@ stage.addEventListener('pointermove',e=>{if(gyro||e.pointerType!=='mouse')return
 let drag=null;stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('#ui,#card,.tag'))return;drag={x:e.clientX,y:e.clientY};});
 stage.addEventListener('pointermove',e=>{if(!drag||gyro)return;ttx=Math.max(-1,Math.min(1,(e.clientX-drag.x)/120));tty=Math.max(-1,Math.min(1,(e.clientY-drag.y)/160));});
 addEventListener('pointerup',()=>{if(drag){drag=null;ttx=0;tty=0;}});
-document.getElementById('tilt').onclick=async()=>{const tb=document.getElementById('tilt');setTimeout(()=>{if(!gyro)tb.textContent='Drag to tilt';},1200);
+document.getElementById('tilt').onclick=async()=>{const tb=document.getElementById('tilt');const fine=matchMedia('(pointer:fine)').matches;setTimeout(()=>{if(!gyro)tb.textContent=fine?'Mouse tilts':'Drag to tilt';},1200);
   try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')return;}
   addEventListener('deviceorientation',e=>{gyro=true;ttx=Math.max(-1,Math.min(1,(e.gamma||0)/20));tty=Math.max(-1,Math.min(1,((e.beta||45)-45)/20));});
-  setTimeout(()=>{if(gyro)tb.textContent='Tilt on';},1200);}catch(e){tb.textContent='Drag to tilt';}};
+  setTimeout(()=>{if(gyro)tb.textContent='Tilt on';},1200);}catch(e){tb.textContent=matchMedia('(pointer:fine)').matches?'Mouse tilts':'Drag to tilt';}};
 document.getElementById('still').onclick=()=>{still=!still;document.getElementById('still').textContent=still?'Move':'Still';};
 
 /* ---------- name hash + fortune ---------- */
@@ -217,7 +217,7 @@ function launch(name,friend){
   const ir=input.getBoundingClientRect(),sr=stage.getBoundingClientRect();const sx=(ir.left-sr.left+ir.width*.35)*DPR,sy=(ir.top-sr.top+ir.height/2)*DPR;
   parts=pts.map((p,i)=>({x:sx+(Math.random()-.5)*ir.width*.6*DPR,y:sy+(Math.random()-.5)*12*DPR,tx:p[0],ty:p[1],d:Math.random()*600+ (p[0]/fx.width)*500,c:col,tw:Math.random()*6,s:(.5+Math.random()*Math.random()*1.6)*textScale}));
   // star path: from right end of the word, across the sky to the lower left
-  const xs=pts.map(p=>p[0]);const endX=Math.max(...xs),endY=pts.length?pts[xs.indexOf(endX)][1]:H*.1*DPR;
+  const xs=pts.map(p=>p[0]);const endX=pts.length?Math.max(...xs):W*.62*DPR,endY=pts.length?pts[xs.indexOf(endX)][1]:H*.14*DPR;
   seq={name,friend,t0,col,head:null,endX,endY,phase:0};
 }
 function seqStep(now){if(!seq)return;const e=now-seq.t0;
@@ -239,7 +239,6 @@ function seqStep(now){if(!seq)return;const e=now-seq.t0;
       for(const[pp,cc]of[[p1,seq.col],[p2,seq.fhead.c]]){if(K.t<40)continue;trails.push({x:pp[0],y:pp[1],c:cc,a:.75,r:.9});if(Math.random()<.6)trails.push({x:pp[0]+(Math.random()-.5)*10*DPR,y:pp[1]+(Math.random()-.5)*10*DPR,c:cc,a:.6,r:.6,vx:(Math.random()-.5)*.4,vy:Math.random()*.5});}
       const e2=Math.min(1,K.t/40),ee=e2*e2*(3-2*e2);hd.x=K.sx+(p1[0]-K.sx)*ee;hd.y=K.sy+(p1[1]-K.sy)*ee;seq.fhead.x=K.fx+(p2[0]-K.fx)*ee;seq.fhead.y=K.fy+(p2[1]-K.fy)*ee;
       if(K.t>40)seq.label={x:K.cx,y:K.cy+R*.95,t0:now};
-      if(false){ctx.save();ctx.globalCompositeOperation='source-over';ctx.font=`500 ${12*DPR}px "Inter Tight",sans-serif`;ctx.textAlign='center';ctx.fillStyle=`rgba(255,246,230,${Math.min(1,(K.t-40)/60)*.85})`;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=6*DPR;ctx.fillText(`${seq.name}  +  ${seq.friend}`,K.cx,K.cy+R*.95);ctx.restore();}
       if(K.t>200){seq.phase=2;hd.vx=-W*DPR*.009;hd.vy=H*DPR*.004;seq.fhead.vx=W*DPR*.009;seq.fhead.vy=H*DPR*.004;}
     }else{
       for(const s of [hd,seq.fhead].filter(Boolean)){s.x+=s.vx;s.y+=s.vy;s.life++;trails.push({x:s.x,y:s.y,c:s===hd?seq.col:s.c,a:1,r:1.8});

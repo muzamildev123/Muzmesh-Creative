@@ -20,3 +20,4 @@ A working proof that the concept E painting can be made interactive while lookin
 - Tested in headless Chrome (Metal GPU) at phone and desktop sizes: no script errors; 60 fps on this Mac including 6x CPU throttle (does not simulate a weak phone GPU). Not yet tested on a real iPhone or Android.
 - v2.2: compact fortune card (secondary actions as text links), letters rise from the name field, an occasional fireball when idle, name band moved below the top buttons. Frame rate measured over 2 s at the busiest moments (2027 storm, friend knot) with 6x CPU throttle: 60 fps.
 - Hosted proof: https://claude.ai/artifact/PzULaMXHAXxZ77odZ9ogg5 (the first proof link belongs to the earlier account and was not updated).
+- v2.3: code review fixes (emoji-only names, dead code, tilt label on desktop).
