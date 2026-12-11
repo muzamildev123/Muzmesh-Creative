@@ -292,7 +292,21 @@ function bell(f,when=0,gain=.12,dur=2.6){if(!soundOn||!AC)return;const t=AC.curr
   for(const[m,g]of[[1,1],[2.01,.35],[3.02,.12]]){const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(gain*g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+dur/m);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur);}}
 const PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
 function chord(seed){for(let i=0;i<3;i++)bell(PENTA[(seed+i*2)%PENTA.length],i*.18,.08);}
-document.getElementById('snd').onclick=()=>{soundOn=!soundOn;if(soundOn&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){soundOn=false;}}if(AC&&AC.state==='suspended')AC.resume();const b=document.getElementById('snd');b.textContent=soundOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',soundOn);if(soundOn)bell(659.25,0,.06);};
+// mobile audio: create and wake the context inside the tap, play through the iPhone silent switch,
+// and wake it again after the phone suspends it (lock screen, app switch, call)
+let keepAlive=null;window.__audio=()=>AC?AC.state:"none";
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),d=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,44100,true);d.setUint32(28,88200,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));}
+function wakeAudio(){if(!soundOn)return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
+  if(!AC)return;if(AC.state!=='running')AC.resume().catch(()=>{});
+  try{const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0);}catch(e){}
+  if(!navigator.audioSession){try{if(!keepAlive){keepAlive=new Audio(silentWav());keepAlive.loop=true;keepAlive.setAttribute('playsinline','');}keepAlive.play().catch(()=>{});}catch(e){}}}
+for(const ev of['pointerdown','touchend','keydown'])addEventListener(ev,()=>{if(soundOn&&(!AC||AC.state!=='running'))wakeAudio();},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keepAlive&&keepAlive.pause();}else if(soundOn&&AC&&AC.state!=='running')AC.resume().catch(()=>{});});
+document.getElementById('snd').onclick=()=>{soundOn=!soundOn;if(soundOn){wakeAudio();if(!AC)soundOn=false;}else if(keepAlive)keepAlive.pause();const b=document.getElementById('snd');b.textContent=soundOn?'Sound on':'Sound off';b.setAttribute('aria-pressed',soundOn);if(soundOn)bell(659.25,0,.06);};
 
 /* ---------- UI ---------- */
 const hint=document.getElementById('hint');setTimeout(()=>{if(!still&&!seq&&!card.classList.contains('on'))hint.classList.add('on')},1800);setTimeout(()=>hint.classList.remove('on'),7000);
