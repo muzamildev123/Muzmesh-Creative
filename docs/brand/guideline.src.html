@@ -386,6 +386,19 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
 .g-misuse .wm { font-weight: 700; font-size: 26px; letter-spacing: -.015em; }
 
 /* iconography */
+.g-illustration-section { margin: 56px 0; border-top:1px solid var(--mm-hair); padding-top:44px; }
+.g-promise-art { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.g-promise-art figure { margin:0; text-align:center; background:var(--mm-bg); }
+.g-promise-art img { display:block; width:100%; max-width:250px; height:auto; margin:auto; mask-image:radial-gradient(ellipse 65% 65% at 50% 50%, #000 55%, transparent 100%); }
+.g-promise-intro .mm-h3 { margin: 20px 0 16px; }
+.g-ch .g-promise-intro h3 + .g-p { margin-top:16px; }
+.g-promise-art figcaption { color:var(--mm-text-muted); font-size:var(--mm-type-small); }
+.g-illustration-rules { margin-top:24px; border-top:1px solid var(--mm-hair); }
+.g-illustration-rules div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:24px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--mm-hair); }
+.g-illustration-rules b { font: var(--mm-type-label-w) var(--mm-type-label)/var(--mm-type-label-lh) var(--mm-font-mono); letter-spacing:var(--mm-type-label-ls); text-transform:uppercase; color:var(--mm-text-faint); }
+.g-illustration-rules p { margin:0; color:var(--mm-text-muted); font-size:var(--mm-type-small); line-height:1.55; }
+@media (max-width:760px) { .g-promise-art { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:420px) { .g-illustration-rules div { grid-template-columns:80px minmax(0,1fr); gap:16px; } }
 .g-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-radius: var(--mm-radius-lg); box-shadow: var(--mm-shadow-ring); overflow: hidden; }
 .g-ico { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 22px 8px 16px; box-shadow: inset -1px -1px 0 var(--mm-hair); color: var(--mm-text); transition: color var(--mm-dur-base), background var(--mm-dur-base); }
 .g-ico:hover { color: var(--mm-accent); background: var(--mm-surface); }
@@ -872,9 +885,15 @@ code { font-family: var(--mm-font-mono); font-size: .86em; padding: .1em .35em; 
       <header>
         <span class="mm-label">05 · Iconography</span>
         <h2 class="mm-h2"><span class="mm-dim">Thin lines,</span> drawn on one grid.</h2>
-        <p class="mm-lead">Icons are quiet line drawings that match Inter Tight’s stroke. They label and point; they never decorate. The set covers what our pages and posts need today, and new icons follow the same grid.</p>
+        <p class="mm-lead">Utility icons are quiet line drawings that label and point. Our illustration style applies Horizon’s edge light to recognizable forms.</p>
       </header>
       <div class="g-icons">{{ICON_GRID}}</div>
+      <div class="g-illustration-section">
+        <div class="g-promise-intro"><span class="mm-label">Illustrative style</span><h3 class="mm-h3"><span class="mm-dim">Dark forms.</span> Light at the edge.</h3><p class="g-p">Dark forms, defined by orange light.</p></div>
+        <div class="g-promise-art"><figure><img src="{{PROMISE_CLOCK}}" alt="Orange edge-lit clock"><figcaption>Clock</figcaption></figure><figure><img src="{{PROMISE_HEART}}" alt="Orange edge-lit heart"><figcaption>Heart</figcaption></figure><figure><img src="{{PROMISE_LOCK}}" alt="Orange edge-lit open lock"><figcaption>Open lock</figcaption></figure></div>
+        <p class="g-p" style="margin-top:24px">These are examples. Apply the style to other meaningful forms.</p>
+        <div class="g-illustration-rules"><div><b>Shape</b><p>Choose a simple, recognizable form. Keep its interior dark.</p></div><div><b>Light</b><p>Make the upper edge brightest; let the lower contour fade into black.</p></div><div><b>Texture</b><p>Use restrained copper glow and subtle grain with room around the form.</p></div><div><b>Use</b><p>For brand illustrations on black. Keep text, logos and utility icons free of glow.</p></div></div>
+      </div>
       <div class="g-build">
         <div class="g-stage" style="padding:22px"><div class="g-keyline" role="img" aria-label="The ticket icon on a 16 by 16 grid with a 2px safe area"><svg viewBox="0 0 16 16" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor" stroke-width="1.6" opacity=".22"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g stroke="currentColor" stroke-width=".07"><path d="M2.5 4.5h11v2.2a1.3 1.3 0 0 0 0 2.6v2.2h-11V9.3a1.3 1.3 0 0 0 0-2.6z"/><path d="M9.5 5v1.2M9.5 7.4v1.2M9.5 9.8V11"/></g><g fill="#F2580F"><circle cx="2.5" cy="4.5" r=".22"/><circle cx="13.5" cy="4.5" r=".22"/><circle cx="2.5" cy="11.5" r=".22"/><circle cx="13.5" cy="11.5" r=".22"/></g></svg><span style="left:4px;top:4px">16</span><span style="left:14%;top:14%">2px safe area</span><span style="right:6px;bottom:6px">stroke 1.6 · round</span></div></div>
         <div class="g-card" style="gap:0">
